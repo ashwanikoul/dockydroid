@@ -1,0 +1,2 @@
+# dockydroid
+dashboard for all
