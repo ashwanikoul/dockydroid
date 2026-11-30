@@ -1,0 +1,5284 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="warm">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#f4f1ea" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>DockyDroid — Tablet Family Hub</title>
+  
+  
+  <style>
+/* ==========================================================================
+   DockyDroid — Tablet Family Hub Stylesheet
+   Designed for Android Tablets (Landscape & Portrait), Linux NAS & PWA
+   ========================================================================== */
+
+:root,
+[data-theme="warm"] {
+  --bg: #f3efe7;
+  --bg-subtle: #e9e3d7;
+  --surface: #ffffff;
+  --surface-2: #faf8f4;
+  --surface-hover: #f5f2eb;
+  --border: rgba(30, 27, 22, 0.08);
+  --shadow: 0 4px 20px rgba(34, 29, 20, 0.06), 0 1px 3px rgba(34, 29, 20, 0.04);
+  --shadow-lg: 0 14px 40px rgba(34, 29, 20, 0.14);
+  --text: #1f1d1a;
+  --text-muted: #6e685f;
+  --accent: #2563eb;
+  --accent-soft: rgba(37, 99, 235, 0.12);
+  --success: #16a34a;
+  --success-soft: rgba(22, 163, 74, 0.13);
+  --warning: #d97706;
+  --warning-soft: rgba(217, 119, 6, 0.14);
+  --danger: #dc2626;
+  --danger-soft: rgba(220, 38, 38, 0.12);
+  --radius-card: 24px;
+  --radius-md: 14px;
+  --radius-sm: 10px;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+[data-theme="oled"] {
+  --bg: #000000;
+  --bg-subtle: #0e1015;
+  --surface: #12141a;
+  --surface-2: #191c24;
+  --surface-hover: #212530;
+  --border: rgba(255, 255, 255, 0.09);
+  --shadow: 0 4px 20px rgba(0, 0, 0, 0.55);
+  --shadow-lg: 0 18px 48px rgba(0, 0, 0, 0.75);
+  --text: #f3f4f6;
+  --text-muted: #9ca3af;
+  --accent: #60a5fa;
+  --accent-soft: rgba(96, 165, 250, 0.16);
+  --success: #4ade80;
+  --success-soft: rgba(74, 222, 128, 0.16);
+  --warning: #fbbf24;
+  --warning-soft: rgba(251, 191, 36, 0.16);
+  --danger: #f87171;
+  --danger-soft: rgba(248, 113, 113, 0.16);
+}
+
+[data-theme="slate"] {
+  --bg: #0f172a;
+  --bg-subtle: #162033;
+  --surface: #1e293b;
+  --surface-2: #263348;
+  --surface-hover: #2f3f57;
+  --border: rgba(148, 163, 184, 0.14);
+  --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 18px 48px rgba(0, 0, 0, 0.55);
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+  --accent: #38bdf8;
+  --accent-soft: rgba(56, 189, 248, 0.16);
+  --success: #34d399;
+  --success-soft: rgba(52, 211, 153, 0.16);
+  --warning: #fbbf24;
+  --warning-soft: rgba(251, 191, 36, 0.16);
+  --danger: #fb7185;
+  --danger-soft: rgba(251, 113, 133, 0.16);
+}
+
+[data-theme="sage"] {
+  --bg: #e7efe9;
+  --bg-subtle: #d9e5dc;
+  --surface: #ffffff;
+  --surface-2: #f4f8f5;
+  --surface-hover: #eaf2ec;
+  --border: rgba(22, 58, 38, 0.09);
+  --shadow: 0 4px 20px rgba(20, 56, 36, 0.06);
+  --shadow-lg: 0 14px 40px rgba(20, 56, 36, 0.14);
+  --text: #15261c;
+  --text-muted: #546c5e;
+  --accent: #15803d;
+  --accent-soft: rgba(21, 128, 61, 0.12);
+  --success: #16a34a;
+  --success-soft: rgba(22, 163, 74, 0.14);
+  --warning: #c27803;
+  --warning-soft: rgba(194, 120, 3, 0.14);
+  --danger: #dc2626;
+  --danger-soft: rgba(220, 38, 38, 0.12);
+}
+
+[data-theme="sunset"] {
+  --bg: #f6ebe6;
+  --bg-subtle: #eddcd4;
+  --surface: #fffdfc;
+  --surface-2: #fbf4f1;
+  --surface-hover: #f5eae5;
+  --border: rgba(90, 42, 24, 0.09);
+  --shadow: 0 4px 20px rgba(90, 42, 24, 0.07);
+  --shadow-lg: 0 14px 40px rgba(90, 42, 24, 0.14);
+  --text: #2a1812;
+  --text-muted: #7a584d;
+  --accent: #ea580c;
+  --accent-soft: rgba(234, 88, 12, 0.13);
+  --success: #15803d;
+  --success-soft: rgba(21, 128, 61, 0.12);
+  --warning: #d97706;
+  --warning-soft: rgba(217, 119, 6, 0.14);
+  --danger: #dc2626;
+  --danger-soft: rgba(220, 38, 38, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.4;
+  overscroll-behavior-y: contain;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ==========================================================================
+   App Shell & Top Bar
+   ========================================================================== */
+
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: max(12px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  gap: 14px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  flex-wrap: wrap;
+  position: sticky;
+  top: 10px;
+  z-index: 30;
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.clock-block {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 12px;
+  transition: background 0.15s;
+}
+
+.clock-block:hover {
+  background: var(--surface-hover);
+}
+
+.clock-time {
+  font-size: 1.85rem;
+  font-weight: 750;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.clock-meta {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.dot-sep {
+  opacity: 0.45;
+}
+
+.topbar-center {
+  flex: 1 1 auto;
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+}
+
+@media (max-width: 1080px) {
+  .topbar-center {
+    order: 3;
+    flex: 1 1 100%;
+    justify-content: flex-start;
+  }
+}
+
+.profile-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--surface-2);
+  padding: 4px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  overflow-x: auto;
+  max-width: 100%;
+  scrollbar-width: none;
+}
+
+.profile-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.profile-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: nowrap;
+  transition: all 0.16s ease;
+}
+
+.profile-chip:hover {
+  background: var(--surface-hover);
+  color: var(--text);
+}
+
+.profile-chip.active {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.icon-btn, .pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 38px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  cursor: pointer;
+  font-size: 0.86rem;
+  font-weight: 600;
+  transition: transform 0.1s, background 0.15s, border-color 0.15s;
+}
+
+.icon-btn {
+  width: 38px;
+  padding: 0;
+}
+
+.pill-btn {
+  padding: 0 13px;
+}
+
+.icon-btn:hover, .pill-btn:hover {
+  background: var(--surface-hover);
+}
+
+.icon-btn:active, .pill-btn:active {
+  transform: scale(0.96);
+}
+
+.icon-btn.active, .pill-btn.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.primary-btn {
+  background: var(--accent);
+  color: #fff;
+  border-color: transparent;
+}
+
+.primary-btn:hover {
+  background: var(--accent);
+  filter: brightness(1.08);
+}
+
+.danger-btn {
+  background: var(--danger-soft);
+  color: var(--danger);
+  border-color: transparent;
+}
+
+.sync-pill .status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--success);
+}
+
+.sync-pill.syncing .status-dot {
+  background: var(--warning);
+  animation: pulse 1s infinite;
+}
+
+.sync-pill.error .status-dot {
+  background: var(--danger);
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.8); }
+}
+
+.edit-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 18px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  border-radius: 16px;
+  color: var(--text);
+  font-size: 0.9rem;
+}
+
+/* ==========================================================================
+   Modular Responsive Tablet Grid
+   ========================================================================== */
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-auto-rows: 260px;
+  grid-auto-flow: dense;
+  gap: 16px;
+  flex: 1;
+}
+
+/* Card Sizes */
+.card.size-sm   { grid-column: span 4; grid-row: span 1; }
+.card.size-md   { grid-column: span 6; grid-row: span 1; }
+.card.size-tall { grid-column: span 4; grid-row: span 2; }
+.card.size-lg   { grid-column: span 6; grid-row: span 2; }
+.card.size-wide { grid-column: span 8; grid-row: span 1; }
+.card.size-xl   { grid-column: span 8; grid-row: span 2; }
+.card.size-full { grid-column: span 12; grid-row: span 2; }
+
+@media (max-width: 1080px) {
+  /* Portrait Android Tablet (800px - 1080px) */
+  .dashboard-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-auto-rows: 255px;
+  }
+  .card.size-sm   { grid-column: span 3; grid-row: span 1; }
+  .card.size-md   { grid-column: span 6; grid-row: span 1; }
+  .card.size-tall { grid-column: span 3; grid-row: span 2; }
+  .card.size-lg   { grid-column: span 6; grid-row: span 2; }
+  .card.size-wide { grid-column: span 6; grid-row: span 1; }
+  .card.size-xl   { grid-column: span 6; grid-row: span 2; }
+  .card.size-full { grid-column: span 6; grid-row: span 2; }
+}
+
+@media (max-width: 640px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+    grid-auto-rows: minmax(240px, auto);
+  }
+  .card.size-sm, .card.size-md, .card.size-tall,
+  .card.size-lg, .card.size-wide, .card.size-xl, .card.size-full {
+    grid-column: span 1;
+    grid-row: span 1;
+    min-height: 280px;
+  }
+  .card.size-tall, .card.size-lg, .card.size-xl, .card.size-full {
+    min-height: 440px;
+  }
+  .clock-meta {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   Widget Card Chrome
+   ========================================================================== */
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.card.editing {
+  border: 2px dashed var(--accent);
+  cursor: grab;
+}
+
+.card.dragging {
+  opacity: 0.45;
+  transform: scale(0.98);
+}
+
+.card.drag-over {
+  border: 2px solid var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 14px 16px 8px 16px;
+  flex-shrink: 0;
+}
+
+.card-title-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.card-icon {
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+.card-title {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.card-mini-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  min-width: 28px;
+  padding: 0 8px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: var(--surface-2);
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 0.78rem;
+  font-weight: 600;
+  transition: background 0.15s, color 0.15s;
+}
+
+.card-mini-btn:hover {
+  background: var(--surface-hover);
+  color: var(--text);
+}
+
+.card-mini-btn.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.card-body {
+  flex: 1;
+  min-height: 0;
+  padding: 4px 16px 14px 16px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  scrollbar-width: thin;
+}
+
+.card-edit-overlay {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 8px 12px;
+  background: var(--surface-2);
+  border-top: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.size-chips {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.size-chip {
+  padding: 3px 8px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.size-chip.active {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+/* ==========================================================================
+   Calendar Widget
+   ========================================================================== */
+
+.next-event-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  background: var(--accent-soft);
+  border-left: 4px solid var(--accent);
+  flex-shrink: 0;
+}
+
+.next-event-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+}
+
+.next-event-title {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.next-event-time {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.calendar-agenda {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.agenda-day-label {
+  font-size: 0.76rem;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.agenda-day-label.today {
+  color: var(--accent);
+}
+
+.event-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  margin-bottom: 6px;
+}
+
+.event-bar {
+  width: 4px;
+  align-self: stretch;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.event-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.event-title {
+  font-weight: 650;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.event-meta {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.cal-quick-apps {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding-top: 6px;
+  border-top: 1px solid var(--border);
+  margin-top: auto;
+}
+
+.cal-app-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--text);
+}
+
+.cal-app-pill:hover {
+  background: var(--surface-hover);
+}
+
+.month-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  text-align: center;
+}
+
+.month-dow {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  padding-bottom: 4px;
+}
+
+.month-cell {
+  padding: 6px 2px;
+  border-radius: 10px;
+  font-size: 0.82rem;
+  background: var(--surface-2);
+  min-height: 44px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  cursor: pointer;
+}
+
+.month-cell.other-month {
+  opacity: 0.35;
+}
+
+.month-cell.today {
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+}
+
+.month-dots {
+  display: flex;
+  gap: 2px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.month-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+}
+
+/* ==========================================================================
+   Weather Widget
+   ========================================================================== */
+
+.weather-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.weather-temp-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.weather-emoji {
+  font-size: 2.8rem;
+  line-height: 1;
+}
+
+.weather-temp {
+  font-size: 2.5rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.weather-desc {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.weather-loc {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.weather-stats {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.weather-stat-chip {
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+
+.weather-forecast {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  margin-top: auto;
+}
+
+.forecast-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 7px 4px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  font-size: 0.76rem;
+}
+
+.forecast-temps {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.forecast-low {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   Freeform Pen & Touch Whiteboard Card
+   ========================================================================== */
+
+.whiteboard-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+  min-height: 0;
+}
+
+.ink-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 6px 8px;
+  background: var(--surface-2);
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+.ink-swatches {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.ink-swatch {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.12s;
+}
+
+.ink-swatch.active {
+  transform: scale(1.18);
+  border-color: var(--text);
+  box-shadow: 0 0 0 2px var(--surface);
+}
+
+.ink-canvas-box {
+  position: relative;
+  flex: 1;
+  min-height: 140px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+  background: #ffffff;
+  touch-action: none;
+}
+
+.ink-canvas-box.paper-dots {
+  background-color: #ffffff;
+  background-image: radial-gradient(#cbd5e1 1.25px, transparent 1.25px);
+  background-size: 18px 18px;
+}
+
+.ink-canvas-box.paper-ruled {
+  background-color: #fffdf5;
+  background-image: linear-gradient(to bottom, transparent 27px, #dbeafe 28px);
+  background-size: 100% 28px;
+}
+
+.ink-canvas-box.paper-dark {
+  background-color: #111827;
+}
+
+.ink-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.ink-badge {
+  position: absolute;
+  bottom: 8px;
+  right: 10px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.65);
+  color: #fff;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Lists: Chores, Groceries, Reminders, Notes, Meals
+   ========================================================================== */
+
+.quick-add-row {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.input-field {
+  flex: 1;
+  min-width: 0;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  font-size: 0.88rem;
+  outline: none;
+}
+
+.input-field:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.check-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  transition: opacity 0.15s;
+}
+
+.check-item.done {
+  opacity: 0.55;
+}
+
+.check-item.done .check-text {
+  text-decoration: line-through;
+}
+
+.check-box {
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  border: 2px solid var(--text-muted);
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  font-size: 0.8rem;
+  color: #fff;
+}
+
+.check-item.done .check-box {
+  background: var(--success);
+  border-color: var(--success);
+}
+
+.check-text {
+  flex: 1;
+  font-size: 0.9rem;
+  font-weight: 500;
+  word-break: break-word;
+}
+
+.tag-pill {
+  font-size: 0.72rem;
+  font-weight: 650;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.progress-bar-track {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: var(--success);
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+/* Meals */
+.meals-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.meal-row {
+  display: grid;
+  grid-template-columns: 54px 1fr;
+  gap: 8px;
+  align-items: center;
+  padding: 7px 10px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+
+.meal-row.today {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.meal-day {
+  font-weight: 750;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+}
+
+.meal-inputs {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.meal-slot {
+  font-size: 0.85rem;
+  cursor: pointer;
+  padding: 2px 4px;
+  border-radius: 6px;
+}
+
+.meal-slot:hover {
+  background: rgba(128, 128, 128, 0.12);
+}
+
+/* Sticky Notes */
+.notes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 8px;
+}
+
+.sticky-note {
+  padding: 10px 12px;
+  border-radius: 14px;
+  color: #1f1d1a;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 92px;
+  position: relative;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.sticky-note textarea {
+  width: 100%;
+  flex: 1;
+  border: none;
+  background: transparent;
+  resize: none;
+  outline: none;
+  font-size: 0.86rem;
+  color: #1f1d1a;
+  line-height: 1.35;
+}
+
+.sticky-note-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.72rem;
+  opacity: 0.7;
+}
+
+/* ==========================================================================
+   Countdown, Timer, Smart Home, Photos, Trivia, Mirror
+   ========================================================================== */
+
+.countdown-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  flex: 1;
+  gap: 8px;
+}
+
+.countdown-boxes {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+.cd-box {
+  min-width: 58px;
+  padding: 10px 8px;
+  border-radius: 14px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+
+.cd-num {
+  font-size: 1.55rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.cd-unit {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+/* Timer */
+.timer-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex: 1;
+}
+
+.timer-display {
+  font-size: 2.3rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.timer-presets {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* Smart Home */
+.ha-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+  gap: 8px;
+}
+
+.ha-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.16s ease;
+}
+
+.ha-tile.on {
+  background: var(--warning-soft);
+  border-color: var(--warning);
+}
+
+.ha-tile-icon {
+  font-size: 1.4rem;
+}
+
+.ha-tile-name {
+  font-weight: 700;
+  font-size: 0.86rem;
+}
+
+.ha-tile-state {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  font-weight: 650;
+}
+
+/* Photo Frame */
+.photo-frame {
+  position: relative;
+  flex: 1;
+  min-height: 150px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #111827;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  animation: kenburns 16s ease-in-out infinite alternate;
+}
+
+@keyframes kenburns {
+  from { transform: scale(1); }
+  to { transform: scale(1.07); }
+}
+
+.photo-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 18px 12px 10px 12px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.72));
+  color: #fff;
+  font-size: 0.82rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Trivia */
+.trivia-card-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 1;
+  gap: 10px;
+}
+
+.trivia-q {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.trivia-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.trivia-opt {
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  cursor: pointer;
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-align: left;
+}
+
+.trivia-opt.correct {
+  background: var(--success-soft);
+  border-color: var(--success);
+  color: var(--success);
+}
+
+.trivia-opt.wrong {
+  background: var(--danger-soft);
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+/* Mirror */
+.mirror-box {
+  position: relative;
+  flex: 1;
+  min-height: 150px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #0f172a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 10px;
+  color: #e2e8f0;
+  text-align: center;
+  padding: 12px;
+}
+
+.mirror-box video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1);
+  border-radius: 14px;
+}
+
+/* ==========================================================================
+   Standby / Always-On Screensaver Overlay
+   ========================================================================== */
+
+.standby-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: #05070c;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  animation: fadeIn 0.35s ease;
+}
+
+.standby-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0.28;
+  filter: blur(2px);
+}
+
+.standby-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.standby-time {
+  font-size: clamp(4.5rem, 15vw, 9.5rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.standby-date {
+  font-size: clamp(1.2rem, 3vw, 2rem);
+  font-weight: 500;
+  opacity: 0.85;
+}
+
+.standby-widgets {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+.standby-pill {
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.standby-hint {
+  margin-top: 28px;
+  font-size: 0.85rem;
+  opacity: 0.45;
+}
+
+/* ==========================================================================
+   Modal & Settings Sheet
+   ========================================================================== */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modal-sheet {
+  width: min(740px, 100%);
+  max-height: 88vh;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.modal-sheet.fullscreen-sheet {
+  width: min(1160px, 96vw);
+  height: 90vh;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.modal-header h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.modal-body {
+  padding: 18px 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  flex: 1;
+}
+
+.widget-catalog {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+  gap: 10px;
+}
+
+.catalog-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  cursor: pointer;
+  text-align: left;
+  transition: transform 0.12s, border-color 0.15s;
+}
+
+.catalog-item:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.catalog-emoji {
+  font-size: 1.6rem;
+}
+
+.catalog-name {
+  font-weight: 700;
+  font-size: 0.94rem;
+}
+
+.catalog-desc {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.tabs-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 10px;
+}
+
+.tab-btn {
+  padding: 7px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 650;
+}
+
+.tab-btn.active {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.form-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.info-box {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+.info-box code {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--bg-subtle);
+}
+
+/* Toast */
+.toast-container {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 120;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.toast {
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: #111827;
+  color: #fff;
+  font-size: 0.88rem;
+  font-weight: 600;
+  box-shadow: var(--shadow-lg);
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.empty-state {
+  text-align: center;
+  padding: 20px 12px;
+  color: var(--text-muted);
+  font-size: 0.86rem;
+}
+
+</style>
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top Tablet Status & Control Bar -->
+    <header class="topbar" role="banner">
+      <div class="topbar-left">
+        <div class="clock-block" id="clock-block" title="Tap for Standby Mode">
+          <div class="clock-time" id="top-time">12:00</div>
+          <div class="clock-meta">
+            <span id="top-date">Monday, Nov 30</span>
+            <span class="dot-sep">•</span>
+            <span id="top-greeting">Good Afternoon</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-center">
+        <div class="profile-bar" id="profile-bar" aria-label="Family Profiles"></div>
+      </div>
+
+      <div class="topbar-right">
+        <button class="pill-btn sync-pill" id="btn-sync-status" title="Storage & Sync Settings">
+          <span class="status-dot"></span>
+          <span id="sync-label">Local</span>
+        </button>
+        <button class="icon-btn" id="btn-wakelock" title="Keep Tablet Screen Awake">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+        </button>
+        <button class="icon-btn" id="btn-standby" title="Standby / Screensaver Mode">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="pill-btn" id="btn-edit-layout" title="Customize & Reorder Cards">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+          <span>Layout</span>
+        </button>
+        <button class="pill-btn primary-btn" id="btn-add-card" title="Add Widget Card">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+          <span>Add Card</span>
+        </button>
+        <button class="icon-btn" id="btn-settings" title="Hub Settings & Hosting">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Edit Mode Banner -->
+    <div class="edit-banner hidden" id="edit-banner">
+      <span><strong>Edit Layout Mode:</strong> Drag cards to reorder, resize cards with size chips, or remove cards.</span>
+      <button class="pill-btn primary-btn" id="btn-done-edit">Done Editing</button>
+    </div>
+
+    <!-- Modular Dashboard Grid -->
+    <main class="dashboard-grid" id="dashboard-grid" role="main"></main>
+
+    <!-- Standby / Always-On Screensaver Overlay -->
+    <section class="standby-overlay hidden" id="standby-overlay" aria-label="Standby Mode">
+      <div class="standby-bg" id="standby-bg"></div>
+      <div class="standby-content">
+        <div class="standby-time" id="standby-time">12:00</div>
+        <div class="standby-date" id="standby-date">Monday, November 30</div>
+        <div class="standby-widgets">
+          <div class="standby-pill" id="standby-weather">🌤️ --°</div>
+          <div class="standby-pill" id="standby-next-event">📅 No upcoming events</div>
+        </div>
+        <div class="standby-hint">Tap anywhere to wake DockyDroid</div>
+      </div>
+    </section>
+
+    <!-- Universal Modal Container -->
+    <div class="modal-backdrop hidden" id="modal-backdrop" role="dialog" aria-modal="true">
+      <div class="modal-sheet" id="modal-sheet">
+        <div class="modal-header">
+          <h2 id="modal-title">Modal</h2>
+          <button class="icon-btn" id="modal-close" aria-label="Close">✕</button>
+        </div>
+        <div class="modal-body" id="modal-body"></div>
+      </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toast-container" aria-live="polite"></div>
+  </div>
+
+  <script>
+(function() {
+function escapeHtml(str = '') {
+  return String(str).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+// ---- js/state.js ----
+// ============================================================================
+// DockyDroid — State Schema, Defaults, and Widget Catalog
+// ============================================================================
+const WIDGET_CATALOG = [
+  {
+    type: 'calendar',
+    name: 'Calendar & Agenda',
+    icon: '📅',
+    desc: 'Multi-calendar feed (Google, Outlook, iCloud, Nextcloud, Proton, .ics, local) + Android app launchers.',
+    defaultSize: 'size-lg'
+  },
+  {
+    type: 'weather',
+    name: 'Weather Forecast',
+    icon: '⛅',
+    desc: 'Live Open-Meteo conditions, feels-like, wind, and 5-day forecast (no API key needed).',
+    defaultSize: 'size-md'
+  },
+  {
+    type: 'whiteboard',
+    name: 'Freeform Pen & Sketch',
+    icon: '✍️',
+    desc: 'Write or draw freeform with stylus (pressure + palm rejection) or finger. Add multiple pads!',
+    defaultSize: 'size-lg'
+  },
+  {
+    type: 'reminders',
+    name: 'Reminders & Tasks',
+    icon: '✅',
+    desc: 'Quick household reminders assignable to any family member.',
+    defaultSize: 'size-sm'
+  },
+  {
+    type: 'chores',
+    name: 'Chores Tracker',
+    icon: '🧹',
+    desc: 'Daily & weekly family chores with progress bar and member tags.',
+    defaultSize: 'size-sm'
+  },
+  {
+    type: 'groceries',
+    name: 'Grocery List',
+    icon: '🛒',
+    desc: 'Shared family shopping list with check-off and one-tap clear.',
+    defaultSize: 'size-sm'
+  },
+  {
+    type: 'meals',
+    name: 'Meal Planner',
+    icon: '🍽️',
+    desc: 'Weekly household meal plan (tap any day to edit meals).',
+    defaultSize: 'size-md'
+  },
+  {
+    type: 'notes',
+    name: 'Family Sticky Notes',
+    icon: '📝',
+    desc: 'Colorful shared sticky notes for quick household messages.',
+    defaultSize: 'size-md'
+  },
+  {
+    type: 'countdown',
+    name: 'Countdown',
+    icon: '⏳',
+    desc: 'Count down days, hours & minutes to birthdays, trips, or holidays.',
+    defaultSize: 'size-sm'
+  },
+  {
+    type: 'timer',
+    name: 'Kitchen Timer',
+    icon: '⏱️',
+    desc: 'Glanceable kitchen/activity timer with quick presets and chime.',
+    defaultSize: 'size-sm'
+  },
+  {
+    type: 'smarthome',
+    name: 'Smart Home (HA)',
+    icon: '💡',
+    desc: 'Control local Home Assistant lights, switches & fans (includes demo mode).',
+    defaultSize: 'size-md'
+  },
+  {
+    type: 'photos',
+    name: 'Photo Slideshow',
+    icon: '🖼️',
+    desc: 'Digital photo frame from NAS folder, uploaded photos, or image URLs.',
+    defaultSize: 'size-sm'
+  },
+  {
+    type: 'trivia',
+    name: 'Daily Trivia',
+    icon: '🧠',
+    desc: 'Interactive family trivia questions with instant scoring.',
+    defaultSize: 'size-sm'
+  },
+  {
+    type: 'mirror',
+    name: 'Front Mirror',
+    icon: '🪞',
+    desc: 'Uses tablet front camera for a quick mirror check & snapshot.',
+    defaultSize: 'size-sm'
+  }
+];
+const ANDROID_CALENDAR_APPS = [
+  { id: 'gcal', name: 'Google Calendar', icon: '📅', url: 'https://calendar.google.com', androidIntent: 'intent:#Intent;package=com.google.android.calendar;end' },
+  { id: 'outlook', name: 'Outlook', icon: '📧', url: 'https://outlook.live.com/calendar/', androidIntent: 'intent:#Intent;package=com.microsoft.office.outlook;end' },
+  { id: 'samsung', name: 'Samsung Calendar', icon: '🗓️', url: 'content://com.android.calendar/time/', androidIntent: 'intent:#Intent;package=com.samsung.android.calendar;end' },
+  { id: 'proton', name: 'Proton Calendar', icon: '🛡️', url: 'https://calendar.proton.me', androidIntent: 'intent:#Intent;package=me.proton.android.calendar;end' },
+  { id: 'fossify', name: 'Fossify / Simple Cal', icon: '🐧', url: 'content://com.android.calendar/time/', androidIntent: 'intent:#Intent;package=org.fossify.calendar;end' },
+  { id: 'nextcloud', name: 'Nextcloud / CalDAV', icon: '☁️', url: 'https://nextcloud.com', androidIntent: 'intent:#Intent;package=at.bitfire.davdroid;end' }
+];
+function uid(prefix = 'id') {
+  return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
+}
+function createDefaultState() {
+  const today = new Date();
+  const isoDate = (offsetDays) => {
+    const d = new Date(today);
+    d.setDate(d.getDate() + offsetDays);
+    return d.toISOString().slice(0, 10);
+  };
+  const nextMonth = new Date(today);
+  nextMonth.setDate(nextMonth.getDate() + 25);
+
+  return {
+    version: 1,
+    updatedAt: Date.now(),
+    settings: {
+      hubName: 'Family Hub',
+      theme: 'warm',
+      clock24h: false,
+      standbyIdleMinutes: 5,
+      autoWakeLock: true,
+      storageMode: 'auto', // auto | local | nas | gas | gdrive
+      nasUrl: '',
+      gdriveClientId: '',
+      weather: {
+        city: 'San Francisco',
+        lat: 37.7749,
+        lon: -122.4194,
+        unit: 'F'
+      },
+      homeAssistant: {
+        url: '',
+        token: '',
+        demoMode: true,
+        entities: [
+          { id: 'light.living_room', name: 'Living Room', icon: '💡', state: 'on', domain: 'light' },
+          { id: 'light.kitchen', name: 'Kitchen Island', icon: '🍳', state: 'on', domain: 'light' },
+          { id: 'fan.bedroom', name: 'Bedroom Fan', icon: '🌀', state: 'off', domain: 'fan' },
+          { id: 'switch.porch', name: 'Front Porch', icon: '🏡', state: 'off', domain: 'switch' }
+        ]
+      }
+    },
+    activeProfileId: 'all',
+    profiles: [
+      { id: 'all', name: 'Everyone', emoji: '🏠', color: '#2563eb' },
+      { id: 'p1', name: 'Alex', emoji: '🦊', color: '#ea580c' },
+      { id: 'p2', name: 'Sam', emoji: '🌿', color: '#16a34a' },
+      { id: 'p3', name: 'Kids', emoji: '🚀', color: '#9333ea' }
+    ],
+    calendars: [
+      {
+        id: 'cal_local',
+        name: 'Household Schedule',
+        type: 'local',
+        color: '#2563eb',
+        profileId: 'all',
+        enabled: true,
+        url: ''
+      }
+    ],
+    localEvents: [
+      {
+        id: 'ev1',
+        calendarId: 'cal_local',
+        title: 'Family Dinner & Board Games',
+        date: isoDate(0),
+        startTime: '18:30',
+        endTime: '20:30',
+        allDay: false,
+        location: 'Dining Room',
+        profileId: 'all'
+      },
+      {
+        id: 'ev2',
+        calendarId: 'cal_local',
+        title: 'Soccer Practice',
+        date: isoDate(1),
+        startTime: '16:00',
+        endTime: '17:30',
+        allDay: false,
+        location: 'Community Park',
+        profileId: 'p3'
+      },
+      {
+        id: 'ev3',
+        calendarId: 'cal_local',
+        title: 'Dentist Appointment',
+        date: isoDate(2),
+        startTime: '10:30',
+        endTime: '11:30',
+        allDay: false,
+        location: 'Downtown Dental',
+        profileId: 'p1'
+      }
+    ],
+    reminders: [
+      { id: 'rem1', text: 'Sign school permission slip', done: false, profileId: 'p3', time: '5:00 PM' },
+      { id: 'rem2', text: 'Water patio plants', done: false, profileId: 'p2', time: 'Today' },
+      { id: 'rem3', text: 'Pick up dry cleaning', done: true, profileId: 'p1', time: 'Done' }
+    ],
+    chores: [
+      { id: 'ch1', text: 'Unload dishwasher', done: true, profileId: 'p1', freq: 'Daily' },
+      { id: 'ch2', text: 'Feed the dog', done: false, profileId: 'p3', freq: 'Daily' },
+      { id: 'ch3', text: 'Take out recycling', done: false, profileId: 'p2', freq: 'Weekly' },
+      { id: 'ch4', text: 'Tidy playroom', done: false, profileId: 'p3', freq: 'Daily' }
+    ],
+    groceries: [
+      { id: 'gr1', text: 'Oat milk', done: false, aisle: 'Dairy' },
+      { id: 'gr2', text: 'Fresh berries & bananas', done: false, aisle: 'Produce' },
+      { id: 'gr3', text: 'Sourdough bread', done: false, aisle: 'Bakery' },
+      { id: 'gr4', text: 'Coffee beans', done: true, aisle: 'Pantry' }
+    ],
+    meals: [
+      { day: 'Mon', meal: 'Sheet-pan Lemon Chicken & Veggies' },
+      { day: 'Tue', meal: 'Taco Tuesday (Black Bean & Avocado)' },
+      { day: 'Wed', meal: 'Creamy Pesto Pasta + Salad' },
+      { day: 'Thu', meal: 'Teriyaki Salmon Bowls' },
+      { day: 'Fri', meal: 'Homemade Pizza Night 🍕' },
+      { day: 'Sat', meal: 'Burgers on the Grill' },
+      { day: 'Sun', meal: 'Slow-Cooker Chili & Cornbread' }
+    ],
+    notes: [
+      { id: 'n1', text: 'Wi-Fi Guest Pass: SunnyHome2026', color: '#fef08a', author: 'Alex' },
+      { id: 'n2', text: 'Package arriving tomorrow — needs signature!', color: '#bfdbfe', author: 'Sam' },
+      { id: 'n3', text: 'Library books due Friday 📚', color: '#bbf7d0', author: 'Kids' }
+    ],
+    photos: [
+      {
+        id: 'ph1',
+        url: 'data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1e3a8a"/><stop offset="55%" stop-color="#3b82f6"/><stop offset="100%" stop-color="#f59e0b"/></linearGradient></defs><rect width="800" height="500" fill="url(#g1)"/><circle cx="620" cy="130" r="64" fill="#fef08a" opacity="0.9"/><path d="M0 370 Q200 250 400 340 T800 310 L800 500 L0 500 Z" fill="#1e293b" opacity="0.85"/><path d="M0 420 Q260 330 520 410 T800 380 L800 500 L0 500 Z" fill="#0f172a"/></svg>`),
+        caption: 'Add your own family photos or NAS /photos folder!'
+      },
+      {
+        id: 'ph2',
+        url: 'data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500"><defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#065f46"/><stop offset="60%" stop-color="#10b981"/><stop offset="100%" stop-color="#a7f3d0"/></linearGradient></defs><rect width="800" height="500" fill="url(#g2)"/><circle cx="200" cy="140" r="52" fill="#ecfdf5" opacity="0.85"/><path d="M0 380 Q180 280 390 360 T800 330 L800 500 L0 500 Z" fill="#064e3b" opacity="0.9"/></svg>`),
+        caption: 'Morning Meadow — DockyDroid Frame'
+      }
+    ],
+    cards: [
+      { id: 'card_cal', type: 'calendar', title: 'Today & Upcoming', size: 'size-lg', config: { view: 'agenda', showQuickApps: true } },
+      { id: 'card_weather', type: 'weather', title: 'Weather', size: 'size-md', config: {} },
+      { id: 'card_ink', type: 'whiteboard', title: 'Freeform Sketch & Pen Pad', size: 'size-lg', config: { paper: 'dots', penOnly: false, dataUrl: '' } },
+      { id: 'card_chores', type: 'chores', title: 'Chores', size: 'size-sm', config: {} },
+      { id: 'card_groceries', type: 'groceries', title: 'Groceries', size: 'size-sm', config: {} },
+      { id: 'card_reminders', type: 'reminders', title: 'Reminders', size: 'size-sm', config: {} },
+      { id: 'card_meals', type: 'meals', title: 'Weekly Meal Plan', size: 'size-md', config: {} },
+      { id: 'card_notes', type: 'notes', title: 'Sticky Notes', size: 'size-md', config: {} },
+      { id: 'card_ha', type: 'smarthome', title: 'Smart Home', size: 'size-md', config: {} },
+      { id: 'card_cd', type: 'countdown', title: 'Countdown', size: 'size-sm', config: { label: 'Winter Holiday 🎄', targetDate: nextMonth.toISOString().slice(0, 10) } },
+      { id: 'card_timer', type: 'timer', title: 'Kitchen Timer', size: 'size-sm', config: {} },
+      { id: 'card_photos', type: 'photos', title: 'Family Photos', size: 'size-sm', config: { intervalSec: 10 } },
+      { id: 'card_trivia', type: 'trivia', title: 'Daily Trivia', size: 'size-sm', config: {} }
+    ]
+  };
+}
+
+// ---- js/storage.js ----
+// ============================================================================
+// DockyDroid — Storage & Sync Engine
+// Supports:
+//   1. Self-Hosted Linux NAS Server (/api/state)
+//   2. Google Account / Google Apps Script Web App (google.script.run + Drive)
+//   3. Client-Side Google Drive Sync (OAuth2 GIS -> Drive appDataFolder)
+//   4. Offline-First LocalStorage + JSON Export/Import
+// ============================================================================
+
+const LOCAL_KEY = 'dockydroid_state_v1';
+const GDRIVE_FILE_NAME = 'dockydroid-state.json';
+class StorageEngine {
+  constructor(onStatusChange) {
+    this.onStatusChange = onStatusChange || (() => {});
+    this.mode = 'local'; // 'nas' | 'gas' | 'gdrive' | 'local'
+    this.saveTimer = null;
+    this.gdriveToken = null;
+    this.gdriveFileId = null;
+  }
+
+  isGasEnvironment() {
+    return typeof window !== 'undefined' && !!(window.google && window.google.script && window.google.script.run);
+  }
+
+  getNasBase(state) {
+    const custom = state?.settings?.nasUrl?.trim();
+    if (custom) return custom.replace(/\/+$/, '');
+    return '';
+  }
+
+  async detectBackend(localState) {
+    const preferred = localState?.settings?.storageMode || 'auto';
+
+    if (preferred === 'gas' || (preferred === 'auto' && this.isGasEnvironment())) {
+      if (this.isGasEnvironment()) {
+        this.mode = 'gas';
+        this.onStatusChange('gas', 'ok', 'Google Drive');
+        return 'gas';
+      }
+    }
+
+    if (preferred === 'nas' || preferred === 'auto') {
+      const base = this.getNasBase(localState);
+      if (window.location.protocol.startsWith('http')) {
+        try {
+          const res = await fetch(`${base}/api/health`, { method: 'GET', cache: 'no-store' });
+          if (res.ok) {
+            const info = await res.json();
+            if (info && info.service === 'dockydroid-nas') {
+              this.mode = 'nas';
+              this.onStatusChange('nas', 'ok', 'NAS Synced');
+              return 'nas';
+            }
+          }
+        } catch {
+          // Not running on NAS backend; continue fallback
+        }
+      }
+    }
+
+    if (preferred === 'gdrive' && localState?.settings?.gdriveClientId) {
+      this.mode = 'gdrive';
+      this.onStatusChange('gdrive', 'ok', 'Google Drive');
+      return 'gdrive';
+    }
+
+    this.mode = 'local';
+    this.onStatusChange('local', 'ok', 'Local');
+    return 'local';
+  }
+
+  loadLocal() {
+    try {
+      const raw = localStorage.getItem(LOCAL_KEY);
+      if (!raw) return createDefaultState();
+      const parsed = JSON.parse(raw);
+      return this.mergeWithDefaults(parsed);
+    } catch {
+      return createDefaultState();
+    }
+  }
+
+  mergeWithDefaults(parsed) {
+    const def = createDefaultState();
+    return {
+      ...def,
+      ...parsed,
+      settings: {
+        ...def.settings,
+        ...(parsed.settings || {}),
+        weather: { ...def.settings.weather, ...(parsed.settings?.weather || {}) },
+        homeAssistant: { ...def.settings.homeAssistant, ...(parsed.settings?.homeAssistant || {}) }
+      }
+    };
+  }
+
+  async load() {
+    const local = this.loadLocal();
+    const detected = await this.detectBackend(local);
+
+    if (detected === 'nas') {
+      try {
+        this.onStatusChange('nas', 'syncing', 'Syncing NAS…');
+        const base = this.getNasBase(local);
+        const res = await fetch(`${base}/api/state`, { cache: 'no-store' });
+        if (res.ok) {
+          const remote = await res.json();
+          if (remote && remote.cards && (!local.updatedAt || (remote.updatedAt || 0) >= local.updatedAt)) {
+            const merged = this.mergeWithDefaults(remote);
+            localStorage.setItem(LOCAL_KEY, JSON.stringify(merged));
+            this.onStatusChange('nas', 'ok', 'NAS Synced');
+            return merged;
+          }
+        }
+        this.onStatusChange('nas', 'ok', 'NAS Synced');
+      } catch {
+        this.onStatusChange('nas', 'error', 'NAS Offline');
+      }
+    } else if (detected === 'gas') {
+      try {
+        this.onStatusChange('gas', 'syncing', 'Loading Drive…');
+        const remote = await this.gasCall('loadState');
+        if (remote && remote.cards) {
+          const merged = this.mergeWithDefaults(remote);
+          localStorage.setItem(LOCAL_KEY, JSON.stringify(merged));
+          this.onStatusChange('gas', 'ok', 'Google Drive');
+          return merged;
+        }
+        this.onStatusChange('gas', 'ok', 'Google Drive');
+      } catch {
+        this.onStatusChange('gas', 'error', 'Drive Error');
+      }
+    }
+
+    return local;
+  }
+
+  save(state) {
+    state.updatedAt = Date.now();
+    try {
+      localStorage.setItem(LOCAL_KEY, JSON.stringify(state));
+    } catch (err) {
+      console.warn('LocalStorage quota warning:', err);
+    }
+
+    clearTimeout(this.saveTimer);
+    this.saveTimer = setTimeout(() => this.pushRemote(state), 650);
+  }
+
+  async pushRemote(state) {
+    if (this.mode === 'nas') {
+      try {
+        this.onStatusChange('nas', 'syncing', 'Saving NAS…');
+        const base = this.getNasBase(state);
+        const res = await fetch(`${base}/api/state`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(state)
+        });
+        if (!res.ok) throw new Error('NAS save failed');
+        this.onStatusChange('nas', 'ok', 'NAS Synced');
+      } catch {
+        this.onStatusChange('nas', 'error', 'NAS Offline');
+      }
+    } else if (this.mode === 'gas') {
+      try {
+        this.onStatusChange('gas', 'syncing', 'Saving Drive…');
+        await this.gasCall('saveState', JSON.stringify(state));
+        this.onStatusChange('gas', 'ok', 'Google Drive');
+      } catch {
+        this.onStatusChange('gas', 'error', 'Drive Error');
+      }
+    } else if (this.mode === 'gdrive' && this.gdriveToken) {
+      try {
+        this.onStatusChange('gdrive', 'syncing', 'Saving Drive…');
+        await this.saveToGoogleDriveApi(state);
+        this.onStatusChange('gdrive', 'ok', 'Drive Synced');
+      } catch {
+        this.onStatusChange('gdrive', 'error', 'Drive Auth');
+      }
+    }
+  }
+
+  gasCall(fnName, ...args) {
+    return new Promise((resolve, reject) => {
+      if (!this.isGasEnvironment()) return reject(new Error('Not in Google Apps Script'));
+      window.google.script.run
+        .withSuccessHandler(resolve)
+        .withFailureHandler(reject)[fnName](...args);
+    });
+  }
+
+  // ---- Direct Google Drive REST v3 Sync via Google Identity Services ----
+  async connectGoogleDriveOAuth(clientId) {
+    if (!clientId) throw new Error('Enter a Google OAuth 2.0 Client ID first.');
+    if (!window.google?.accounts?.oauth2) {
+      await new Promise((resolve, reject) => {
+        const s = document.createElement('script');
+        s.src = 'https://accounts.google.com/gsi/client';
+        s.onload = resolve;
+        s.onerror = () => reject(new Error('Could not load Google Identity Services'));
+        document.head.appendChild(s);
+      });
+    }
+
+    return new Promise((resolve, reject) => {
+      const tokenClient = window.google.accounts.oauth2.initTokenClient({
+        client_id: clientId,
+        scope: 'https://www.googleapis.com/auth/drive.appdata https://www.googleapis.com/auth/calendar.readonly',
+        callback: async (resp) => {
+          if (resp.error) return reject(new Error(resp.error));
+          this.gdriveToken = resp.access_token;
+          this.mode = 'gdrive';
+          this.onStatusChange('gdrive', 'ok', 'Drive Synced');
+          resolve(resp.access_token);
+        }
+      });
+      tokenClient.requestAccessToken({ prompt: 'consent' });
+    });
+  }
+
+  async findGoogleDriveFile() {
+    const q = encodeURIComponent(`name='${GDRIVE_FILE_NAME}' and trashed=false`);
+    const res = await fetch(`https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q=${q}&fields=files(id,name,modifiedTime)`, {
+      headers: { Authorization: `Bearer ${this.gdriveToken}` }
+    });
+    if (!res.ok) throw new Error('Drive list failed');
+    const data = await res.json();
+    return data.files?.[0]?.id || null;
+  }
+
+  async loadFromGoogleDriveApi() {
+    if (!this.gdriveToken) return null;
+    const fileId = await this.findGoogleDriveFile();
+    if (!fileId) return null;
+    this.gdriveFileId = fileId;
+    const res = await fetch(`https://www.googleapis.com/drive/v3/files/${fileId}?alt=media`, {
+      headers: { Authorization: `Bearer ${this.gdriveToken}` }
+    });
+    if (!res.ok) throw new Error('Drive download failed');
+    return await res.json();
+  }
+
+  async saveToGoogleDriveApi(state) {
+    if (!this.gdriveToken) return;
+    if (!this.gdriveFileId) {
+      this.gdriveFileId = await this.findGoogleDriveFile();
+    }
+    const body = JSON.stringify(state);
+
+    if (this.gdriveFileId) {
+      await fetch(`https://www.googleapis.com/upload/drive/v3/files/${this.gdriveFileId}?uploadType=media`, {
+        method: 'PATCH',
+        headers: {
+          Authorization: `Bearer ${this.gdriveToken}`,
+          'Content-Type': 'application/json'
+        },
+        body
+      });
+    } else {
+      const boundary = 'dockydroid_boundary_735323031399963166993862150';
+      const metadata = JSON.stringify({ name: GDRIVE_FILE_NAME, parents: ['appDataFolder'] });
+      const multipart =
+        `--${boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${metadata}\r\n` +
+        `--${boundary}\r\nContent-Type: application/json\r\n\r\n${body}\r\n--${boundary}--`;
+      const res = await fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart', {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${this.gdriveToken}`,
+          'Content-Type': `multipart/related; boundary=${boundary}`
+        },
+        body: multipart
+      });
+      const created = await res.json();
+      this.gdriveFileId = created.id;
+    }
+  }
+}
+
+// ---- js/ics.js ----
+// ============================================================================
+// DockyDroid — Universal Calendar Engine (RFC 5545 ICS / iCal / WebCal + Google)
+// Supports Google Calendar, Apple iCloud, Outlook/365, Nextcloud, Proton,
+// Fastmail, CalDAV .ics exports, local .ics imports, and native GAS calendars.
+// ============================================================================
+
+function unfoldIcsLines(raw) {
+  return raw
+    .replace(/\r\n/g, '\n')
+    .replace(/\r/g, '\n')
+    .replace(/\n[ \t]/g, '')
+    .split('\n');
+}
+
+function unescapeIcsText(val = '') {
+  return val
+    .replace(/\\n/gi, '\n')
+    .replace(/\\,/g, ',')
+    .replace(/\\;/g, ';')
+    .replace(/\\\\/g, '\\');
+}
+
+function parseIcsDate(value, params = '') {
+  if (!value) return null;
+  const clean = value.trim();
+  const isDateOnly = params.includes('VALUE=DATE') || /^\d{8}$/.test(clean);
+
+  if (isDateOnly) {
+    const y = Number(clean.slice(0, 4));
+    const m = Number(clean.slice(4, 6)) - 1;
+    const d = Number(clean.slice(6, 8));
+    return { date: new Date(y, m, d, 0, 0, 0), allDay: true };
+  }
+
+  const m = clean.match(/^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})(Z?)$/);
+  if (!m) return null;
+  const [, yr, mo, dy, hr, mi, sc, z] = m;
+  const date = z === 'Z'
+    ? new Date(Date.UTC(+yr, +mo - 1, +dy, +hr, +mi, +sc))
+    : new Date(+yr, +mo - 1, +dy, +hr, +mi, +sc);
+  return { date, allDay: false };
+}
+
+function expandRrule(baseEvent, rruleStr, windowStart, windowEnd) {
+  if (!rruleStr) return [baseEvent];
+  const parts = {};
+  rruleStr.split(';').forEach((kv) => {
+    const [k, v] = kv.split('=');
+    if (k && v) parts[k.toUpperCase()] = v;
+  });
+
+  const freq = parts.FREQ;
+  if (!['DAILY', 'WEEKLY', 'MONTHLY', 'YEARLY'].includes(freq)) return [baseEvent];
+
+  const interval = Math.max(1, parseInt(parts.INTERVAL || '1', 10));
+  const maxCount = parts.COUNT ? parseInt(parts.COUNT, 10) : 200;
+  const until = parts.UNTIL ? parseIcsDate(parts.UNTIL)?.date : null;
+  const durationMs = baseEvent.end.getTime() - baseEvent.start.getTime();
+
+  const instances = [];
+  let cursor = new Date(baseEvent.start);
+  let count = 0;
+
+  while (count < maxCount && cursor <= windowEnd) {
+    if (until && cursor > until) break;
+    if (cursor >= windowStart || new Date(cursor.getTime() + durationMs) >= windowStart) {
+      instances.push({
+        ...baseEvent,
+        id: `${baseEvent.id}_${cursor.getTime()}`,
+        start: new Date(cursor),
+        end: new Date(cursor.getTime() + durationMs)
+      });
+    }
+    count++;
+    if (freq === 'DAILY') cursor.setDate(cursor.getDate() + interval);
+    else if (freq === 'WEEKLY') cursor.setDate(cursor.getDate() + 7 * interval);
+    else if (freq === 'MONTHLY') cursor.setMonth(cursor.getMonth() + interval);
+    else if (freq === 'YEARLY') cursor.setFullYear(cursor.getFullYear() + interval);
+  }
+  return instances;
+}
+function parseIcs(icsText, calendarMeta = {}, horizonDays = 60) {
+  const lines = unfoldIcsLines(icsText);
+  const events = [];
+  const now = new Date();
+  const windowStart = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 7);
+  const windowEnd = new Date(now.getFullYear(), now.getMonth(), now.getDate() + horizonDays);
+
+  let current = null;
+
+  for (const line of lines) {
+    if (line === 'BEGIN:VEVENT') {
+      current = {};
+      continue;
+    }
+    if (line === 'END:VEVENT') {
+      if (current && current.start) {
+        const end = current.end || new Date(current.start.getTime() + (current.allDay ? 86400000 : 3600000));
+        const base = {
+          id: current.uid || `${calendarMeta.id}_${current.start.getTime()}_${Math.random().toString(36).slice(2, 6)}`,
+          calendarId: calendarMeta.id || 'ics',
+          calendarName: calendarMeta.name || 'External Calendar',
+          color: calendarMeta.color || '#2563eb',
+          profileId: calendarMeta.profileId || 'all',
+          title: current.summary || '(Untitled Event)',
+          location: current.location || '',
+          description: current.description || '',
+          start: current.start,
+          end,
+          allDay: !!current.allDay
+        };
+        const expanded = current.rrule
+          ? expandRrule(base, current.rrule, windowStart, windowEnd)
+          : [base];
+        for (const ev of expanded) {
+          if (ev.end >= windowStart && ev.start <= windowEnd) {
+            events.push(ev);
+          }
+        }
+      }
+      current = null;
+      continue;
+    }
+
+    if (!current) continue;
+    const colonIdx = line.indexOf(':');
+    if (colonIdx === -1) continue;
+    const keyPart = line.slice(0, colonIdx);
+    const valPart = line.slice(colonIdx + 1);
+    const [propName, ...paramParts] = keyPart.split(';');
+    const prop = propName.toUpperCase();
+    const params = paramParts.join(';').toUpperCase();
+
+    if (prop === 'UID') current.uid = valPart.trim();
+    else if (prop === 'SUMMARY') current.summary = unescapeIcsText(valPart);
+    else if (prop === 'LOCATION') current.location = unescapeIcsText(valPart);
+    else if (prop === 'DESCRIPTION') current.description = unescapeIcsText(valPart);
+    else if (prop === 'RRULE') current.rrule = valPart.trim();
+    else if (prop === 'DTSTART') {
+      const parsed = parseIcsDate(valPart, params);
+      if (parsed) {
+        current.start = parsed.date;
+        current.allDay = parsed.allDay;
+      }
+    } else if (prop === 'DTEND') {
+      const parsed = parseIcsDate(valPart, params);
+      if (parsed) current.end = parsed.date;
+    }
+  }
+
+  return events;
+}
+async function fetchCalendarEvents(state, storageEngine) {
+  const allEvents = [];
+  const enabledCals = (state.calendars || []).filter((c) => c.enabled !== false);
+  const calMap = new Map(enabledCals.map((c) => [c.id, c]));
+
+  // 1. Built-in Local Household Events
+  for (const ev of state.localEvents || []) {
+    const cal = calMap.get(ev.calendarId) || enabledCals.find((c) => c.type === 'local');
+    if (!cal) continue;
+    const [y, m, d] = (ev.date || '').split('-').map(Number);
+    if (!y || !m || !d) continue;
+    let start, end;
+    if (ev.allDay || !ev.startTime) {
+      start = new Date(y, m - 1, d, 0, 0, 0);
+      end = new Date(y, m - 1, d, 23, 59, 59);
+    } else {
+      const [sh, sm] = ev.startTime.split(':').map(Number);
+      const [eh, em] = (ev.endTime || ev.startTime).split(':').map(Number);
+      start = new Date(y, m - 1, d, sh || 0, sm || 0);
+      end = new Date(y, m - 1, d, eh || sh + 1, em || 0);
+    }
+    allEvents.push({
+      id: ev.id,
+      calendarId: cal.id,
+      calendarName: cal.name,
+      color: cal.color || '#2563eb',
+      profileId: ev.profileId || cal.profileId || 'all',
+      title: ev.title,
+      location: ev.location || '',
+      start,
+      end,
+      allDay: !!ev.allDay,
+      isLocal: true
+    });
+  }
+
+  // 2. Imported static ICS calendars (stored inline)
+  for (const cal of enabledCals.filter((c) => c.type === 'ics-inline' && c.icsContent)) {
+    allEvents.push(...parseIcs(cal.icsContent, cal));
+  }
+
+  // 3. Remote ICS / WebCal / CalDAV feeds (Google, iCloud, Outlook, Nextcloud, Proton, etc.)
+  const remoteCals = enabledCals.filter((c) => c.type === 'ics' && c.url);
+  await Promise.all(
+    remoteCals.map(async (cal) => {
+      try {
+        const normalizedUrl = cal.url.trim().replace(/^webcal:\/\//i, 'https://');
+        let icsText = '';
+
+        if (storageEngine.mode === 'gas') {
+          icsText = await storageEngine.gasCall('fetchIcsFeed', normalizedUrl);
+        } else if (storageEngine.mode === 'nas') {
+          const base = storageEngine.getNasBase(state);
+          const res = await fetch(`${base}/api/ics-proxy?url=${encodeURIComponent(normalizedUrl)}`);
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          icsText = await res.text();
+        } else {
+          const res = await fetch(normalizedUrl);
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          icsText = await res.text();
+        }
+
+        if (icsText && icsText.includes('BEGIN:VCALENDAR')) {
+          allEvents.push(...parseIcs(icsText, cal));
+        }
+      } catch (err) {
+        console.warn(`Calendar fetch failed for ${cal.name}:`, err);
+      }
+    })
+  );
+
+  // 4. Native Google Account Calendars when running inside Google Apps Script
+  if (storageEngine.mode === 'gas') {
+    const gasCal = enabledCals.find((c) => c.type === 'google-native');
+    if (gasCal) {
+      try {
+        const items = await storageEngine.gasCall('getGoogleCalendarEvents', 30);
+        for (const item of items || []) {
+          allEvents.push({
+            id: item.id,
+            calendarId: gasCal.id,
+            calendarName: item.calendarName || 'Google Calendar',
+            color: item.color || gasCal.color || '#2563eb',
+            profileId: gasCal.profileId || 'all',
+            title: item.title,
+            location: item.location || '',
+            start: new Date(item.start),
+            end: new Date(item.end),
+            allDay: !!item.allDay
+          });
+        }
+      } catch (err) {
+        console.warn('GAS native Google Calendar error:', err);
+      }
+    }
+  }
+
+  // 5. Client-Side Google Calendar API when OAuth token is connected
+  if (storageEngine.gdriveToken) {
+    const gApiCal = enabledCals.find((c) => c.type === 'google-oauth');
+    if (gApiCal) {
+      try {
+        const timeMin = new Date().toISOString();
+        const timeMax = new Date(Date.now() + 30 * 86400000).toISOString();
+        const calId = encodeURIComponent(gApiCal.url || 'primary');
+        const res = await fetch(
+          `https://www.googleapis.com/calendar/v3/calendars/${calId}/events?singleEvents=true&orderBy=startTime&timeMin=${timeMin}&timeMax=${timeMax}`,
+          { headers: { Authorization: `Bearer ${storageEngine.gdriveToken}` } }
+        );
+        if (res.ok) {
+          const data = await res.json();
+          for (const item of data.items || []) {
+            const allDay = !!item.start?.date;
+            allEvents.push({
+              id: item.id,
+              calendarId: gApiCal.id,
+              calendarName: gApiCal.name,
+              color: gApiCal.color || '#2563eb',
+              profileId: gApiCal.profileId || 'all',
+              title: item.summary || '(Busy)',
+              location: item.location || '',
+              start: new Date(item.start.dateTime || item.start.date + 'T00:00:00'),
+              end: new Date(item.end?.dateTime || (item.end?.date || item.start.date) + 'T23:59:59'),
+              allDay
+            });
+          }
+        }
+      } catch (err) {
+        console.warn('Google Calendar OAuth fetch error:', err);
+      }
+    }
+  }
+
+  allEvents.sort((a, b) => a.start.getTime() - b.start.getTime());
+  return allEvents;
+}
+
+// ---- js/weather.js ----
+// ============================================================================
+// DockyDroid — Open-Meteo Weather Service (100% Free, No API Key Required)
+// ============================================================================
+
+const WMO_CODES = {
+  0: ['☀️', 'Clear Sky'],
+  1: ['🌤️', 'Mainly Clear'],
+  2: ['⛅', 'Partly Cloudy'],
+  3: ['☁️', 'Overcast'],
+  45: ['🌫️', 'Foggy'],
+  48: ['🌫️', 'Rime Fog'],
+  51: ['🌦️', 'Light Drizzle'],
+  53: ['🌦️', 'Drizzle'],
+  55: ['🌧️', 'Heavy Drizzle'],
+  61: ['🌦️', 'Light Rain'],
+  63: ['🌧️', 'Rain'],
+  65: ['🌧️', 'Heavy Rain'],
+  66: ['🌨️', 'Freezing Rain'],
+  67: ['🌨️', 'Heavy Freezing Rain'],
+  71: ['❄️', 'Light Snow'],
+  73: ['❄️', 'Snow'],
+  75: ['❄️', 'Heavy Snow'],
+  77: ['🌨️', 'Snow Grains'],
+  80: ['🌦️', 'Rain Showers'],
+  81: ['🌧️', 'Heavy Showers'],
+  82: ['⛈️', 'Violent Showers'],
+  85: ['🌨️', 'Snow Showers'],
+  86: ['❄️', 'Heavy Snow Showers'],
+  95: ['⛈️', 'Thunderstorm'],
+  96: ['⛈️', 'Thunderstorm & Hail'],
+  99: ['⛈️', 'Severe Thunderstorm']
+};
+function describeWmo(code) {
+  return WMO_CODES[code] || ['🌡️', 'Fair'];
+}
+async function fetchWeather(lat, lon, unit = 'F') {
+  const tempUnit = unit === 'C' ? 'celsius' : 'fahrenheit';
+  const windUnit = unit === 'C' ? 'kmh' : 'mph';
+  const url =
+    `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}` +
+    `&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m` +
+    `&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max` +
+    `&temperature_unit=${tempUnit}&wind_speed_unit=${windUnit}&timezone=auto&forecast_days=5`;
+
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`Weather HTTP ${res.status}`);
+  const data = await res.json();
+
+  const cur = data.current || {};
+  const [emoji, label] = describeWmo(cur.weather_code);
+
+  const days = (data.daily?.time || []).map((t, i) => {
+    const [dEmoji, dLabel] = describeWmo(data.daily.weather_code[i]);
+    const dateObj = new Date(t + 'T12:00:00');
+    return {
+      dayName: i === 0 ? 'Today' : dateObj.toLocaleDateString(undefined, { weekday: 'short' }),
+      emoji: dEmoji,
+      label: dLabel,
+      high: Math.round(data.daily.temperature_2m_max[i]),
+      low: Math.round(data.daily.temperature_2m_min[i]),
+      precip: data.daily.precipitation_probability_max?.[i] ?? 0
+    };
+  });
+
+  return {
+    temp: Math.round(cur.temperature_2m ?? 0),
+    feelsLike: Math.round(cur.apparent_temperature ?? 0),
+    humidity: Math.round(cur.relative_humidity_2m ?? 0),
+    wind: Math.round(cur.wind_speed_10m ?? 0),
+    windUnit: unit === 'C' ? 'km/h' : 'mph',
+    unit: `°${unit}`,
+    emoji,
+    label,
+    days,
+    fetchedAt: Date.now()
+  };
+}
+async function geocodeCity(query) {
+  const url = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(query)}&count=5&language=en&format=json`;
+  const res = await fetch(url);
+  if (!res.ok) throw new Error('Geocoding failed');
+  const data = await res.json();
+  return (data.results || []).map((r) => ({
+    name: [r.name, r.admin1, r.country_code].filter(Boolean).join(', '),
+    lat: r.latitude,
+    lon: r.longitude
+  }));
+}
+
+// ---- js/widgets/calendar.js ----
+// ============================================================================
+// DockyDroid — Calendar & Agenda Widget (Universal Multi-Calendar)
+// ============================================================================
+
+function formatTime(date, clock24h) {
+  return date.toLocaleTimeString(undefined, {
+    hour: 'numeric',
+    minute: '2-digit',
+    hour12: !clock24h
+  });
+}
+
+function sameDay(a, b) {
+  return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+}
+
+function relativeUntil(start) {
+  const diffMin = Math.round((start.getTime() - Date.now()) / 60000);
+  if (diffMin <= 0) return 'Happening now';
+  if (diffMin < 60) return `in ${diffMin}m`;
+  const hrs = Math.floor(diffMin / 60);
+  const mins = diffMin % 60;
+  if (hrs < 24) return mins ? `in ${hrs}h ${mins}m` : `in ${hrs}h`;
+  const days = Math.floor(hrs / 24);
+  return days === 1 ? 'Tomorrow' : `in ${days} days`;
+}
+function renderCalendarWidget(card, bodyEl, headerActionsEl, ctx) {
+  const view = card.config?.view || 'agenda';
+  const clock24h = !!ctx.state.settings.clock24h;
+  const activeProfile = ctx.state.activeProfileId;
+
+  // Header controls
+  headerActionsEl.innerHTML = '';
+  const viewBtn = document.createElement('button');
+  viewBtn.className = 'card-mini-btn';
+  viewBtn.textContent = view === 'agenda' ? 'Month' : 'Agenda';
+  viewBtn.onclick = () => {
+    card.config = { ...card.config, view: view === 'agenda' ? 'month' : 'agenda' };
+    ctx.saveAndRender();
+  };
+
+  const addEvBtn = document.createElement('button');
+  addEvBtn.className = 'card-mini-btn';
+  addEvBtn.textContent = '+ Event';
+  addEvBtn.onclick = () => openAddEventModal(ctx);
+
+  const calBtn = document.createElement('button');
+  calBtn.className = 'card-mini-btn';
+  calBtn.textContent = 'Feeds';
+  calBtn.title = 'Add any Calendar App or ICS feed';
+  calBtn.onclick = () => ctx.openSettings('calendars');
+
+  headerActionsEl.append(viewBtn, addEvBtn, calBtn);
+
+  // Filter events by active profile
+  const allEvents = (ctx.runtime.events || []).filter((ev) => {
+    if (activeProfile === 'all') return true;
+    return ev.profileId === 'all' || ev.profileId === activeProfile;
+  });
+
+  const now = new Date();
+  const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const upcoming = allEvents.filter((ev) => ev.end >= todayStart);
+
+  bodyEl.innerHTML = '';
+
+  // Next Event Highlight Banner
+  const nextEv = upcoming.find((ev) => ev.end >= now);
+  if (nextEv) {
+    const banner = document.createElement('div');
+    banner.className = 'next-event-banner';
+    banner.style.borderLeftColor = nextEv.color || 'var(--accent)';
+    banner.innerHTML = `
+      <div>
+        <div class="next-event-label">Next Up • ${escapeHtml(nextEv.calendarName || 'Calendar')}</div>
+        <div class="next-event-title">${escapeHtml(nextEv.title)}</div>
+      </div>
+      <div class="next-event-time">
+        ${nextEv.allDay ? 'All Day' : formatTime(nextEv.start, clock24h)}<br/>
+        <small>${relativeUntil(nextEv.start)}</small>
+      </div>
+    `;
+    bodyEl.appendChild(banner);
+  }
+
+  if (view === 'month') {
+    renderMonthView(bodyEl, allEvents, now);
+  } else {
+    renderAgendaView(bodyEl, upcoming, now, clock24h, ctx);
+  }
+
+  // Quick Android Calendar App Launchers
+  if (card.config?.showQuickApps !== false) {
+    const isAndroid = /Android/i.test(navigator.userAgent);
+    const bar = document.createElement('div');
+    bar.className = 'cal-quick-apps';
+    ANDROID_CALENDAR_APPS.slice(0, 5).forEach((app) => {
+      const a = document.createElement('a');
+      a.className = 'cal-app-pill';
+      a.href = isAndroid ? app.androidIntent : app.url;
+      if (!isAndroid) {
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+      }
+      a.textContent = `${app.icon} ${app.name}`;
+      bar.appendChild(a);
+    });
+    bodyEl.appendChild(bar);
+  }
+}
+
+function renderAgendaView(container, events, now, clock24h, ctx) {
+  const wrap = document.createElement('div');
+  wrap.className = 'calendar-agenda';
+
+  if (!events.length) {
+    wrap.innerHTML = `<div class="empty-state">No upcoming events. Tap <strong>+ Event</strong> or connect your calendar feeds in <strong>Feeds</strong>.</div>`;
+    container.appendChild(wrap);
+    return;
+  }
+
+  const tomorrow = new Date(now);
+  tomorrow.setDate(now.getDate() + 1);
+
+  const grouped = new Map();
+  for (const ev of events.slice(0, 30)) {
+    const key = `${ev.start.getFullYear()}-${ev.start.getMonth()}-${ev.start.getDate()}`;
+    if (!grouped.has(key)) grouped.set(key, { date: ev.start, items: [] });
+    grouped.get(key).items.push(ev);
+  }
+
+  for (const { date, items } of grouped.values()) {
+    const isToday = sameDay(date, now);
+    const isTomorrow = sameDay(date, tomorrow);
+    const dayLabel = isToday
+      ? 'Today'
+      : isTomorrow
+        ? 'Tomorrow'
+        : date.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
+
+    const section = document.createElement('div');
+    const hdr = document.createElement('div');
+    hdr.className = `agenda-day-label ${isToday ? 'today' : ''}`;
+    hdr.innerHTML = `<span>${dayLabel}</span><span>${items.length}</span>`;
+    section.appendChild(hdr);
+
+    for (const ev of items) {
+      const row = document.createElement('div');
+      row.className = 'event-row';
+      const timeLabel = ev.allDay ? 'All Day' : `${formatTime(ev.start, clock24h)} – ${formatTime(ev.end, clock24h)}`;
+      row.innerHTML = `
+        <div class="event-bar" style="background:${ev.color || '#2563eb'}"></div>
+        <div class="event-main">
+          <div class="event-title">${escapeHtml(ev.title)}</div>
+          <div class="event-meta">
+            <span>🕒 ${timeLabel}</span>
+            ${ev.location ? `<span>📍 ${escapeHtml(ev.location)}</span>` : ''}
+            <span>• ${escapeHtml(ev.calendarName || '')}</span>
+          </div>
+        </div>
+      `;
+      if (ev.isLocal) {
+        const del = document.createElement('button');
+        del.className = 'card-mini-btn';
+        del.textContent = '✕';
+        del.title = 'Delete event';
+        del.onclick = () => {
+          ctx.state.localEvents = ctx.state.localEvents.filter((e) => e.id !== ev.id);
+          ctx.refreshCalendars();
+          ctx.save();
+        };
+        row.appendChild(del);
+      }
+      section.appendChild(row);
+    }
+
+    wrap.appendChild(section);
+  }
+
+  container.appendChild(wrap);
+}
+
+function renderMonthView(container, events, now) {
+  const year = now.getFullYear();
+  const month = now.getMonth();
+  const firstDay = new Date(year, month, 1);
+  const startOffset = firstDay.getDay();
+  const gridStart = new Date(year, month, 1 - startOffset);
+
+  const monthTitle = document.createElement('div');
+  monthTitle.className = 'agenda-day-label today';
+  monthTitle.textContent = firstDay.toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
+  container.appendChild(monthTitle);
+
+  const grid = document.createElement('div');
+  grid.className = 'month-grid';
+  ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].forEach((d) => {
+    const el = document.createElement('div');
+    el.className = 'month-dow';
+    el.textContent = d;
+    grid.appendChild(el);
+  });
+
+  for (let i = 0; i < 35; i++) {
+    const cellDate = new Date(gridStart);
+    cellDate.setDate(gridStart.getDate() + i);
+    const cell = document.createElement('div');
+    cell.className = 'month-cell';
+    if (cellDate.getMonth() !== month) cell.classList.add('other-month');
+    if (sameDay(cellDate, now)) cell.classList.add('today');
+
+    const dayEvents = events.filter((ev) => sameDay(ev.start, cellDate));
+    cell.innerHTML = `<span>${cellDate.getDate()}</span>`;
+    if (dayEvents.length) {
+      const dots = document.createElement('div');
+      dots.className = 'month-dots';
+      dayEvents.slice(0, 4).forEach((ev) => {
+        const dot = document.createElement('span');
+        dot.className = 'month-dot';
+        dot.style.background = sameDay(cellDate, now) ? '#ffffff' : (ev.color || '#2563eb');
+        dots.appendChild(dot);
+      });
+      cell.title = dayEvents.map((e) => e.title).join('\n');
+      cell.appendChild(dots);
+    }
+    grid.appendChild(cell);
+  }
+  container.appendChild(grid);
+}
+
+function openAddEventModal(ctx) {
+  const todayStr = new Date().toISOString().slice(0, 10);
+  const profileOpts = ctx.state.profiles
+    .map((p) => `<option value="${p.id}">${p.emoji} ${escapeHtml(p.name)}</option>`)
+    .join('');
+
+  ctx.openModal('Add Household Event', (body) => {
+    body.innerHTML = `
+      <div class="form-group">
+        <label>Event Title</label>
+        <input class="input-field" id="ev-title" placeholder="e.g. Piano Lesson, Family Movie Night" />
+      </div>
+      <div class="form-row">
+        <div class="form-group" style="flex:1">
+          <label>Date</label>
+          <input class="input-field" id="ev-date" type="date" value="${todayStr}" />
+        </div>
+        <div class="form-group" style="flex:1">
+          <label>Start Time</label>
+          <input class="input-field" id="ev-start" type="time" value="17:00" />
+        </div>
+        <div class="form-group" style="flex:1">
+          <label>End Time</label>
+          <input class="input-field" id="ev-end" type="time" value="18:00" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group" style="flex:1">
+          <label>Location (optional)</label>
+          <input class="input-field" id="ev-loc" placeholder="Home, School, etc." />
+        </div>
+        <div class="form-group" style="flex:1">
+          <label>Family Member</label>
+          <select class="input-field" id="ev-profile">${profileOpts}</select>
+        </div>
+      </div>
+      <label class="form-row" style="cursor:pointer">
+        <input type="checkbox" id="ev-allday" /> <span>All-day event</span>
+      </label>
+      <div class="form-row" style="justify-content:flex-end">
+        <button class="pill-btn primary-btn" id="ev-save">Save Event</button>
+      </div>
+    `;
+
+    body.querySelector('#ev-save').onclick = () => {
+      const title = body.querySelector('#ev-title').value.trim();
+      if (!title) return ctx.toast('Please enter an event title');
+      const localCal = ctx.state.calendars.find((c) => c.type === 'local') || ctx.state.calendars[0];
+      ctx.state.localEvents.push({
+        id: uid('ev'),
+        calendarId: localCal?.id || 'cal_local',
+        title,
+        date: body.querySelector('#ev-date').value || todayStr,
+        startTime: body.querySelector('#ev-start').value,
+        endTime: body.querySelector('#ev-end').value,
+        allDay: body.querySelector('#ev-allday').checked,
+        location: body.querySelector('#ev-loc').value.trim(),
+        profileId: body.querySelector('#ev-profile').value
+      });
+      ctx.closeModal();
+      ctx.save();
+      ctx.refreshCalendars();
+      ctx.toast('Event added to schedule');
+    };
+  });
+}
+
+// ---- js/widgets/weather.js ----
+// ============================================================================
+// DockyDroid — Live Weather Widget (Open-Meteo)
+// ============================================================================
+function renderWeatherWidget(card, bodyEl, headerActionsEl, ctx) {
+  const cfg = ctx.state.settings.weather;
+  const w = ctx.runtime.weather;
+
+  headerActionsEl.innerHTML = '';
+  const unitBtn = document.createElement('button');
+  unitBtn.className = 'card-mini-btn';
+  unitBtn.textContent = `°${cfg.unit}`;
+  unitBtn.title = 'Toggle °F / °C';
+  unitBtn.onclick = () => {
+    cfg.unit = cfg.unit === 'F' ? 'C' : 'F';
+    ctx.save();
+    ctx.refreshWeather();
+  };
+
+  const locBtn = document.createElement('button');
+  locBtn.className = 'card-mini-btn';
+  locBtn.textContent = '📍 City';
+  locBtn.onclick = () => openLocationModal(ctx);
+
+  headerActionsEl.append(unitBtn, locBtn);
+  bodyEl.innerHTML = '';
+
+  if (!w) {
+    bodyEl.innerHTML = `<div class="empty-state">Loading live forecast for <strong>${escapeHtml(cfg.city)}</strong>…</div>`;
+    return;
+  }
+
+  const hero = document.createElement('div');
+  hero.className = 'weather-hero';
+  hero.innerHTML = `
+    <div class="weather-temp-wrap">
+      <div class="weather-emoji">${w.emoji}</div>
+      <div>
+        <div class="weather-temp">${w.temp}${w.unit}</div>
+        <div class="weather-desc">${escapeHtml(w.label)}</div>
+        <div class="weather-loc">📍 ${escapeHtml(cfg.city)}</div>
+      </div>
+    </div>
+    <div class="weather-stats">
+      <span class="weather-stat-chip">Feels ${w.feelsLike}${w.unit}</span>
+      <span class="weather-stat-chip">💧 ${w.humidity}%</span>
+      <span class="weather-stat-chip">💨 ${w.wind} ${w.windUnit}</span>
+    </div>
+  `;
+  bodyEl.appendChild(hero);
+
+  if (w.days?.length) {
+    const strip = document.createElement('div');
+    strip.className = 'weather-forecast';
+    w.days.slice(0, 5).forEach((d) => {
+      const col = document.createElement('div');
+      col.className = 'forecast-day';
+      col.innerHTML = `
+        <span>${d.dayName}</span>
+        <span style="font-size:1.25rem">${d.emoji}</span>
+        <span class="forecast-temps">${d.high}° <span class="forecast-low">${d.low}°</span></span>
+      `;
+      strip.appendChild(col);
+    });
+    bodyEl.appendChild(strip);
+  }
+}
+
+function openLocationModal(ctx) {
+  ctx.openModal('Weather Location', (body) => {
+    body.innerHTML = `
+      <div class="form-row">
+        <input class="input-field" id="w-search" placeholder="Search city (e.g. Seattle, London, Tokyo)" value="${escapeHtml(ctx.state.settings.weather.city)}" />
+        <button class="pill-btn primary-btn" id="w-go">Search</button>
+        <button class="pill-btn" id="w-gps">📡 Use GPS</button>
+      </div>
+      <div id="w-results" class="checklist"></div>
+    `;
+
+    const resultsEl = body.querySelector('#w-results');
+
+    const doSearch = async () => {
+      const q = body.querySelector('#w-search').value.trim();
+      if (!q) return;
+      resultsEl.innerHTML = '<div class="empty-state">Searching…</div>';
+      try {
+        const places = await geocodeCity(q);
+        resultsEl.innerHTML = '';
+        if (!places.length) {
+          resultsEl.innerHTML = '<div class="empty-state">No matching cities found.</div>';
+          return;
+        }
+        places.forEach((p) => {
+          const btn = document.createElement('button');
+          btn.className = 'check-item';
+          btn.style.cursor = 'pointer';
+          btn.innerHTML = `<span>📍</span><span class="check-text">${escapeHtml(p.name)}</span><span class="tag-pill">${p.lat.toFixed(2)}, ${p.lon.toFixed(2)}</span>`;
+          btn.onclick = () => {
+            ctx.state.settings.weather.city = p.name;
+            ctx.state.settings.weather.lat = p.lat;
+            ctx.state.settings.weather.lon = p.lon;
+            ctx.closeModal();
+            ctx.save();
+            ctx.refreshWeather();
+            ctx.toast(`Weather set to ${p.name}`);
+          };
+          resultsEl.appendChild(btn);
+        });
+      } catch {
+        resultsEl.innerHTML = '<div class="empty-state">Unable to reach Open-Meteo geocoding right now.</div>';
+      }
+    };
+
+    body.querySelector('#w-go').onclick = doSearch;
+    body.querySelector('#w-search').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') doSearch();
+    });
+
+    body.querySelector('#w-gps').onclick = () => {
+      if (!navigator.geolocation) return ctx.toast('Geolocation not supported');
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          ctx.state.settings.weather.city = 'Current Location';
+          ctx.state.settings.weather.lat = pos.coords.latitude;
+          ctx.state.settings.weather.lon = pos.coords.longitude;
+          ctx.closeModal();
+          ctx.save();
+          ctx.refreshWeather();
+          ctx.toast('Weather updated using tablet GPS');
+        },
+        () => ctx.toast('Location permission denied')
+      );
+    };
+  });
+}
+
+// ---- js/widgets/whiteboard.js ----
+// ============================================================================
+// DockyDroid — Freeform Pen & Touch Whiteboard Card
+// Supports Samsung S Pen / USI Stylus Pressure, Palm Rejection (Pen-Only Mode),
+// Finger Drawing, Highlighter, Eraser, Undo, Paper Backgrounds & Fullscreen.
+// ============================================================================
+
+const INK_COLORS = ['#111827', '#2563eb', '#dc2626', '#16a34a', '#d97706', '#9333ea', '#ffffff'];
+const PAPER_MODES = [
+  { id: 'dots', label: 'Dot Grid' },
+  { id: 'ruled', label: 'Ruled' },
+  { id: 'blank', label: 'Blank' },
+  { id: 'dark', label: 'Chalk' }
+];
+const STROKE_SIZES = [
+  { label: 'Fine', px: 2.5 },
+  { label: 'Med', px: 5 },
+  { label: 'Bold', px: 10 }
+];
+function renderWhiteboardWidget(card, bodyEl, headerActionsEl, ctx) {
+  card.config = {
+    paper: 'dots',
+    penOnly: false,
+    dataUrl: '',
+    ...card.config
+  };
+
+  headerActionsEl.innerHTML = '';
+  const expandBtn = document.createElement('button');
+  expandBtn.className = 'card-mini-btn';
+  expandBtn.textContent = '⛶ Full';
+  expandBtn.title = 'Open fullscreen ink pad';
+  expandBtn.onclick = () => openFullscreenWhiteboard(card, ctx);
+  headerActionsEl.appendChild(expandBtn);
+
+  bodyEl.innerHTML = '';
+  mountInkPad(card, bodyEl, ctx, false);
+}
+
+function mountInkPad(card, container, ctx, isFullscreen) {
+  const wrap = document.createElement('div');
+  wrap.className = 'whiteboard-wrap';
+
+  let tool = 'pen'; // pen | highlighter | eraser
+  let color = card.config.paper === 'dark' ? '#ffffff' : '#111827';
+  let sizeIdx = 1;
+  let penOnly = !!card.config.penOnly;
+  const undoStack = [];
+
+  // Toolbar
+  const toolbar = document.createElement('div');
+  toolbar.className = 'ink-toolbar';
+
+  const toolBtns = {};
+  [
+    ['pen', '✏️ Pen'],
+    ['highlighter', '🖍️ Hi'],
+    ['eraser', '🧽 Erase']
+  ].forEach(([id, label]) => {
+    const b = document.createElement('button');
+    b.className = `card-mini-btn ${tool === id ? 'active' : ''}`;
+    b.textContent = label;
+    b.onclick = () => {
+      tool = id;
+      Object.entries(toolBtns).forEach(([k, el]) => el.classList.toggle('active', k === id));
+    };
+    toolBtns[id] = b;
+    toolbar.appendChild(b);
+  });
+
+  // Swatches
+  const swatches = document.createElement('div');
+  swatches.className = 'ink-swatches';
+  const swatchEls = [];
+  INK_COLORS.forEach((hex) => {
+    const sw = document.createElement('button');
+    sw.className = `ink-swatch ${color === hex ? 'active' : ''}`;
+    sw.style.background = hex;
+    if (hex === '#ffffff') sw.style.boxShadow = 'inset 0 0 0 1px #cbd5e1';
+    sw.title = hex;
+    sw.onclick = () => {
+      color = hex;
+      if (tool === 'eraser') {
+        tool = 'pen';
+        Object.entries(toolBtns).forEach(([k, el]) => el.classList.toggle('active', k === 'pen'));
+      }
+      swatchEls.forEach((el) => el.classList.toggle('active', el === sw));
+    };
+    swatchEls.push(sw);
+    swatches.appendChild(sw);
+  });
+  toolbar.appendChild(swatches);
+
+  // Stroke size cycle
+  const sizeBtn = document.createElement('button');
+  sizeBtn.className = 'card-mini-btn';
+  sizeBtn.textContent = STROKE_SIZES[sizeIdx].label;
+  sizeBtn.title = 'Cycle brush thickness';
+  sizeBtn.onclick = () => {
+    sizeIdx = (sizeIdx + 1) % STROKE_SIZES.length;
+    sizeBtn.textContent = STROKE_SIZES[sizeIdx].label;
+  };
+  toolbar.appendChild(sizeBtn);
+
+  // Palm rejection / Pen-only toggle
+  const palmBtn = document.createElement('button');
+  palmBtn.className = `card-mini-btn ${penOnly ? 'active' : ''}`;
+  palmBtn.textContent = penOnly ? '🖊️ Pen Only' : '👆 Pen+Touch';
+  palmBtn.title = 'Toggle Palm Rejection (stylus-only input)';
+  palmBtn.onclick = () => {
+    penOnly = !penOnly;
+    card.config.penOnly = penOnly;
+    palmBtn.classList.toggle('active', penOnly);
+    palmBtn.textContent = penOnly ? '🖊️ Pen Only' : '👆 Pen+Touch';
+    badge.textContent = penOnly ? 'Palm Rejection ON (Stylus)' : 'Pen & Finger Ready';
+    ctx.save();
+  };
+  toolbar.appendChild(palmBtn);
+
+  // Paper style cycle
+  const paperBtn = document.createElement('button');
+  paperBtn.className = 'card-mini-btn';
+  const currentPaperLabel = () => PAPER_MODES.find((p) => p.id === card.config.paper)?.label || 'Dots';
+  paperBtn.textContent = `📄 ${currentPaperLabel()}`;
+  paperBtn.onclick = () => {
+    const idx = PAPER_MODES.findIndex((p) => p.id === card.config.paper);
+    const next = PAPER_MODES[(idx + 1) % PAPER_MODES.length];
+    card.config.paper = next.id;
+    paperBtn.textContent = `📄 ${next.label}`;
+    applyPaperClass();
+    ctx.save();
+  };
+  toolbar.appendChild(paperBtn);
+
+  // Undo
+  const undoBtn = document.createElement('button');
+  undoBtn.className = 'card-mini-btn';
+  undoBtn.textContent = '↩️';
+  undoBtn.title = 'Undo last stroke';
+  toolbar.appendChild(undoBtn);
+
+  // Export PNG
+  const exportBtn = document.createElement('button');
+  exportBtn.className = 'card-mini-btn';
+  exportBtn.textContent = '💾';
+  exportBtn.title = 'Save sketch as PNG';
+  toolbar.appendChild(exportBtn);
+
+  // Clear
+  const clearBtn = document.createElement('button');
+  clearBtn.className = 'card-mini-btn';
+  clearBtn.textContent = '🗑️';
+  clearBtn.title = 'Clear pad';
+  toolbar.appendChild(clearBtn);
+
+  // Canvas Container
+  const box = document.createElement('div');
+  box.className = 'ink-canvas-box';
+  if (isFullscreen) box.style.minHeight = '65vh';
+
+  const applyPaperClass = () => {
+    box.classList.remove('paper-dots', 'paper-ruled', 'paper-dark');
+    if (card.config.paper === 'dots') box.classList.add('paper-dots');
+    else if (card.config.paper === 'ruled') box.classList.add('paper-ruled');
+    else if (card.config.paper === 'dark') box.classList.add('paper-dark');
+  };
+  applyPaperClass();
+
+  const canvas = document.createElement('canvas');
+  canvas.className = 'ink-canvas';
+  const badge = document.createElement('div');
+  badge.className = 'ink-badge';
+  badge.textContent = penOnly ? 'Palm Rejection ON (Stylus)' : 'Pen & Finger Ready';
+
+  box.append(canvas, badge);
+  wrap.append(toolbar, box);
+  container.appendChild(wrap);
+
+  // HiDPI canvas initialization
+  const context = canvas.getContext('2d');
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+  function initCanvasSize() {
+    const rect = box.getBoundingClientRect();
+    const w = Math.max(300, Math.round(rect.width || 500));
+    const h = Math.max(180, Math.round(rect.height || 300));
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+    context.setTransform(dpr, 0, 0, dpr, 0, 0);
+    context.lineCap = 'round';
+    context.lineJoin = 'round';
+
+    if (card.config.dataUrl) {
+      const img = new Image();
+      img.onload = () => {
+        context.drawImage(img, 0, 0, w, h);
+      };
+      img.src = card.config.dataUrl;
+    }
+  }
+
+  requestAnimationFrame(initCanvasSize);
+
+  let drawing = false;
+  let activePointerId = null;
+  let lastPt = null;
+  let midPt = null;
+
+  function pushUndo() {
+    try {
+      undoStack.push(canvas.toDataURL('image/png'));
+      if (undoStack.length > 20) undoStack.shift();
+    } catch {
+      // Ignore if canvas empty
+    }
+  }
+
+  function getPoint(e) {
+    const rect = canvas.getBoundingClientRect();
+    return {
+      x: e.clientX - rect.left,
+      y: e.clientY - rect.top,
+      pressure: e.pointerType === 'pen' && e.pressure > 0 ? e.pressure : 0.5
+    };
+  }
+
+  function persistInk() {
+    try {
+      card.config.dataUrl = canvas.toDataURL('image/png');
+      ctx.save();
+    } catch (err) {
+      console.warn('Could not save ink:', err);
+    }
+  }
+
+  canvas.addEventListener('pointerdown', (e) => {
+    if (penOnly && e.pointerType === 'touch') return;
+    if (drawing) return;
+    e.preventDefault();
+    canvas.setPointerCapture(e.pointerId);
+    pushUndo();
+    drawing = true;
+    activePointerId = e.pointerId;
+    const pt = getPoint(e);
+    lastPt = pt;
+    midPt = pt;
+
+    // Draw initial dot for taps/periods
+    const baseWidth = STROKE_SIZES[sizeIdx].px;
+    context.save();
+    if (tool === 'eraser') {
+      context.globalCompositeOperation = 'destination-out';
+      context.fillStyle = '#000';
+      context.beginPath();
+      context.arc(pt.x, pt.y, baseWidth * 2.2, 0, Math.PI * 2);
+      context.fill();
+    } else {
+      context.globalCompositeOperation = 'source-over';
+      context.globalAlpha = tool === 'highlighter' ? 0.32 : 1;
+      context.fillStyle = color;
+      const r = (tool === 'highlighter' ? baseWidth * 2.6 : baseWidth * (0.65 + pt.pressure * 0.85)) / 2;
+      context.beginPath();
+      context.arc(pt.x, pt.y, r, 0, Math.PI * 2);
+      context.fill();
+    }
+    context.restore();
+  });
+
+  canvas.addEventListener('pointermove', (e) => {
+    if (!drawing || e.pointerId !== activePointerId) return;
+    e.preventDefault();
+    const events = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
+    const baseWidth = STROKE_SIZES[sizeIdx].px;
+
+    context.save();
+    if (tool === 'eraser') {
+      context.globalCompositeOperation = 'destination-out';
+      context.strokeStyle = '#000';
+    } else {
+      context.globalCompositeOperation = 'source-over';
+      context.globalAlpha = tool === 'highlighter' ? 0.28 : 1;
+      context.strokeStyle = color;
+    }
+
+    for (const ev of events) {
+      const pt = getPoint(ev);
+      const newMid = { x: (lastPt.x + pt.x) / 2, y: (lastPt.y + pt.y) / 2 };
+      const width =
+        tool === 'eraser'
+          ? baseWidth * 4.5
+          : tool === 'highlighter'
+            ? baseWidth * 3.4
+            : Math.max(1.2, baseWidth * (0.55 + pt.pressure * 1.1));
+
+      context.lineWidth = width;
+      context.beginPath();
+      context.moveTo(midPt.x, midPt.y);
+      context.quadraticCurveTo(lastPt.x, lastPt.y, newMid.x, newMid.y);
+      context.stroke();
+
+      lastPt = pt;
+      midPt = newMid;
+    }
+    context.restore();
+  });
+
+  function endStroke(e) {
+    if (!drawing || e.pointerId !== activePointerId) return;
+    drawing = false;
+    activePointerId = null;
+    persistInk();
+  }
+
+  canvas.addEventListener('pointerup', endStroke);
+  canvas.addEventListener('pointercancel', endStroke);
+
+  undoBtn.onclick = () => {
+    const prev = undoStack.pop();
+    const rect = box.getBoundingClientRect();
+    context.clearRect(0, 0, rect.width, rect.height);
+    if (prev) {
+      const img = new Image();
+      img.onload = () => {
+        context.drawImage(img, 0, 0, rect.width, rect.height);
+        persistInk();
+      };
+      img.src = prev;
+    } else {
+      card.config.dataUrl = '';
+      ctx.save();
+    }
+  };
+
+  clearBtn.onclick = () => {
+    pushUndo();
+    const rect = box.getBoundingClientRect();
+    context.clearRect(0, 0, rect.width, rect.height);
+    card.config.dataUrl = '';
+    ctx.save();
+    ctx.toast('Sketch pad cleared');
+  };
+
+  exportBtn.onclick = () => {
+    const a = document.createElement('a');
+    a.download = `${(card.title || 'sketch').toLowerCase().replace(/\s+/g, '-')}.png`;
+    a.href = canvas.toDataURL('image/png');
+    a.click();
+    ctx.toast('Saved PNG sketch');
+  };
+}
+
+function openFullscreenWhiteboard(card, ctx) {
+  ctx.openModal(
+    `✍️ ${card.title || 'Freeform Ink Pad'}`,
+    (body) => {
+      mountInkPad(card, body, ctx, true);
+    },
+    { fullscreen: true, onClose: () => ctx.renderDashboard() }
+  );
+}
+
+// ---- js/widgets/household.js ----
+// ============================================================================
+// DockyDroid — Household Widgets: Reminders, Chores, Groceries, Meals, Notes
+// ============================================================================
+
+function getProfileBadge(ctx, profileId) {
+  const p = ctx.state.profiles.find((x) => x.id === profileId);
+  return p ? `${p.emoji} ${p.name}` : '🏠 All';
+}
+
+// ---- 1. Reminders ----
+function renderRemindersWidget(card, bodyEl, headerActionsEl, ctx) {
+  const activeProfile = ctx.state.activeProfileId;
+  headerActionsEl.innerHTML = '';
+
+  const clearBtn = document.createElement('button');
+  clearBtn.className = 'card-mini-btn';
+  clearBtn.textContent = 'Clear Done';
+  clearBtn.onclick = () => {
+    ctx.state.reminders = ctx.state.reminders.filter((r) => !r.done);
+    ctx.saveAndRender();
+  };
+  headerActionsEl.appendChild(clearBtn);
+
+  bodyEl.innerHTML = '';
+
+  // Quick Add
+  const addRow = document.createElement('form');
+  addRow.className = 'quick-add-row';
+  addRow.innerHTML = `
+    <input class="input-field" placeholder="Add a reminder…" required />
+    <button class="pill-btn primary-btn" type="submit" style="height:36px">+</button>
+  `;
+  addRow.onsubmit = (e) => {
+    e.preventDefault();
+    const input = addRow.querySelector('input');
+    const text = input.value.trim();
+    if (!text) return;
+    ctx.state.reminders.unshift({
+      id: uid('rem'),
+      text,
+      done: false,
+      profileId: activeProfile,
+      time: 'Today'
+    });
+    ctx.saveAndRender();
+  };
+  bodyEl.appendChild(addRow);
+
+  const items = ctx.state.reminders.filter(
+    (r) => activeProfile === 'all' || r.profileId === 'all' || r.profileId === activeProfile
+  );
+
+  const list = document.createElement('div');
+  list.className = 'checklist';
+  if (!items.length) {
+    list.innerHTML = '<div class="empty-state">All caught up!</div>';
+  } else {
+    items.forEach((item) => {
+      const row = document.createElement('div');
+      row.className = `check-item ${item.done ? 'done' : ''}`;
+      row.innerHTML = `
+        <button class="check-box" aria-label="Toggle">${item.done ? '✓' : ''}</button>
+        <span class="check-text">${escapeHtml(item.text)}</span>
+        <span class="tag-pill">${escapeHtml(getProfileBadge(ctx, item.profileId))}</span>
+      `;
+      row.querySelector('.check-box').onclick = () => {
+        item.done = !item.done;
+        ctx.saveAndRender();
+      };
+      const del = document.createElement('button');
+      del.className = 'card-mini-btn';
+      del.textContent = '✕';
+      del.onclick = () => {
+        ctx.state.reminders = ctx.state.reminders.filter((x) => x.id !== item.id);
+        ctx.saveAndRender();
+      };
+      row.appendChild(del);
+      list.appendChild(row);
+    });
+  }
+  bodyEl.appendChild(list);
+}
+
+// ---- 2. Chores Tracker ----
+function renderChoresWidget(card, bodyEl, headerActionsEl, ctx) {
+  const activeProfile = ctx.state.activeProfileId;
+  headerActionsEl.innerHTML = '';
+
+  const resetBtn = document.createElement('button');
+  resetBtn.className = 'card-mini-btn';
+  resetBtn.textContent = 'Reset';
+  resetBtn.title = 'Uncheck all chores for a new day';
+  resetBtn.onclick = () => {
+    ctx.state.chores.forEach((c) => (c.done = false));
+    ctx.saveAndRender();
+    ctx.toast('Chores reset for a fresh start!');
+  };
+  headerActionsEl.appendChild(resetBtn);
+
+  bodyEl.innerHTML = '';
+
+  const items = ctx.state.chores.filter(
+    (c) => activeProfile === 'all' || c.profileId === 'all' || c.profileId === activeProfile
+  );
+  const doneCount = items.filter((c) => c.done).length;
+  const pct = items.length ? Math.round((doneCount / items.length) * 100) : 0;
+
+  // Progress bar
+  const progHeader = document.createElement('div');
+  progHeader.className = 'agenda-day-label';
+  progHeader.innerHTML = `<span>Progress</span><span>${doneCount}/${items.length} (${pct}%)</span>`;
+  const track = document.createElement('div');
+  track.className = 'progress-bar-track';
+  track.innerHTML = `<div class="progress-bar-fill" style="width:${pct}%"></div>`;
+  bodyEl.append(progHeader, track);
+
+  // Add row
+  const form = document.createElement('form');
+  form.className = 'quick-add-row';
+  const profOpts = ctx.state.profiles.map((p) => `<option value="${p.id}" ${p.id === activeProfile ? 'selected' : ''}>${p.emoji}</option>`).join('');
+  form.innerHTML = `
+    <input class="input-field" placeholder="Add chore…" required />
+    <select class="input-field" style="flex:0 0 64px;padding:0 6px">${profOpts}</select>
+    <button class="pill-btn primary-btn" type="submit" style="height:36px">+</button>
+  `;
+  form.onsubmit = (e) => {
+    e.preventDefault();
+    const text = form.querySelector('input').value.trim();
+    if (!text) return;
+    ctx.state.chores.push({
+      id: uid('ch'),
+      text,
+      done: false,
+      profileId: form.querySelector('select').value,
+      freq: 'Daily'
+    });
+    ctx.saveAndRender();
+  };
+  bodyEl.appendChild(form);
+
+  const list = document.createElement('div');
+  list.className = 'checklist';
+  items.forEach((chore) => {
+    const row = document.createElement('div');
+    row.className = `check-item ${chore.done ? 'done' : ''}`;
+    row.innerHTML = `
+      <button class="check-box">${chore.done ? '✓' : ''}</button>
+      <span class="check-text">${escapeHtml(chore.text)}</span>
+      <span class="tag-pill">${escapeHtml(getProfileBadge(ctx, chore.profileId))}</span>
+    `;
+    row.querySelector('.check-box').onclick = () => {
+      chore.done = !chore.done;
+      ctx.saveAndRender();
+    };
+    const del = document.createElement('button');
+    del.className = 'card-mini-btn';
+    del.textContent = '✕';
+    del.onclick = () => {
+      ctx.state.chores = ctx.state.chores.filter((x) => x.id !== chore.id);
+      ctx.saveAndRender();
+    };
+    row.appendChild(del);
+    list.appendChild(row);
+  });
+  bodyEl.appendChild(list);
+}
+
+// ---- 3. Groceries List ----
+function renderGroceriesWidget(card, bodyEl, headerActionsEl, ctx) {
+  headerActionsEl.innerHTML = '';
+  const clearBtn = document.createElement('button');
+  clearBtn.className = 'card-mini-btn';
+  clearBtn.textContent = 'Clear Bought';
+  clearBtn.onclick = () => {
+    ctx.state.groceries = ctx.state.groceries.filter((g) => !g.done);
+    ctx.saveAndRender();
+  };
+  headerActionsEl.appendChild(clearBtn);
+
+  bodyEl.innerHTML = '';
+
+  const form = document.createElement('form');
+  form.className = 'quick-add-row';
+  form.innerHTML = `
+    <input class="input-field" placeholder="Add grocery item…" required />
+    <button class="pill-btn primary-btn" type="submit" style="height:36px">+</button>
+  `;
+  form.onsubmit = (e) => {
+    e.preventDefault();
+    const text = form.querySelector('input').value.trim();
+    if (!text) return;
+    ctx.state.groceries.unshift({ id: uid('gr'), text, done: false, aisle: 'General' });
+    ctx.saveAndRender();
+  };
+  bodyEl.appendChild(form);
+
+  const list = document.createElement('div');
+  list.className = 'checklist';
+  if (!ctx.state.groceries.length) {
+    list.innerHTML = '<div class="empty-state">Shopping list is empty 🛒</div>';
+  } else {
+    ctx.state.groceries.forEach((item) => {
+      const row = document.createElement('div');
+      row.className = `check-item ${item.done ? 'done' : ''}`;
+      row.innerHTML = `
+        <button class="check-box">${item.done ? '✓' : ''}</button>
+        <span class="check-text">${escapeHtml(item.text)}</span>
+      `;
+      row.querySelector('.check-box').onclick = () => {
+        item.done = !item.done;
+        ctx.saveAndRender();
+      };
+      const del = document.createElement('button');
+      del.className = 'card-mini-btn';
+      del.textContent = '✕';
+      del.onclick = () => {
+        ctx.state.groceries = ctx.state.groceries.filter((x) => x.id !== item.id);
+        ctx.saveAndRender();
+      };
+      row.appendChild(del);
+      list.appendChild(row);
+    });
+  }
+  bodyEl.appendChild(list);
+}
+
+// ---- 4. Weekly Meal Planner ----
+function renderMealsWidget(card, bodyEl, headerActionsEl, ctx) {
+  headerActionsEl.innerHTML = '';
+  bodyEl.innerHTML = '';
+
+  const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  const todayShort = dayNames[new Date().getDay()];
+
+  const grid = document.createElement('div');
+  grid.className = 'meals-grid';
+
+  ctx.state.meals.forEach((entry) => {
+    const row = document.createElement('div');
+    row.className = `meal-row ${entry.day === todayShort ? 'today' : ''}`;
+    row.innerHTML = `
+      <div class="meal-day">${entry.day}</div>
+      <div class="meal-inputs">
+        <div class="meal-slot" title="Tap to edit meal">${escapeHtml(entry.meal || 'Tap to plan meal…')}</div>
+      </div>
+    `;
+    const slot = row.querySelector('.meal-slot');
+    slot.onclick = () => {
+      const inp = document.createElement('input');
+      inp.className = 'input-field';
+      inp.style.height = '30px';
+      inp.value = entry.meal || '';
+      slot.replaceWith(inp);
+      inp.focus();
+      const commit = () => {
+        entry.meal = inp.value.trim();
+        ctx.saveAndRender();
+      };
+      inp.onblur = commit;
+      inp.onkeydown = (e) => {
+        if (e.key === 'Enter') commit();
+      };
+    };
+    grid.appendChild(row);
+  });
+
+  bodyEl.appendChild(grid);
+}
+
+// ---- 5. Family Sticky Notes ----
+const NOTE_COLORS = ['#fef08a', '#bfdbfe', '#bbf7d0', '#fbcfe8', '#fed7aa'];
+function renderNotesWidget(card, bodyEl, headerActionsEl, ctx) {
+  headerActionsEl.innerHTML = '';
+  const addBtn = document.createElement('button');
+  addBtn.className = 'card-mini-btn';
+  addBtn.textContent = '+ Note';
+  addBtn.onclick = () => {
+    const color = NOTE_COLORS[ctx.state.notes.length % NOTE_COLORS.length];
+    const prof = ctx.state.profiles.find((p) => p.id === ctx.state.activeProfileId);
+    ctx.state.notes.unshift({
+      id: uid('note'),
+      text: '',
+      color,
+      author: prof ? prof.name : 'Family'
+    });
+    ctx.saveAndRender();
+  };
+  headerActionsEl.appendChild(addBtn);
+
+  bodyEl.innerHTML = '';
+  const grid = document.createElement('div');
+  grid.className = 'notes-grid';
+
+  if (!ctx.state.notes.length) {
+    grid.innerHTML = '<div class="empty-state">Tap + Note to leave a sticky note for the family.</div>';
+  } else {
+    ctx.state.notes.forEach((note) => {
+      const el = document.createElement('div');
+      el.className = 'sticky-note';
+      el.style.background = note.color || '#fef08a';
+      el.innerHTML = `
+        <textarea placeholder="Write a note…">${escapeHtml(note.text)}</textarea>
+        <div class="sticky-note-footer">
+          <span>${escapeHtml(note.author || 'Family')}</span>
+          <button style="border:none;background:transparent;cursor:pointer;font-weight:700" title="Delete note">✕</button>
+        </div>
+      `;
+      const ta = el.querySelector('textarea');
+      ta.oninput = () => {
+        note.text = ta.value;
+        ctx.save();
+      };
+      el.querySelector('button').onclick = () => {
+        ctx.state.notes = ctx.state.notes.filter((n) => n.id !== note.id);
+        ctx.saveAndRender();
+      };
+      grid.appendChild(el);
+    });
+  }
+
+  bodyEl.appendChild(grid);
+}
+
+// ---- js/widgets/utilities.js ----
+// ============================================================================
+// DockyDroid — Utility & Fun Widgets:
+// Countdown, Kitchen Timer, Smart Home (Home Assistant), Photos, Trivia, Mirror
+// ============================================================================
+
+// ---- 1. Countdown ----
+function renderCountdownWidget(card, bodyEl, headerActionsEl, ctx) {
+  card.config = {
+    label: 'Big Event 🎉',
+    targetDate: new Date(Date.now() + 14 * 86400000).toISOString().slice(0, 10),
+    ...card.config
+  };
+
+  headerActionsEl.innerHTML = '';
+  const editBtn = document.createElement('button');
+  editBtn.className = 'card-mini-btn';
+  editBtn.textContent = 'Edit';
+  editBtn.onclick = () => {
+    ctx.openModal('Edit Countdown', (body) => {
+      body.innerHTML = `
+        <div class="form-group">
+          <label>Event Label</label>
+          <input class="input-field" id="cd-label" value="${escapeHtml(card.config.label)}" />
+        </div>
+        <div class="form-group">
+          <label>Target Date</label>
+          <input class="input-field" id="cd-date" type="date" value="${card.config.targetDate}" />
+        </div>
+        <div class="form-row" style="justify-content:flex-end">
+          <button class="pill-btn primary-btn" id="cd-save">Save</button>
+        </div>
+      `;
+      body.querySelector('#cd-save').onclick = () => {
+        card.config.label = body.querySelector('#cd-label').value.trim() || 'Countdown';
+        card.config.targetDate = body.querySelector('#cd-date').value || card.config.targetDate;
+        ctx.closeModal();
+        ctx.saveAndRender();
+      };
+    });
+  };
+  headerActionsEl.appendChild(editBtn);
+
+  bodyEl.innerHTML = '';
+  const hero = document.createElement('div');
+  hero.className = 'countdown-hero';
+  bodyEl.appendChild(hero);
+
+  const update = () => {
+    const target = new Date(`${card.config.targetDate}T00:00:00`).getTime();
+    const diff = Math.max(0, target - Date.now());
+    const days = Math.floor(diff / 86400000);
+    const hours = Math.floor((diff % 86400000) / 3600000);
+    const mins = Math.floor((diff % 3600000) / 60000);
+
+    hero.innerHTML = `
+      <div style="font-weight:750;font-size:1.02rem">${escapeHtml(card.config.label)}</div>
+      <div class="countdown-boxes">
+        <div class="cd-box"><div class="cd-num">${days}</div><div class="cd-unit">Days</div></div>
+        <div class="cd-box"><div class="cd-num">${hours}</div><div class="cd-unit">Hours</div></div>
+        <div class="cd-box"><div class="cd-num">${mins}</div><div class="cd-unit">Mins</div></div>
+      </div>
+      <div style="font-size:0.78rem;color:var(--text-muted)">${card.config.targetDate}</div>
+    `;
+  };
+  update();
+  const id = setInterval(update, 30000);
+  ctx.registerCleanup(() => clearInterval(id));
+}
+
+// ---- 2. Kitchen / Activity Timer ----
+const timerStore = new Map();
+
+function playChime() {
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    const ac = new AudioCtx();
+    [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+      const osc = ac.createOscillator();
+      const gain = ac.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.18, ac.currentTime + i * 0.16);
+      gain.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + i * 0.16 + 0.45);
+      osc.connect(gain);
+      gain.connect(ac.destination);
+      osc.start(ac.currentTime + i * 0.16);
+      osc.stop(ac.currentTime + i * 0.16 + 0.5);
+    });
+  } catch {
+    // Ignore audio block
+  }
+}
+function renderTimerWidget(card, bodyEl, headerActionsEl, ctx) {
+  headerActionsEl.innerHTML = '';
+  bodyEl.innerHTML = '';
+
+  if (!timerStore.has(card.id)) {
+    timerStore.set(card.id, { remainingSec: 300, running: false, endAt: 0 });
+  }
+  const st = timerStore.get(card.id);
+
+  const wrap = document.createElement('div');
+  wrap.className = 'timer-wrap';
+
+  const display = document.createElement('div');
+  display.className = 'timer-display';
+
+  const presets = document.createElement('div');
+  presets.className = 'timer-presets';
+  [1, 5, 10, 15, 30].forEach((mins) => {
+    const b = document.createElement('button');
+    b.className = 'card-mini-btn';
+    b.textContent = `${mins}m`;
+    b.onclick = () => {
+      st.running = false;
+      st.remainingSec = mins * 60;
+      draw();
+    };
+    presets.appendChild(b);
+  });
+
+  const controls = document.createElement('div');
+  controls.className = 'form-row';
+  const startBtn = document.createElement('button');
+  startBtn.className = 'pill-btn primary-btn';
+  const resetBtn = document.createElement('button');
+  resetBtn.className = 'pill-btn';
+  resetBtn.textContent = 'Reset';
+
+  controls.append(startBtn, resetBtn);
+  wrap.append(display, presets, controls);
+  bodyEl.appendChild(wrap);
+
+  function fmt(sec) {
+    const s = Math.max(0, Math.ceil(sec));
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+  }
+
+  function draw() {
+    if (st.running) {
+      st.remainingSec = Math.max(0, (st.endAt - Date.now()) / 1000);
+      if (st.remainingSec <= 0) {
+        st.running = false;
+        playChime();
+        ctx.toast(`⏱️ ${card.title || 'Kitchen Timer'} finished!`);
+      }
+    }
+    display.textContent = fmt(st.remainingSec);
+    startBtn.textContent = st.running ? 'Pause' : 'Start';
+  }
+
+  startBtn.onclick = () => {
+    if (st.running) {
+      st.remainingSec = Math.max(0, (st.endAt - Date.now()) / 1000);
+      st.running = false;
+    } else {
+      if (st.remainingSec <= 0) st.remainingSec = 300;
+      st.endAt = Date.now() + st.remainingSec * 1000;
+      st.running = true;
+    }
+    draw();
+  };
+
+  resetBtn.onclick = () => {
+    st.running = false;
+    st.remainingSec = 300;
+    draw();
+  };
+
+  draw();
+  const id = setInterval(() => {
+    if (st.running) draw();
+  }, 500);
+  ctx.registerCleanup(() => clearInterval(id));
+}
+
+// ---- 3. Smart Home (Home Assistant) ----
+function renderSmartHomeWidget(card, bodyEl, headerActionsEl, ctx) {
+  const ha = ctx.state.settings.homeAssistant;
+  headerActionsEl.innerHTML = '';
+
+  const cfgBtn = document.createElement('button');
+  cfgBtn.className = 'card-mini-btn';
+  cfgBtn.textContent = ha.demoMode ? 'Demo' : 'HA Live';
+  cfgBtn.onclick = () => ctx.openSettings('smarthome');
+  headerActionsEl.appendChild(cfgBtn);
+
+  bodyEl.innerHTML = '';
+  const grid = document.createElement('div');
+  grid.className = 'ha-grid';
+
+  (ha.entities || []).forEach((ent) => {
+    const tile = document.createElement('button');
+    tile.className = `ha-tile ${ent.state === 'on' ? 'on' : ''}`;
+    tile.innerHTML = `
+      <span class="ha-tile-icon">${ent.icon || '💡'}</span>
+      <div>
+        <div class="ha-tile-name">${escapeHtml(ent.name)}</div>
+        <div class="ha-tile-state">${ent.state === 'on' ? 'On' : 'Off'}</div>
+      </div>
+    `;
+    tile.onclick = async () => {
+      const nextState = ent.state === 'on' ? 'off' : 'on';
+      ent.state = nextState;
+      ctx.saveAndRender();
+
+      if (!ha.demoMode && ha.url && ha.token) {
+        try {
+          const domain = ent.domain || ent.id.split('.')[0] || 'homeassistant';
+          const service = nextState === 'on' ? 'turn_on' : 'turn_off';
+          if (ctx.storage.mode === 'nas') {
+            await fetch(`${ctx.storage.getNasBase(ctx.state)}/api/ha-proxy`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                haUrl: ha.url,
+                token: ha.token,
+                path: `/api/services/${domain}/${service}`,
+                payload: { entity_id: ent.id }
+              })
+            });
+          } else {
+            await fetch(`${ha.url.replace(/\/+$/, '')}/api/services/${domain}/${service}`, {
+              method: 'POST',
+              headers: {
+                Authorization: `Bearer ${ha.token}`,
+                'Content-Type': 'application/json'
+              },
+              body: JSON.stringify({ entity_id: ent.id })
+            });
+          }
+          ctx.toast(`${ent.name} turned ${nextState}`);
+        } catch {
+          ctx.toast(`Could not reach Home Assistant (check URL/CORS or use NAS proxy)`);
+        }
+      }
+    };
+    grid.appendChild(tile);
+  });
+
+  bodyEl.appendChild(grid);
+}
+
+// ---- 4. Photo Frame Slideshow ----
+function renderPhotosWidget(card, bodyEl, headerActionsEl, ctx) {
+  headerActionsEl.innerHTML = '';
+
+  const addBtn = document.createElement('button');
+  addBtn.className = 'card-mini-btn';
+  addBtn.textContent = '+ Photo';
+  addBtn.onclick = () => openPhotoUploadModal(ctx);
+  headerActionsEl.appendChild(addBtn);
+
+  bodyEl.innerHTML = '';
+
+  const photos = [...(ctx.runtime.nasPhotos || []), ...(ctx.state.photos || [])];
+  if (!photos.length) {
+    bodyEl.innerHTML = '<div class="empty-state">No photos yet. Tap <strong>+ Photo</strong> or drop photos in your NAS <code>/photos</code> folder.</div>';
+    return;
+  }
+
+  let idx = 0;
+  const frame = document.createElement('div');
+  frame.className = 'photo-frame';
+  const img = document.createElement('img');
+  const cap = document.createElement('div');
+  cap.className = 'photo-caption';
+
+  const show = () => {
+    const p = photos[idx % photos.length];
+    img.src = p.url;
+    img.alt = p.caption || 'Family Photo';
+    cap.innerHTML = `<span>${escapeHtml(p.caption || 'Family Memories')}</span><span>${(idx % photos.length) + 1}/${photos.length}</span>`;
+  };
+
+  frame.onclick = () => {
+    idx = (idx + 1) % photos.length;
+    show();
+  };
+
+  frame.append(img, cap);
+  bodyEl.appendChild(frame);
+  show();
+
+  const sec = Math.max(4, card.config?.intervalSec || 10);
+  const timer = setInterval(() => {
+    idx = (idx + 1) % photos.length;
+    show();
+  }, sec * 1000);
+  ctx.registerCleanup(() => clearInterval(timer));
+}
+
+function openPhotoUploadModal(ctx) {
+  ctx.openModal('Add Family Photo', (body) => {
+    body.innerHTML = `
+      <div class="form-group">
+        <label>Upload from Tablet / Computer (auto-resized for fast sync)</label>
+        <input class="input-field" id="ph-file" type="file" accept="image/*" style="padding:6px" />
+      </div>
+      <div class="form-group">
+        <label>Or paste an Image URL</label>
+        <input class="input-field" id="ph-url" placeholder="https://example.com/family.jpg" />
+      </div>
+      <div class="form-group">
+        <label>Caption</label>
+        <input class="input-field" id="ph-cap" placeholder="Summer Vacation 2026" />
+      </div>
+      <div class="form-row" style="justify-content:flex-end">
+        <button class="pill-btn primary-btn" id="ph-save">Add to Slideshow</button>
+      </div>
+    `;
+
+    body.querySelector('#ph-save').onclick = async () => {
+      const file = body.querySelector('#ph-file').files?.[0];
+      const urlVal = body.querySelector('#ph-url').value.trim();
+      const caption = body.querySelector('#ph-cap').value.trim() || 'Family Photo';
+
+      if (file) {
+        const dataUrl = await compressImage(file, 900);
+        ctx.state.photos.unshift({ id: uid('ph'), url: dataUrl, caption });
+        ctx.closeModal();
+        ctx.saveAndRender();
+        ctx.toast('Photo added!');
+      } else if (urlVal) {
+        ctx.state.photos.unshift({ id: uid('ph'), url: urlVal, caption });
+        ctx.closeModal();
+        ctx.saveAndRender();
+        ctx.toast('Photo URL added!');
+      } else {
+        ctx.toast('Choose a photo file or enter a URL');
+      }
+    };
+  });
+}
+
+function compressImage(file, maxDim) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+        const c = document.createElement('canvas');
+        c.width = Math.round(img.width * scale);
+        c.height = Math.round(img.height * scale);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        resolve(c.toDataURL('image/jpeg', 0.8));
+      };
+      img.onerror = reject;
+      img.src = reader.result;
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+// ---- 5. Daily Family Trivia ----
+const TRIVIA_BANK = [
+  { q: 'Which planet in our solar system has the most moons?', opts: ['Jupiter', 'Saturn', 'Uranus', 'Neptune'], ans: 1 },
+  { q: 'What is the only mammal capable of true sustained flight?', opts: ['Flying Squirrel', 'Sugar Glider', 'Bat', 'Colugo'], ans: 2 },
+  { q: 'How many hearts does an octopus have?', opts: ['1', '2', '3', '4'], ans: 2 },
+  { q: 'Which country invented paper?', opts: ['Egypt', 'Greece', 'China', 'India'], ans: 2 },
+  { q: 'What is the hardest naturally occurring substance on Earth?', opts: ['Quartz', 'Diamond', 'Titanium', 'Obsidian'], ans: 1 },
+  { q: 'Which ocean is the deepest on Earth?', opts: ['Atlantic', 'Indian', 'Arctic', 'Pacific'], ans: 3 },
+  { q: 'What gas do plants primarily absorb from the air for photosynthesis?', opts: ['Oxygen', 'Nitrogen', 'Carbon Dioxide', 'Helium'], ans: 2 },
+  { q: 'Which animal has fingerprints almost identical to humans?', opts: ['Koala', 'Dolphin', 'Panda', 'Otter'], ans: 0 },
+  { q: 'In what year did the first Linux kernel release?', opts: ['1985', '1991', '1995', '2001'], ans: 1 },
+  { q: 'What is the fastest land animal in the world?', opts: ['Pronghorn', 'Cheetah', 'Greyhound', 'Ostrich'], ans: 1 },
+  { q: 'How many bones does an adult human body have?', opts: ['186', '206', '226', '256'], ans: 1 },
+  { q: 'Which continent has the most countries?', opts: ['Asia', 'Europe', 'Africa', 'South America'], ans: 2 }
+];
+
+let triviaIndex = new Date().getDate() % TRIVIA_BANK.length;
+let triviaScore = 0;
+function renderTriviaWidget(card, bodyEl, headerActionsEl, ctx) {
+  headerActionsEl.innerHTML = '';
+  const scoreBadge = document.createElement('span');
+  scoreBadge.className = 'tag-pill';
+  scoreBadge.textContent = `Score: ${triviaScore}`;
+
+  const nextBtn = document.createElement('button');
+  nextBtn.className = 'card-mini-btn';
+  nextBtn.textContent = 'Next →';
+  nextBtn.onclick = () => {
+    triviaIndex = (triviaIndex + 1) % TRIVIA_BANK.length;
+    renderTriviaWidget(card, bodyEl, headerActionsEl, ctx);
+  };
+  headerActionsEl.append(scoreBadge, nextBtn);
+
+  const item = TRIVIA_BANK[triviaIndex];
+  bodyEl.innerHTML = '';
+  const wrap = document.createElement('div');
+  wrap.className = 'trivia-card-body';
+
+  const qEl = document.createElement('div');
+  qEl.className = 'trivia-q';
+  qEl.textContent = item.q;
+
+  const optsEl = document.createElement('div');
+  optsEl.className = 'trivia-options';
+  let answered = false;
+
+  item.opts.forEach((opt, i) => {
+    const b = document.createElement('button');
+    b.className = 'trivia-opt';
+    b.textContent = opt;
+    b.onclick = () => {
+      if (answered) return;
+      answered = true;
+      if (i === item.ans) {
+        b.classList.add('correct');
+        triviaScore++;
+        scoreBadge.textContent = `Score: ${triviaScore}`;
+        ctx.toast('🎉 Correct!');
+      } else {
+        b.classList.add('wrong');
+        optsEl.children[item.ans]?.classList.add('correct');
+      }
+    };
+    optsEl.appendChild(b);
+  });
+
+  wrap.append(qEl, optsEl);
+  bodyEl.appendChild(wrap);
+}
+
+// ---- 6. Front Camera Mirror ----
+function renderMirrorWidget(card, bodyEl, headerActionsEl, ctx) {
+  headerActionsEl.innerHTML = '';
+  bodyEl.innerHTML = '';
+
+  let stream = null;
+  const box = document.createElement('div');
+  box.className = 'mirror-box';
+
+  const stopCamera = () => {
+    if (stream) {
+      stream.getTracks().forEach((t) => t.stop());
+      stream = null;
+    }
+  };
+  ctx.registerCleanup(stopCamera);
+
+  const showIdle = () => {
+    stopCamera();
+    headerActionsEl.innerHTML = '';
+    box.innerHTML = `
+      <div style="font-size:2rem">🪞</div>
+      <div style="font-size:0.85rem;opacity:0.85">Camera stays off for privacy until you tap below.</div>
+      <button class="pill-btn primary-btn" id="mirror-on">Turn On Mirror</button>
+    `;
+    box.querySelector('#mirror-on').onclick = startCamera;
+  };
+
+  const startCamera = async () => {
+    if (!navigator.mediaDevices?.getUserMedia) {
+      ctx.toast('Camera requires HTTPS or localhost');
+      return;
+    }
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false });
+      box.innerHTML = '';
+      const video = document.createElement('video');
+      video.autoplay = true;
+      video.playsInline = true;
+      video.muted = true;
+      video.srcObject = stream;
+      box.appendChild(video);
+
+      headerActionsEl.innerHTML = '';
+      const snapBtn = document.createElement('button');
+      snapBtn.className = 'card-mini-btn';
+      snapBtn.textContent = '📸 Snap';
+      snapBtn.onclick = () => {
+        const c = document.createElement('canvas');
+        c.width = video.videoWidth || 640;
+        c.height = video.videoHeight || 480;
+        const g = c.getContext('2d');
+        g.translate(c.width, 0);
+        g.scale(-1, 1);
+        g.drawImage(video, 0, 0, c.width, c.height);
+        const a = document.createElement('a');
+        a.download = `dockydroid-selfie-${Date.now()}.png`;
+        a.href = c.toDataURL('image/png');
+        a.click();
+        ctx.toast('Selfie saved!');
+      };
+
+      const offBtn = document.createElement('button');
+      offBtn.className = 'card-mini-btn';
+      offBtn.textContent = 'Off';
+      offBtn.onclick = showIdle;
+
+      headerActionsEl.append(snapBtn, offBtn);
+    } catch {
+      ctx.toast('Camera permission denied or unavailable');
+    }
+  };
+
+  bodyEl.appendChild(box);
+  showIdle();
+}
+
+// ---- js/widgets/index.js ----
+const WIDGET_RENDERERS = {
+  calendar: renderCalendarWidget,
+  weather: renderWeatherWidget,
+  whiteboard: renderWhiteboardWidget,
+  reminders: renderRemindersWidget,
+  chores: renderChoresWidget,
+  groceries: renderGroceriesWidget,
+  meals: renderMealsWidget,
+  notes: renderNotesWidget,
+  countdown: renderCountdownWidget,
+  timer: renderTimerWidget,
+  smarthome: renderSmartHomeWidget,
+  photos: renderPhotosWidget,
+  trivia: renderTriviaWidget,
+  mirror: renderMirrorWidget
+};
+
+// ---- js/app.js ----
+// ============================================================================
+// DockyDroid — Main Application Controller
+// ============================================================================
+
+
+
+
+
+const CARD_SIZES = [
+  { id: 'size-sm', label: 'SM' },
+  { id: 'size-md', label: 'MD' },
+  { id: 'size-tall', label: 'TALL' },
+  { id: 'size-lg', label: 'LG' },
+  { id: 'size-wide', label: 'WIDE' },
+  { id: 'size-full', label: 'FULL' }
+];
+
+class DockyDroidApp {
+  constructor() {
+    this.state = createDefaultState();
+    this.runtime = {
+      events: [],
+      weather: null,
+      nasPhotos: [],
+      editMode: false,
+      wakeLock: null,
+      standbyActive: false
+    };
+    this.cleanups = [];
+    this.modalOnClose = null;
+    this.idleTimer = null;
+    this.dragCardId = null;
+
+    this.storage = new StorageEngine((mode, status, label) => {
+      this.updateSyncBadge(status, label);
+    });
+  }
+
+  async init() {
+    this.bindTopbar();
+    this.registerServiceWorker();
+    this.startClock();
+
+    this.state = await this.storage.load();
+    this.applyTheme();
+    this.renderProfiles();
+    this.renderDashboard();
+
+    // Fetch live data in parallel
+    this.refreshWeather();
+    this.refreshCalendars();
+    this.refreshNasPhotos();
+
+    // Auto-refresh schedules (weather every 20m, calendars every 10m)
+    setInterval(() => this.refreshWeather(), 20 * 60 * 1000);
+    setInterval(() => this.refreshCalendars(), 10 * 60 * 1000);
+
+    // Idle standby monitor
+    ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach((ev) => {
+      window.addEventListener(ev, () => this.resetIdleTimer(), { passive: true });
+    });
+    this.resetIdleTimer();
+
+    if (this.state.settings.autoWakeLock) {
+      this.requestWakeLock(true);
+    }
+  }
+
+  registerServiceWorker() {
+    if ('serviceWorker' in navigator && window.location.protocol.startsWith('http') && !this.storage.isGasEnvironment()) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+  }
+
+  // ---- Clock & Standby ----
+  startClock() {
+    const tick = () => {
+      const now = new Date();
+      const clock24h = !!this.state.settings?.clock24h;
+      const timeStr = now.toLocaleTimeString(undefined, {
+        hour: 'numeric',
+        minute: '2-digit',
+        hour12: !clock24h
+      });
+      const dateStr = now.toLocaleDateString(undefined, {
+        weekday: 'long',
+        month: 'short',
+        day: 'numeric'
+      });
+      const hr = now.getHours();
+      const greet = hr < 12 ? 'Good Morning' : hr < 17 ? 'Good Afternoon' : 'Good Evening';
+
+      const topTime = document.getElementById('top-time');
+      const topDate = document.getElementById('top-date');
+      const topGreet = document.getElementById('top-greeting');
+      if (topTime) topTime.textContent = timeStr;
+      if (topDate) topDate.textContent = dateStr;
+      if (topGreet) topGreet.textContent = `${greet} • ${this.state.settings.hubName || 'Family Hub'}`;
+
+      if (this.runtime.standbyActive) {
+        this.updateStandbyContent(timeStr, now);
+      }
+    };
+    tick();
+    setInterval(tick, 1000);
+  }
+
+  updateStandbyContent(timeStr, now) {
+    document.getElementById('standby-time').textContent = timeStr;
+    document.getElementById('standby-date').textContent = now.toLocaleDateString(undefined, {
+      weekday: 'long',
+      month: 'long',
+      day: 'numeric'
+    });
+    const w = this.runtime.weather;
+    document.getElementById('standby-weather').textContent = w
+      ? `${w.emoji} ${w.temp}${w.unit} • ${w.label} (${this.state.settings.weather.city})`
+      : `📍 ${this.state.settings.weather.city}`;
+
+    const nextEv = (this.runtime.events || []).find((ev) => ev.end >= now);
+    document.getElementById('standby-next-event').textContent = nextEv
+      ? `📅 Next: ${nextEv.title} (${nextEv.allDay ? 'All Day' : nextEv.start.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })})`
+      : '📅 All clear ahead';
+
+    const bgPhoto = (this.runtime.nasPhotos?.[0] || this.state.photos?.[0])?.url;
+    if (bgPhoto) {
+      document.getElementById('standby-bg').style.backgroundImage = `url("${bgPhoto}")`;
+    }
+  }
+
+  enterStandby() {
+    this.runtime.standbyActive = true;
+    const overlay = document.getElementById('standby-overlay');
+    overlay.classList.remove('hidden');
+    const now = new Date();
+    const timeStr = now.toLocaleTimeString(undefined, {
+      hour: 'numeric',
+      minute: '2-digit',
+      hour12: !this.state.settings.clock24h
+    });
+    this.updateStandbyContent(timeStr, now);
+  }
+
+  exitStandby() {
+    if (!this.runtime.standbyActive) return;
+    this.runtime.standbyActive = false;
+    document.getElementById('standby-overlay').classList.add('hidden');
+    this.resetIdleTimer();
+  }
+
+  resetIdleTimer() {
+    clearTimeout(this.idleTimer);
+    const mins = Number(this.state.settings?.standbyIdleMinutes || 0);
+    if (mins > 0 && !this.runtime.standbyActive) {
+      this.idleTimer = setTimeout(() => this.enterStandby(), mins * 60 * 1000);
+    }
+  }
+
+  async requestWakeLock(silent = false) {
+    const btn = document.getElementById('btn-wakelock');
+    if (window.DockyAndroid && typeof window.DockyAndroid.setKeepScreenOn === 'function') {
+      const next = silent ? true : !btn.classList.contains('active');
+      window.DockyAndroid.setKeepScreenOn(next);
+      btn.classList.toggle('active', next);
+      if (!silent) this.toast(next ? 'Android screen awake ON' : 'Android screen awake OFF');
+      return;
+    }
+    if (!('wakeLock' in navigator)) {
+      if (!silent) this.toast('Screen Wake Lock not supported in this browser');
+      return;
+    }
+    try {
+      if (this.runtime.wakeLock) {
+        await this.runtime.wakeLock.release();
+        this.runtime.wakeLock = null;
+        btn.classList.remove('active');
+        if (!silent) this.toast('Always-on Wake Lock off');
+      } else {
+        this.runtime.wakeLock = await navigator.wakeLock.request('screen');
+        btn.classList.add('active');
+        this.runtime.wakeLock.addEventListener('release', () => {
+          this.runtime.wakeLock = null;
+          btn.classList.remove('active');
+        });
+        if (!silent) this.toast('Tablet screen will stay awake');
+      }
+    } catch {
+      if (!silent) this.toast('Wake Lock requires active tab / HTTPS');
+    }
+  }
+
+  // ---- Topbar Bindings ----
+  bindTopbar() {
+    document.getElementById('clock-block').onclick = () => this.enterStandby();
+    document.getElementById('btn-standby').onclick = () => this.enterStandby();
+    document.getElementById('standby-overlay').onclick = () => this.exitStandby();
+    document.getElementById('btn-wakelock').onclick = () => this.requestWakeLock(false);
+    document.getElementById('btn-sync-status').onclick = () => this.openSettings('hosting');
+    document.getElementById('btn-settings').onclick = () => this.openSettings('general');
+    document.getElementById('btn-add-card').onclick = () => this.openWidgetPicker();
+
+    const toggleEdit = () => {
+      this.runtime.editMode = !this.runtime.editMode;
+      document.getElementById('btn-edit-layout').classList.toggle('active', this.runtime.editMode);
+      document.getElementById('edit-banner').classList.toggle('hidden', !this.runtime.editMode);
+      this.renderDashboard();
+    };
+    document.getElementById('btn-edit-layout').onclick = toggleEdit;
+    document.getElementById('btn-done-edit').onclick = toggleEdit;
+
+    document.getElementById('modal-close').onclick = () => this.closeModal();
+    document.getElementById('modal-backdrop').onclick = (e) => {
+      if (e.target.id === 'modal-backdrop') this.closeModal();
+    };
+  }
+
+  updateSyncBadge(status, label) {
+    const pill = document.getElementById('btn-sync-status');
+    const lbl = document.getElementById('sync-label');
+    if (!pill || !lbl) return;
+    pill.classList.remove('syncing', 'error');
+    if (status === 'syncing') pill.classList.add('syncing');
+    if (status === 'error') pill.classList.add('error');
+    lbl.textContent = label || 'Local';
+  }
+
+  applyTheme() {
+    const theme = this.state.settings.theme || 'warm';
+    document.documentElement.setAttribute('data-theme', theme);
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      metaTheme.content = theme === 'oled' ? '#000000' : theme === 'slate' ? '#0f172a' : '#f3efe7';
+    }
+  }
+
+  renderProfiles() {
+    const bar = document.getElementById('profile-bar');
+    bar.innerHTML = '';
+    (this.state.profiles || []).forEach((p) => {
+      const btn = document.createElement('button');
+      btn.className = `profile-chip ${this.state.activeProfileId === p.id ? 'active' : ''}`;
+      btn.innerHTML = `<span>${p.emoji}</span><span>${escapeHtml(p.name)}</span>`;
+      btn.onclick = () => {
+        this.state.activeProfileId = p.id;
+        this.renderProfiles();
+        this.renderDashboard();
+        this.save();
+      };
+      bar.appendChild(btn);
+    });
+  }
+
+  // ---- Data Refreshers ----
+  async refreshWeather() {
+    const { lat, lon, unit } = this.state.settings.weather;
+    try {
+      this.runtime.weather = await fetchWeather(lat, lon, unit);
+      this.renderDashboard();
+    } catch (err) {
+      console.warn('Weather fetch warning:', err);
+    }
+  }
+
+  async refreshCalendars() {
+    try {
+      this.runtime.events = await fetchCalendarEvents(this.state, this.storage);
+      this.renderDashboard();
+    } catch (err) {
+      console.warn('Calendar refresh warning:', err);
+    }
+  }
+
+  async refreshNasPhotos() {
+    if (this.storage.mode !== 'nas') return;
+    try {
+      const base = this.storage.getNasBase(this.state);
+      const res = await fetch(`${base}/api/photos`);
+      if (res.ok) {
+        const list = await res.json();
+        this.runtime.nasPhotos = (list || []).map((p) => ({
+          url: `${base}${p.url}`,
+          caption: p.name
+        }));
+        if (this.runtime.nasPhotos.length) this.renderDashboard();
+      }
+    } catch {
+      // Ignore if NAS has no photos
+    }
+  }
+
+  // ---- Dashboard Renderer ----
+  makeContext() {
+    return {
+      state: this.state,
+      runtime: this.runtime,
+      storage: this.storage,
+      save: () => this.save(),
+      saveAndRender: () => {
+        this.save();
+        this.renderDashboard();
+      },
+      renderDashboard: () => this.renderDashboard(),
+      refreshWeather: () => this.refreshWeather(),
+      refreshCalendars: () => this.refreshCalendars(),
+      openModal: (t, fn, opts) => this.openModal(t, fn, opts),
+      closeModal: () => this.closeModal(),
+      openSettings: (tab) => this.openSettings(tab),
+      toast: (msg) => this.toast(msg),
+      registerCleanup: (fn) => this.cleanups.push(fn)
+    };
+  }
+
+  renderDashboard() {
+    this.cleanups.forEach((fn) => {
+      try { fn(); } catch {}
+    });
+    this.cleanups = [];
+
+    const grid = document.getElementById('dashboard-grid');
+    grid.innerHTML = '';
+    const ctx = this.makeContext();
+
+    (this.state.cards || []).forEach((card, index) => {
+      const meta = WIDGET_CATALOG.find((w) => w.type === card.type) || { icon: '🧩', name: card.type };
+      const el = document.createElement('section');
+      el.className = `card ${card.size || 'size-sm'} ${this.runtime.editMode ? 'editing' : ''}`;
+      el.dataset.cardId = card.id;
+
+      // Drag & Drop in Edit Mode
+      if (this.runtime.editMode) {
+        el.draggable = true;
+        el.addEventListener('dragstart', () => {
+          this.dragCardId = card.id;
+          el.classList.add('dragging');
+        });
+        el.addEventListener('dragend', () => {
+          el.classList.remove('dragging');
+          document.querySelectorAll('.card.drag-over').forEach((c) => c.classList.remove('drag-over'));
+        });
+        el.addEventListener('dragover', (e) => {
+          e.preventDefault();
+          el.classList.add('drag-over');
+        });
+        el.addEventListener('dragleave', () => el.classList.remove('drag-over'));
+        el.addEventListener('drop', (e) => {
+          e.preventDefault();
+          el.classList.remove('drag-over');
+          if (!this.dragCardId || this.dragCardId === card.id) return;
+          const fromIdx = this.state.cards.findIndex((c) => c.id === this.dragCardId);
+          const toIdx = this.state.cards.findIndex((c) => c.id === card.id);
+          if (fromIdx > -1 && toIdx > -1) {
+            const [moved] = this.state.cards.splice(fromIdx, 1);
+            this.state.cards.splice(toIdx, 0, moved);
+            this.save();
+            this.renderDashboard();
+          }
+        });
+      }
+
+      const header = document.createElement('div');
+      header.className = 'card-header';
+      header.innerHTML = `
+        <div class="card-title-group">
+          <span class="card-icon">${meta.icon}</span>
+          <h3 class="card-title">${escapeHtml(card.title || meta.name)}</h3>
+        </div>
+        <div class="card-actions"></div>
+      `;
+
+      const body = document.createElement('div');
+      body.className = 'card-body';
+
+      el.append(header, body);
+
+      // Widget content
+      const renderer = WIDGET_RENDERERS[card.type];
+      if (renderer) {
+        renderer(card, body, header.querySelector('.card-actions'), ctx);
+      }
+
+      // Edit Layout Controls footer
+      if (this.runtime.editMode) {
+        const bar = document.createElement('div');
+        bar.className = 'card-edit-overlay';
+
+        const sizes = document.createElement('div');
+        sizes.className = 'size-chips';
+        CARD_SIZES.forEach((sz) => {
+          const b = document.createElement('button');
+          b.className = `size-chip ${card.size === sz.id ? 'active' : ''}`;
+          b.textContent = sz.label;
+          b.onclick = () => {
+            card.size = sz.id;
+            this.save();
+            this.renderDashboard();
+          };
+          sizes.appendChild(b);
+        });
+
+        const moveWrap = document.createElement('div');
+        moveWrap.className = 'size-chips';
+
+        const leftBtn = document.createElement('button');
+        leftBtn.className = 'size-chip';
+        leftBtn.textContent = '←';
+        leftBtn.title = 'Move earlier';
+        leftBtn.onclick = () => {
+          if (index === 0) return;
+          const [m] = this.state.cards.splice(index, 1);
+          this.state.cards.splice(index - 1, 0, m);
+          this.save();
+          this.renderDashboard();
+        };
+
+        const rightBtn = document.createElement('button');
+        rightBtn.className = 'size-chip';
+        rightBtn.textContent = '→';
+        rightBtn.title = 'Move later';
+        rightBtn.onclick = () => {
+          if (index >= this.state.cards.length - 1) return;
+          const [m] = this.state.cards.splice(index, 1);
+          this.state.cards.splice(index + 1, 0, m);
+          this.save();
+          this.renderDashboard();
+        };
+
+        const renameBtn = document.createElement('button');
+        renameBtn.className = 'size-chip';
+        renameBtn.textContent = '✏️';
+        renameBtn.title = 'Rename card';
+        renameBtn.onclick = () => {
+          const next = prompt('Card title:', card.title || meta.name);
+          if (next !== null && next.trim()) {
+            card.title = next.trim();
+            this.save();
+            this.renderDashboard();
+          }
+        };
+
+        const delBtn = document.createElement('button');
+        delBtn.className = 'size-chip danger-btn';
+        delBtn.textContent = 'Remove';
+        delBtn.onclick = () => {
+          this.state.cards = this.state.cards.filter((c) => c.id !== card.id);
+          this.save();
+          this.renderDashboard();
+          this.toast('Card removed');
+        };
+
+        moveWrap.append(leftBtn, rightBtn, renameBtn, delBtn);
+        bar.append(sizes, moveWrap);
+        el.appendChild(bar);
+      }
+
+      grid.appendChild(el);
+    });
+  }
+
+  save() {
+    this.storage.save(this.state);
+  }
+
+  // ---- Widget Catalog Picker ----
+  openWidgetPicker() {
+    this.openModal('Add Widget Card to Dashboard', (body) => {
+      const cat = document.createElement('div');
+      cat.className = 'widget-catalog';
+      WIDGET_CATALOG.forEach((w) => {
+        const btn = document.createElement('button');
+        btn.className = 'catalog-item';
+        btn.innerHTML = `
+          <div class="catalog-emoji">${w.icon}</div>
+          <div class="catalog-name">${escapeHtml(w.name)}</div>
+          <div class="catalog-desc">${escapeHtml(w.desc)}</div>
+        `;
+        btn.onclick = () => {
+          this.state.cards.unshift({
+            id: uid('card'),
+            type: w.type,
+            title: w.name,
+            size: w.defaultSize,
+            config: {}
+          });
+          this.closeModal();
+          this.save();
+          this.renderDashboard();
+          this.toast(`Added ${w.name}`);
+        };
+        cat.appendChild(btn);
+      });
+      body.appendChild(cat);
+    });
+  }
+
+  // ---- Comprehensive Settings Modal ----
+  openSettings(initialTab = 'general') {
+    let activeTab = initialTab;
+    this.openModal('DockyDroid Settings & Integrations', (body) => {
+      const renderTab = () => {
+        body.innerHTML = '';
+        const tabs = document.createElement('div');
+        tabs.className = 'tabs-row';
+        [
+          ['general', '🎨 General'],
+          ['calendars', '📅 Calendars'],
+          ['hosting', '☁️ NAS & Google Drive'],
+          ['profiles', '👨‍👩‍👧‍👦 Profiles'],
+          ['smarthome', '💡 Home Assistant']
+        ].forEach(([id, label]) => {
+          const b = document.createElement('button');
+          b.className = `tab-btn ${activeTab === id ? 'active' : ''}`;
+          b.textContent = label;
+          b.onclick = () => {
+            activeTab = id;
+            renderTab();
+          };
+          tabs.appendChild(b);
+        });
+        body.appendChild(tabs);
+
+        const content = document.createElement('div');
+        content.style.display = 'flex';
+        content.style.flexDirection = 'column';
+        content.style.gap = '14px';
+        body.appendChild(content);
+
+        if (activeTab === 'general') this.renderGeneralSettings(content);
+        else if (activeTab === 'calendars') this.renderCalendarSettings(content, renderTab);
+        else if (activeTab === 'hosting') this.renderHostingSettings(content, renderTab);
+        else if (activeTab === 'profiles') this.renderProfileSettings(content, renderTab);
+        else if (activeTab === 'smarthome') this.renderSmartHomeSettings(content, renderTab);
+      };
+      renderTab();
+    });
+  }
+
+  renderGeneralSettings(el) {
+    const s = this.state.settings;
+    el.innerHTML = `
+      <div class="form-group">
+        <label>Household Hub Name</label>
+        <input class="input-field" id="set-hub-name" value="${escapeHtml(s.hubName)}" />
+      </div>
+      <div class="form-group">
+        <label>Color Theme</label>
+        <select class="input-field" id="set-theme">
+          <option value="warm" ${s.theme === 'warm' ? 'selected' : ''}>☀️ Warm Sand (Docky Classic)</option>
+          <option value="oled" ${s.theme === 'oled' ? 'selected' : ''}>🌑 Midnight OLED (AMOLED Tablets)</option>
+          <option value="slate" ${s.theme === 'slate' ? 'selected' : ''}>🐧 Linux Slate Dark</option>
+          <option value="sage" ${s.theme === 'sage' ? 'selected' : ''}>🌿 Botanical Sage</option>
+          <option value="sunset" ${s.theme === 'sunset' ? 'selected' : ''}>🌅 Sunset Clay</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <div class="form-group" style="flex:1">
+          <label>Standby Screensaver Idle Timeout</label>
+          <select class="input-field" id="set-idle">
+            <option value="0" ${s.standbyIdleMinutes === 0 ? 'selected' : ''}>Off</option>
+            <option value="2" ${s.standbyIdleMinutes === 2 ? 'selected' : ''}>2 minutes</option>
+            <option value="5" ${s.standbyIdleMinutes === 5 ? 'selected' : ''}>5 minutes</option>
+            <option value="15" ${s.standbyIdleMinutes === 15 ? 'selected' : ''}>15 minutes</option>
+            <option value="30" ${s.standbyIdleMinutes === 30 ? 'selected' : ''}>30 minutes</option>
+          </select>
+        </div>
+        <div class="form-group" style="flex:1">
+          <label>Clock Format</label>
+          <select class="input-field" id="set-24h">
+            <option value="false" ${!s.clock24h ? 'selected' : ''}>12-hour (AM/PM)</option>
+            <option value="true" ${s.clock24h ? 'selected' : ''}>24-hour</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row" style="justify-content:space-between;margin-top:6px">
+        <button class="pill-btn danger-btn" id="set-reset">Reset Default Layout</button>
+        <button class="pill-btn primary-btn" id="set-save-gen">Save Preferences</button>
+      </div>
+    `;
+
+    el.querySelector('#set-save-gen').onclick = () => {
+      s.hubName = el.querySelector('#set-hub-name').value.trim() || 'Family Hub';
+      s.theme = el.querySelector('#set-theme').value;
+      s.standbyIdleMinutes = Number(el.querySelector('#set-idle').value);
+      s.clock24h = el.querySelector('#set-24h').value === 'true';
+      this.applyTheme();
+      this.resetIdleTimer();
+      this.save();
+      this.renderDashboard();
+      this.toast('Preferences saved');
+    };
+
+    el.querySelector('#set-reset').onclick = () => {
+      if (!confirm('Reset cards and sample data back to defaults?')) return;
+      this.state = createDefaultState();
+      this.applyTheme();
+      this.renderProfiles();
+      this.save();
+      this.renderDashboard();
+      this.refreshCalendars();
+      this.refreshWeather();
+      this.closeModal();
+      this.toast('Dashboard reset to defaults');
+    };
+  }
+
+  renderCalendarSettings(el, rerender) {
+    const profileOpts = this.state.profiles
+      .map((p) => `<option value="${p.id}">${p.emoji} ${escapeHtml(p.name)}</option>`)
+      .join('');
+
+    el.innerHTML = `
+      <div class="info-box">
+        <strong>Connect ANY Calendar App:</strong> Paste an <code>.ics</code> / <code>webcal://</code> link from
+        <strong>Google Calendar</strong> (Settings → Secret address in iCal format), <strong>Apple iCloud</strong>,
+        <strong>Outlook / Microsoft 365</strong>, <strong>Nextcloud / CalDAV</strong>, <strong>Proton Calendar</strong>,
+        or upload a local <code>.ics</code> file. When hosted on your <strong>NAS</strong> or <strong>Google Apps Script</strong>,
+        external feeds sync automatically with zero CORS issues!
+      </div>
+
+      <div class="checklist" id="cal-list"></div>
+
+      <hr style="border:none;border-top:1px solid var(--border);margin:4px 0" />
+      <div style="font-weight:750">Add External Calendar Feed (ICS / WebCal / Google)</div>
+      <div class="form-row">
+        <input class="input-field" id="cal-name" placeholder="Name (e.g. Work Outlook, Mom Google)" style="flex:1" />
+        <input type="color" id="cal-color" value="#16a34a" style="width:42px;height:36px;border:none;background:none;cursor:pointer" />
+        <select class="input-field" id="cal-prof" style="flex:0 0 130px">${profileOpts}</select>
+      </div>
+      <div class="form-row">
+        <input class="input-field" id="cal-url" placeholder="https://...basic.ics or webcal://..." style="flex:1" />
+        <button class="pill-btn primary-btn" id="cal-add-url">Add Feed</button>
+      </div>
+      <div class="form-row">
+        <label class="pill-btn" style="cursor:pointer">
+          📂 Import .ics File
+          <input type="file" id="cal-file" accept=".ics,text/calendar" style="display:none" />
+        </label>
+        <button class="pill-btn" id="cal-add-google">📅 Add My Google Account Calendar</button>
+        <button class="pill-btn" id="cal-sync-now">🔄 Sync Now</button>
+      </div>
+    `;
+
+    const listEl = el.querySelector('#cal-list');
+    this.state.calendars.forEach((cal) => {
+      const row = document.createElement('div');
+      row.className = 'check-item';
+      row.innerHTML = `
+        <span style="width:14px;height:14px;border-radius:50%;background:${cal.color || '#2563eb'};flex-shrink:0"></span>
+        <div style="flex:1;min-width:0">
+          <div style="font-weight:650">${escapeHtml(cal.name)}</div>
+          <div style="font-size:0.75rem;color:var(--text-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">
+            ${cal.type.toUpperCase()} ${cal.url ? '• ' + escapeHtml(cal.url) : ''}
+          </div>
+        </div>
+        <button class="card-mini-btn">${cal.enabled === false ? 'Off' : 'On'}</button>
+      `;
+      row.querySelector('.card-mini-btn').onclick = () => {
+        cal.enabled = cal.enabled === false;
+        this.save();
+        this.refreshCalendars();
+        rerender();
+      };
+      if (cal.type !== 'local') {
+        const del = document.createElement('button');
+        del.className = 'card-mini-btn';
+        del.textContent = '✕';
+        del.onclick = () => {
+          this.state.calendars = this.state.calendars.filter((c) => c.id !== cal.id);
+          this.save();
+          this.refreshCalendars();
+          rerender();
+        };
+        row.appendChild(del);
+      }
+      listEl.appendChild(row);
+    });
+
+    el.querySelector('#cal-add-url').onclick = () => {
+      const name = el.querySelector('#cal-name').value.trim() || 'External Calendar';
+      const url = el.querySelector('#cal-url').value.trim();
+      if (!url) return this.toast('Please paste an .ics or webcal:// URL');
+      this.state.calendars.push({
+        id: uid('cal'),
+        name,
+        type: 'ics',
+        color: el.querySelector('#cal-color').value,
+        profileId: el.querySelector('#cal-prof').value,
+        enabled: true,
+        url
+      });
+      this.save();
+      this.refreshCalendars();
+      rerender();
+      this.toast(`Added ${name}`);
+    };
+
+    el.querySelector('#cal-file').onchange = async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const text = await file.text();
+      this.state.calendars.push({
+        id: uid('cal'),
+        name: file.name.replace(/\.ics$/i, ''),
+        type: 'ics-inline',
+        color: el.querySelector('#cal-color').value,
+        profileId: el.querySelector('#cal-prof').value,
+        enabled: true,
+        icsContent: text
+      });
+      this.save();
+      this.refreshCalendars();
+      rerender();
+      this.toast(`Imported ${file.name}`);
+    };
+
+    el.querySelector('#cal-add-google').onclick = () => {
+      const type = this.storage.mode === 'gas' ? 'google-native' : 'google-oauth';
+      this.state.calendars.push({
+        id: uid('cal'),
+        name: 'Google Calendar (Primary)',
+        type,
+        color: '#2563eb',
+        profileId: el.querySelector('#cal-prof').value,
+        enabled: true,
+        url: 'primary'
+      });
+      this.save();
+      this.refreshCalendars();
+      rerender();
+      this.toast(
+        type === 'google-native'
+          ? 'Connected native Google Account Calendar!'
+          : 'Added Google Calendar — sign in under NAS & Google Drive tab to pull live events.'
+      );
+    };
+
+    el.querySelector('#cal-sync-now').onclick = async () => {
+      await this.refreshCalendars();
+      this.toast('Calendars refreshed');
+    };
+  }
+
+  renderHostingSettings(el, rerender) {
+    const s = this.state.settings;
+    el.innerHTML = `
+      <div class="info-box">
+        <strong>Current Storage Mode:</strong> <code>${this.storage.mode.toUpperCase()}</code><br/>
+        • <strong>NAS / Linux Server:</strong> Run <code>docker compose up -d</code> or <code>python3 nas/server.py</code> on your Synology, TrueNAS, Raspberry Pi, or Linux server. All household tablets auto-sync via <code>/api/state</code> and get a CORS-free <code>.ics</code> + Home Assistant proxy + local <code>/photos</code> slideshow.<br/>
+        • <strong>Google Account / Drive (Apps Script):</strong> Deploy <code>google-apps-script/Code.gs</code> + <code>Index.html</code> to your Google Account — saves directly to <code>DockyDroid-State.json</code> in your Google Drive with zero server!<br/>
+        • <strong>Direct Google Drive OAuth (Static):</strong> Optional Client ID below syncs directly to your Drive <code>appDataFolder</code>.
+      </div>
+
+      <div class="form-row">
+        <div class="form-group" style="flex:1">
+          <label>Storage Mode Preference</label>
+          <select class="input-field" id="host-mode">
+            <option value="auto" ${s.storageMode === 'auto' ? 'selected' : ''}>Auto-Detect (Recommended)</option>
+            <option value="nas" ${s.storageMode === 'nas' ? 'selected' : ''}>Self-Hosted Linux NAS</option>
+            <option value="gas" ${s.storageMode === 'gas' ? 'selected' : ''}>Google Account Apps Script</option>
+            <option value="gdrive" ${s.storageMode === 'gdrive' ? 'selected' : ''}>Google Drive OAuth (Static)</option>
+            <option value="local" ${s.storageMode === 'local' ? 'selected' : ''}>Local Tablet Only</option>
+          </select>
+        </div>
+        <div class="form-group" style="flex:1">
+          <label>Custom NAS Server URL (blank = same host)</label>
+          <input class="input-field" id="host-nas" placeholder="http://192.168.1.50:8088" value="${escapeHtml(s.nasUrl || '')}" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Google OAuth 2.0 Web Client ID (optional, for static Drive/Calendar sync)</label>
+        <div class="form-row">
+          <input class="input-field" id="host-gid" placeholder="xxxxx.apps.googleusercontent.com" value="${escapeHtml(s.gdriveClientId || '')}" style="flex:1" />
+          <button class="pill-btn" id="btn-gdrive-auth">Sign in with Google</button>
+        </div>
+      </div>
+
+      <div class="form-row" style="justify-content:space-between">
+        <div class="form-row">
+          ${window.DockyAndroid ? '<button class="pill-btn" id="btn-android-server">📱 Switch APK Server URL</button>' : ''}
+          <button class="pill-btn" id="btn-export-json">⬇️ Export Backup</button>
+          <label class="pill-btn" style="cursor:pointer">
+            ⬆️ Import Backup
+            <input type="file" id="inp-import-json" accept="application/json" style="display:none" />
+          </label>
+        </div>
+        <button class="pill-btn primary-btn" id="btn-host-save">Save & Reconnect</button>
+      </div>
+    `;
+
+    el.querySelector('#btn-host-save').onclick = async () => {
+      s.storageMode = el.querySelector('#host-mode').value;
+      s.nasUrl = el.querySelector('#host-nas').value.trim();
+      s.gdriveClientId = el.querySelector('#host-gid').value.trim();
+      this.save();
+      await this.storage.detectBackend(this.state);
+      rerender();
+      this.toast(`Storage mode: ${this.storage.mode.toUpperCase()}`);
+    };
+
+    el.querySelector('#btn-gdrive-auth').onclick = async () => {
+      const cid = el.querySelector('#host-gid').value.trim();
+      s.gdriveClientId = cid;
+      try {
+        await this.storage.connectGoogleDriveOAuth(cid);
+        const remote = await this.storage.loadFromGoogleDriveApi();
+        if (remote && remote.cards) {
+          this.state = this.storage.mergeWithDefaults(remote);
+          this.renderProfiles();
+          this.renderDashboard();
+          this.toast('Loaded dashboard from Google Drive!');
+        } else {
+          await this.storage.saveToGoogleDriveApi(this.state);
+          this.toast('Connected & backed up to Google Drive!');
+        }
+        this.refreshCalendars();
+        rerender();
+      } catch (err) {
+        this.toast(err.message || 'Google sign-in cancelled');
+      }
+    };
+
+    const androidBtn = el.querySelector('#btn-android-server');
+    if (androidBtn && window.DockyAndroid) {
+      androidBtn.onclick = () => window.DockyAndroid.openServerPicker();
+    }
+
+    el.querySelector('#btn-export-json').onclick = () => {
+      const blob = new Blob([JSON.stringify(this.state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.download = `dockydroid-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.href = URL.createObjectURL(blob);
+      a.click();
+      this.toast('Exported JSON backup');
+    };
+
+    el.querySelector('#inp-import-json').onchange = async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const parsed = JSON.parse(await file.text());
+        this.state = this.storage.mergeWithDefaults(parsed);
+        this.applyTheme();
+        this.renderProfiles();
+        this.save();
+        this.renderDashboard();
+        this.refreshCalendars();
+        this.refreshWeather();
+        this.toast('Backup restored!');
+      } catch {
+        this.toast('Invalid JSON backup file');
+      }
+    };
+  }
+
+  renderProfileSettings(el, rerender) {
+    el.innerHTML = `
+      <div class="checklist" id="prof-list"></div>
+      <div class="form-row">
+        <input class="input-field" id="prof-emoji" value="🌟" style="flex:0 0 60px;text-align:center" />
+        <input class="input-field" id="prof-name" placeholder="Family member name" style="flex:1" />
+        <input type="color" id="prof-color" value="#8b5cf6" style="width:42px;height:36px;border:none;background:none" />
+        <button class="pill-btn primary-btn" id="prof-add">Add Member</button>
+      </div>
+    `;
+
+    const list = el.querySelector('#prof-list');
+    this.state.profiles.forEach((p) => {
+      const row = document.createElement('div');
+      row.className = 'check-item';
+      row.innerHTML = `
+        <span style="font-size:1.2rem">${p.emoji}</span>
+        <span class="check-text">${escapeHtml(p.name)}</span>
+        <span style="width:14px;height:14px;border-radius:50%;background:${p.color}"></span>
+      `;
+      if (p.id !== 'all') {
+        const del = document.createElement('button');
+        del.className = 'card-mini-btn';
+        del.textContent = '✕';
+        del.onclick = () => {
+          this.state.profiles = this.state.profiles.filter((x) => x.id !== p.id);
+          if (this.state.activeProfileId === p.id) this.state.activeProfileId = 'all';
+          this.save();
+          this.renderProfiles();
+          rerender();
+        };
+        row.appendChild(del);
+      }
+      list.appendChild(row);
+    });
+
+    el.querySelector('#prof-add').onclick = () => {
+      const name = el.querySelector('#prof-name').value.trim();
+      if (!name) return;
+      this.state.profiles.push({
+        id: uid('p'),
+        name,
+        emoji: el.querySelector('#prof-emoji').value.trim() || '🙂',
+        color: el.querySelector('#prof-color').value
+      });
+      this.save();
+      this.renderProfiles();
+      rerender();
+    };
+  }
+
+  renderSmartHomeSettings(el, rerender) {
+    const ha = this.state.settings.homeAssistant;
+    el.innerHTML = `
+      <label class="form-row" style="cursor:pointer">
+        <input type="checkbox" id="ha-demo" ${ha.demoMode ? 'checked' : ''} />
+        <span><strong>Demo Mode</strong> (interactive simulated devices until you pair Home Assistant)</span>
+      </label>
+      <div class="form-row">
+        <div class="form-group" style="flex:1">
+          <label>Home Assistant Local URL</label>
+          <input class="input-field" id="ha-url" placeholder="http://homeassistant.local:8123" value="${escapeHtml(ha.url || '')}" />
+        </div>
+        <div class="form-group" style="flex:1">
+          <label>Long-Lived Access Token</label>
+          <input class="input-field" id="ha-token" type="password" placeholder="eyJhbGci..." value="${escapeHtml(ha.token || '')}" />
+        </div>
+      </div>
+      <div class="form-row" style="justify-content:flex-end">
+        <button class="pill-btn primary-btn" id="ha-save">Save HA Connection</button>
+      </div>
+      <hr style="border:none;border-top:1px solid var(--border);margin:4px 0" />
+      <div style="font-weight:750">Controlled Entities</div>
+      <div class="checklist" id="ha-ent-list"></div>
+      <div class="form-row">
+        <input class="input-field" id="ha-e-id" placeholder="entity_id (e.g. light.office)" style="flex:1" />
+        <input class="input-field" id="ha-e-name" placeholder="Label (e.g. Office Lamp)" style="flex:1" />
+        <input class="input-field" id="ha-e-icon" value="💡" style="flex:0 0 56px;text-align:center" />
+        <button class="pill-btn primary-btn" id="ha-e-add">Add</button>
+      </div>
+    `;
+
+    const list = el.querySelector('#ha-ent-list');
+    (ha.entities || []).forEach((ent) => {
+      const row = document.createElement('div');
+      row.className = 'check-item';
+      row.innerHTML = `
+        <span>${ent.icon || '💡'}</span>
+        <span class="check-text">${escapeHtml(ent.name)} <small style="color:var(--text-muted)">(${escapeHtml(ent.id)})</small></span>
+      `;
+      const del = document.createElement('button');
+      del.className = 'card-mini-btn';
+      del.textContent = '✕';
+      del.onclick = () => {
+        ha.entities = ha.entities.filter((x) => x.id !== ent.id);
+        this.save();
+        this.renderDashboard();
+        rerender();
+      };
+      row.appendChild(del);
+      list.appendChild(row);
+    });
+
+    el.querySelector('#ha-save').onclick = () => {
+      ha.demoMode = el.querySelector('#ha-demo').checked;
+      ha.url = el.querySelector('#ha-url').value.trim();
+      ha.token = el.querySelector('#ha-token').value.trim();
+      this.save();
+      this.renderDashboard();
+      this.toast('Home Assistant settings saved');
+    };
+
+    el.querySelector('#ha-e-add').onclick = () => {
+      const id = el.querySelector('#ha-e-id').value.trim();
+      const name = el.querySelector('#ha-e-name').value.trim() || id;
+      if (!id) return;
+      ha.entities.push({
+        id,
+        name,
+        icon: el.querySelector('#ha-e-icon').value.trim() || '💡',
+        state: 'off',
+        domain: id.split('.')[0] || 'switch'
+      });
+      this.save();
+      this.renderDashboard();
+      rerender();
+    };
+  }
+
+  // ---- Modal & Toast Helpers ----
+  openModal(title, builderFn, opts = {}) {
+    const backdrop = document.getElementById('modal-backdrop');
+    const sheet = document.getElementById('modal-sheet');
+    document.getElementById('modal-title').textContent = title;
+    const body = document.getElementById('modal-body');
+    body.innerHTML = '';
+    sheet.classList.toggle('fullscreen-sheet', !!opts.fullscreen);
+    this.modalOnClose = opts.onClose || null;
+    builderFn(body);
+    backdrop.classList.remove('hidden');
+  }
+
+  closeModal() {
+    document.getElementById('modal-backdrop').classList.add('hidden');
+    if (this.modalOnClose) {
+      const cb = this.modalOnClose;
+      this.modalOnClose = null;
+      cb();
+    }
+  }
+
+  toast(message) {
+    const container = document.getElementById('toast-container');
+    const el = document.createElement('div');
+    el.className = 'toast';
+    el.textContent = message;
+    container.appendChild(el);
+    setTimeout(() => el.remove(), 3000);
+  }
+}
+
+const app = new DockyDroidApp();
+app.init();
+
+})();
+</script>
+</body>
+</html>

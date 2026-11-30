@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="warm">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#f4f1ea" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>DockyDroid — Tablet Family Hub</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top Tablet Status & Control Bar -->
+    <header class="topbar" role="banner">
+      <div class="topbar-left">
+        <div class="clock-block" id="clock-block" title="Tap for Standby Mode">
+          <div class="clock-time" id="top-time">12:00</div>
+          <div class="clock-meta">
+            <span id="top-date">Monday, Nov 30</span>
+            <span class="dot-sep">•</span>
+            <span id="top-greeting">Good Afternoon</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-center">
+        <div class="profile-bar" id="profile-bar" aria-label="Family Profiles"></div>
+      </div>
+
+      <div class="topbar-right">
+        <button class="pill-btn sync-pill" id="btn-sync-status" title="Storage & Sync Settings">
+          <span class="status-dot"></span>
+          <span id="sync-label">Local</span>
+        </button>
+        <button class="icon-btn" id="btn-wakelock" title="Keep Tablet Screen Awake">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+        </button>
+        <button class="icon-btn" id="btn-standby" title="Standby / Screensaver Mode">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="pill-btn" id="btn-edit-layout" title="Customize & Reorder Cards">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+          <span>Layout</span>
+        </button>
+        <button class="pill-btn primary-btn" id="btn-add-card" title="Add Widget Card">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+          <span>Add Card</span>
+        </button>
+        <button class="icon-btn" id="btn-settings" title="Hub Settings & Hosting">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Edit Mode Banner -->
+    <div class="edit-banner hidden" id="edit-banner">
+      <span><strong>Edit Layout Mode:</strong> Drag cards to reorder, resize cards with size chips, or remove cards.</span>
+      <button class="pill-btn primary-btn" id="btn-done-edit">Done Editing</button>
+    </div>
+
+    <!-- Modular Dashboard Grid -->
+    <main class="dashboard-grid" id="dashboard-grid" role="main"></main>
+
+    <!-- Standby / Always-On Screensaver Overlay -->
+    <section class="standby-overlay hidden" id="standby-overlay" aria-label="Standby Mode">
+      <div class="standby-bg" id="standby-bg"></div>
+      <div class="standby-content">
+        <div class="standby-time" id="standby-time">12:00</div>
+        <div class="standby-date" id="standby-date">Monday, November 30</div>
+        <div class="standby-widgets">
+          <div class="standby-pill" id="standby-weather">🌤️ --°</div>
+          <div class="standby-pill" id="standby-next-event">📅 No upcoming events</div>
+        </div>
+        <div class="standby-hint">Tap anywhere to wake DockyDroid</div>
+      </div>
+    </section>
+
+    <!-- Universal Modal Container -->
+    <div class="modal-backdrop hidden" id="modal-backdrop" role="dialog" aria-modal="true">
+      <div class="modal-sheet" id="modal-sheet">
+        <div class="modal-header">
+          <h2 id="modal-title">Modal</h2>
+          <button class="icon-btn" id="modal-close" aria-label="Close">✕</button>
+        </div>
+        <div class="modal-body" id="modal-body"></div>
+      </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toast-container" aria-live="polite"></div>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

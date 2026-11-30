@@ -1,0 +1,13 @@
+services:
+  dockydroid:
+    build: .
+    container_name: dockydroid
+    restart: unless-stopped
+    ports:
+      - "8088:8088"
+    volumes:
+      - ./data:/app/data
+      - ./photos:/app/photos:ro
+    environment:
+      - TZ=America/Los_Angeles
+      - DOCKY_PORT=8088

@@ -1,0 +1,16 @@
+[Unit]
+Description=DockyDroid Tablet Family Hub NAS Server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/dockydroid
+ExecStart=/usr/bin/python3 /opt/dockydroid/nas/server.py
+Environment=DOCKY_HOST=0.0.0.0
+Environment=DOCKY_PORT=8088
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

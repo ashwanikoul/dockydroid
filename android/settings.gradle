@@ -1,0 +1,2 @@
+rootProject.name = "DockyDroid"
+include(":app")
