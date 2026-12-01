@@ -1,21 +1,26 @@
-# Synology Container Manager (DSM 7.2+) Compose File
-# 1. Copy the dockydroid folder to /volume1/docker/dockydroid
-# 2. Open Container Manager -> Project -> Create -> select /volume1/docker/dockydroid
-# 3. Use this compose file and click Build / Start!
+# Synology Container Manager (DSM 7.2+) — Self-Contained Compose File (Zero git clone required!)
+#
+# How to use in Synology DSM:
+#   1. In File Station, create folder: /volume1/docker/dockydroid
+#   2. Open Container Manager -> Project -> Create
+#   3. Project name: dockydroid, Path: /volume1/docker/dockydroid
+#   4. Choose "Create docker-compose.yml" and paste this file
+#   5. Click Next -> Done! Container Manager fetches DockyDroid from GitHub, builds & starts it.
 
 services:
   dockydroid:
     build:
-      context: /volume1/docker/dockydroid
+      context: https://github.com/ashwanikoul/dockydroid.git#main
       dockerfile: Dockerfile
+    image: dockydroid:latest
     container_name: dockydroid
     restart: unless-stopped
     ports:
       - "8088:8088"
     volumes:
-      - /volume1/docker/dockydroid/data:/app/data
-      # Optional: point directly to a Synology Photos album/folder for the tablet slideshow!
-      - /volume1/docker/dockydroid/photos:/app/photos:ro
+      - ./data:/app/data
+      # Optional: swap ./photos with a Synology Photos folder, e.g. /volume1/photo/FamilyFrame:/app/photos:ro
+      - ./photos:/app/photos:ro
     environment:
       - TZ=America/Los_Angeles
       - DOCKY_PORT=8088

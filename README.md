@@ -8,8 +8,9 @@ An open, self-hostable **Android tablet & PWA family dashboard** inspired by iPa
 
 | Platform | Package | Instructions |
 | :--- | :--- | :--- |
-| **Android Tablets (7.0+)** | [`dist/dockydroid-v1.0.0-release.apk`](dist/dockydroid-v1.0.0-release.apk) | [Android Install & Build Guide](android/ANDROID_BUILD_GUIDE.md) |
-| **Synology NAS (DSM 7.0+)** | [`dist/dockydroid-1.0.0-noarch.spk`](dist/dockydroid-1.0.0-noarch.spk) | [Synology DSM & Container Manager Guide](synology/SYNOLOGY_GUIDE.md) |
+| **Android Tablets (7.0+)** | [`dist/dockydroid-v1.0.1-release.apk`](dist/dockydroid-v1.0.1-release.apk) | [Android Install & Build Guide](android/ANDROID_BUILD_GUIDE.md) |
+| **Synology NAS (DSM 7.0+)** | [`dist/dockydroid-1.0.1-noarch.spk`](dist/dockydroid-1.0.1-noarch.spk) | [Synology DSM & Container Manager Guide](synology/SYNOLOGY_GUIDE.md) |
+| **Docker / Container Manager** | [`docker-compose.yml`](docker-compose.yml) | Fetches directly from GitHub (`docker compose up -d --build`) |
 | **Google Account / Drive** | [`google-apps-script/Code.gs`](google-apps-script/Code.gs) + [`Index.html`](google-apps-script/Index.html) | See Deployment Option 2 below |
 | **Standalone Single HTML** | [`dist/dockydroid-standalone.html`](dist/dockydroid-standalone.html) | Open in any browser or static host |
 
@@ -48,11 +49,15 @@ An open, self-hostable **Android tablet & PWA family dashboard** inspired by iPa
 Works on **Synology, TrueNAS, Unraid, Raspberry Pi, Proxmox LXC, Ubuntu/Debian, or any Docker host**.
 Gives all tablets on your Wi-Fi automatic state sync (`data/state.json`), a **CORS-free `.ics` calendar proxy**, a **Home Assistant LAN proxy**, and automatic **`/photos` slideshow streaming**.
 
-### With Docker Compose
+### With Docker Compose (Zero Clone — Fetches Directly from GitHub)
 ```bash
-docker compose up -d
+mkdir -p dockydroid/data dockydroid/photos && cd dockydroid
+curl -fsSLO https://raw.githubusercontent.com/ashwanikoul/dockydroid/main/docker-compose.yml
+docker compose up -d --build
 ```
 Open `http://<YOUR-NAS-IP>:8088` on your Android tablet!
+
+*(To update later, just run `docker compose build --no-cache && docker compose up -d`.)*
 
 ### Without Docker (Pure Python 3, Zero Dependencies)
 ```bash

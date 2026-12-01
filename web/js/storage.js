@@ -1,7 +1,7 @@
 // ============================================================================
-// DockyDroid — Storage & Sync Engine
+// DockyDroid — Storage & Sync Engine (v1.0.1)
 // Supports:
-//   1. Self-Hosted Linux NAS Server (/api/state)
+//   1. Self-Hosted Linux / Synology NAS Server (GET/POST/PUT /api/state)
 //   2. Google Account / Google Apps Script Web App (google.script.run + Drive)
 //   3. Client-Side Google Drive Sync (OAuth2 GIS -> Drive appDataFolder)
 //   4. Offline-First LocalStorage + JSON Export/Import
@@ -10,6 +10,7 @@
 import { createDefaultState } from './state.js';
 
 const LOCAL_KEY = 'dockydroid_state_v1';
+const DIRTY_KEY = 'dockydroid_dirty_v1';
 const GDRIVE_FILE_NAME = 'dockydroid-state.json';
 
 export class StorageEngine {
@@ -17,8 +18,12 @@ export class StorageEngine {
     this.onStatusChange = onStatusChange || (() => {});
     this.mode = 'local'; // 'nas' | 'gas' | 'gdrive' | 'local'
     this.saveTimer = null;
+    this.pendingState = null;
+    this.pushInFlight = false;
     this.gdriveToken = null;
     this.gdriveFileId = null;
+    this.healthInfo = null;
+    this.lastError = '';
   }
 
   isGasEnvironment() {
@@ -29,6 +34,23 @@ export class StorageEngine {
     const custom = state?.settings?.nasUrl?.trim();
     if (custom) return custom.replace(/\/+$/, '');
     return '';
+  }
+
+  isDirty() {
+    try {
+      return localStorage.getItem(DIRTY_KEY) === '1';
+    } catch {
+      return false;
+    }
+  }
+
+  setDirty(flag) {
+    try {
+      if (flag) localStorage.setItem(DIRTY_KEY, '1');
+      else localStorage.removeItem(DIRTY_KEY);
+    } catch {
+      // Ignore storage restrictions
+    }
   }
 
   async detectBackend(localState) {
@@ -46,12 +68,19 @@ export class StorageEngine {
       const base = this.getNasBase(localState);
       if (window.location.protocol.startsWith('http')) {
         try {
-          const res = await fetch(`${base}/api/health`, { method: 'GET', cache: 'no-store' });
+          const res = await fetch(`${base}/api/health?t=${Date.now()}`, { method: 'GET', cache: 'no-store' });
           if (res.ok) {
             const info = await res.json();
             if (info && info.service === 'dockydroid-nas') {
+              this.healthInfo = info;
               this.mode = 'nas';
-              this.onStatusChange('nas', 'ok', 'NAS Synced');
+              if (info.writable === false) {
+                this.lastError = info.writeError || 'NAS data directory is not writable';
+                this.onStatusChange('nas', 'error', 'NAS Read-Only');
+              } else {
+                this.lastError = '';
+                this.onStatusChange('nas', 'ok', 'NAS Synced');
+              }
               return 'nas';
             }
           }
@@ -75,11 +104,11 @@ export class StorageEngine {
   loadLocal() {
     try {
       const raw = localStorage.getItem(LOCAL_KEY);
-      if (!raw) return createDefaultState();
+      if (!raw) return { state: createDefaultState(), hasLocal: false };
       const parsed = JSON.parse(raw);
-      return this.mergeWithDefaults(parsed);
+      return { state: this.mergeWithDefaults(parsed), hasLocal: true };
     } catch {
-      return createDefaultState();
+      return { state: createDefaultState(), hasLocal: false };
     }
   }
 
@@ -98,39 +127,63 @@ export class StorageEngine {
   }
 
   async load() {
-    const local = this.loadLocal();
+    const { state: local, hasLocal } = this.loadLocal();
     const detected = await this.detectBackend(local);
 
     if (detected === 'nas') {
       try {
         this.onStatusChange('nas', 'syncing', 'Syncing NAS…');
         const base = this.getNasBase(local);
-        const res = await fetch(`${base}/api/state`, { cache: 'no-store' });
+        const res = await fetch(`${base}/api/state?t=${Date.now()}`, { cache: 'no-store' });
         if (res.ok) {
           const remote = await res.json();
-          if (remote && remote.cards && (!local.updatedAt || (remote.updatedAt || 0) >= local.updatedAt)) {
+          const hasRemote = !!(remote && Array.isArray(remote.cards));
+
+          if (hasRemote) {
+            const remoteTs = Number(remote.updatedAt || 0);
+            const localTs = hasLocal ? Number(local.updatedAt || 0) : 0;
+
+            // Server is authoritative unless this device has newer unsynced offline edits
+            if (this.isDirty() && localTs > remoteTs) {
+              this.onStatusChange('nas', 'syncing', 'Pushing offline edits…');
+              await this.pushRemote(local);
+              return local;
+            }
+
             const merged = this.mergeWithDefaults(remote);
-            localStorage.setItem(LOCAL_KEY, JSON.stringify(merged));
+            try {
+              localStorage.setItem(LOCAL_KEY, JSON.stringify(merged));
+            } catch {}
+            this.setDirty(false);
             this.onStatusChange('nas', 'ok', 'NAS Synced');
             return merged;
+          } else if (this.isDirty() && hasLocal && (local.updatedAt || 0) > 0) {
+            // Brand-new NAS with no state.json yet, but browser has local edits -> push them up
+            await this.pushRemote(local);
+            return local;
           }
         }
         this.onStatusChange('nas', 'ok', 'NAS Synced');
-      } catch {
+      } catch (err) {
+        this.lastError = err?.message || 'Could not reach NAS';
         this.onStatusChange('nas', 'error', 'NAS Offline');
       }
     } else if (detected === 'gas') {
       try {
         this.onStatusChange('gas', 'syncing', 'Loading Drive…');
         const remote = await this.gasCall('loadState');
-        if (remote && remote.cards) {
+        if (remote && Array.isArray(remote.cards)) {
           const merged = this.mergeWithDefaults(remote);
-          localStorage.setItem(LOCAL_KEY, JSON.stringify(merged));
+          try {
+            localStorage.setItem(LOCAL_KEY, JSON.stringify(merged));
+          } catch {}
+          this.setDirty(false);
           this.onStatusChange('gas', 'ok', 'Google Drive');
           return merged;
         }
         this.onStatusChange('gas', 'ok', 'Google Drive');
-      } catch {
+      } catch (err) {
+        this.lastError = err?.message || 'Drive load failed';
         this.onStatusChange('gas', 'error', 'Drive Error');
       }
     }
@@ -138,48 +191,112 @@ export class StorageEngine {
     return local;
   }
 
+  async pullRemoteIfNewer(currentState) {
+    if (this.mode !== 'nas' || this.pushInFlight || this.pendingState) return null;
+    try {
+      const base = this.getNasBase(currentState);
+      const res = await fetch(`${base}/api/state?t=${Date.now()}`, { cache: 'no-store' });
+      if (!res.ok) return null;
+      const remote = await res.json();
+      if (!remote || !Array.isArray(remote.cards)) return null;
+      const remoteTs = Number(remote.updatedAt || 0);
+      const curTs = Number(currentState?.updatedAt || 0);
+      if (remoteTs > curTs) {
+        const merged = this.mergeWithDefaults(remote);
+        try {
+          localStorage.setItem(LOCAL_KEY, JSON.stringify(merged));
+        } catch {}
+        this.setDirty(false);
+        this.onStatusChange('nas', 'ok', 'NAS Synced');
+        return merged;
+      }
+    } catch {
+      // Silent background poll failure
+    }
+    return null;
+  }
+
   save(state) {
     state.updatedAt = Date.now();
+    this.setDirty(true);
     try {
       localStorage.setItem(LOCAL_KEY, JSON.stringify(state));
     } catch (err) {
       console.warn('LocalStorage quota warning:', err);
     }
 
+    this.pendingState = state;
     clearTimeout(this.saveTimer);
-    this.saveTimer = setTimeout(() => this.pushRemote(state), 650);
+    this.saveTimer = setTimeout(() => this.flush(), 180);
   }
 
-  async pushRemote(state) {
-    if (this.mode === 'nas') {
-      try {
-        this.onStatusChange('nas', 'syncing', 'Saving NAS…');
-        const base = this.getNasBase(state);
-        const res = await fetch(`${base}/api/state`, {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(state)
-        });
-        if (!res.ok) throw new Error('NAS save failed');
-        this.onStatusChange('nas', 'ok', 'NAS Synced');
-      } catch {
-        this.onStatusChange('nas', 'error', 'NAS Offline');
+  async flush(useKeepalive = false) {
+    clearTimeout(this.saveTimer);
+    if (!this.pendingState) return;
+    const stateToSave = this.pendingState;
+    this.pendingState = null;
+    await this.pushRemote(stateToSave, useKeepalive);
+  }
+
+  async pushRemote(state, useKeepalive = false) {
+    this.pushInFlight = true;
+    try {
+      if (this.mode === 'nas') {
+        try {
+          this.onStatusChange('nas', 'syncing', 'Saving NAS…');
+          const base = this.getNasBase(state);
+          const payload = JSON.stringify(state);
+          // Use POST /api/state (supported alongside PUT; avoids proxy PUT blocks)
+          const res = await fetch(`${base}/api/state`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: payload,
+            keepalive: useKeepalive && payload.length < 60000
+          });
+          if (!res.ok) {
+            const errBody = await res.text().catch(() => '');
+            throw new Error(`HTTP ${res.status}: ${errBody}`);
+          }
+          const respJson = await res.json().catch(() => ({}));
+          if (respJson.updatedAt && !state.updatedAt) {
+            state.updatedAt = respJson.updatedAt;
+          }
+          this.setDirty(false);
+          this.lastError = '';
+          this.onStatusChange('nas', 'ok', 'NAS Synced');
+        } catch (err) {
+          this.lastError = err?.message || 'NAS save failed';
+          this.onStatusChange('nas', 'error', 'NAS Save Error');
+          console.error('NAS save failed:', err);
+        }
+      } else if (this.mode === 'gas') {
+        try {
+          this.onStatusChange('gas', 'syncing', 'Saving Drive…');
+          await this.gasCall('saveState', JSON.stringify(state));
+          this.setDirty(false);
+          this.lastError = '';
+          this.onStatusChange('gas', 'ok', 'Google Drive');
+        } catch (err) {
+          this.lastError = err?.message || 'Drive save failed';
+          this.onStatusChange('gas', 'error', 'Drive Error');
+        }
+      } else if (this.mode === 'gdrive' && this.gdriveToken) {
+        try {
+          this.onStatusChange('gdrive', 'syncing', 'Saving Drive…');
+          await this.saveToGoogleDriveApi(state);
+          this.setDirty(false);
+          this.lastError = '';
+          this.onStatusChange('gdrive', 'ok', 'Drive Synced');
+        } catch (err) {
+          this.lastError = err?.message || 'Drive auth expired';
+          this.onStatusChange('gdrive', 'error', 'Drive Auth');
+        }
       }
-    } else if (this.mode === 'gas') {
-      try {
-        this.onStatusChange('gas', 'syncing', 'Saving Drive…');
-        await this.gasCall('saveState', JSON.stringify(state));
-        this.onStatusChange('gas', 'ok', 'Google Drive');
-      } catch {
-        this.onStatusChange('gas', 'error', 'Drive Error');
-      }
-    } else if (this.mode === 'gdrive' && this.gdriveToken) {
-      try {
-        this.onStatusChange('gdrive', 'syncing', 'Saving Drive…');
-        await this.saveToGoogleDriveApi(state);
-        this.onStatusChange('gdrive', 'ok', 'Drive Synced');
-      } catch {
-        this.onStatusChange('gdrive', 'error', 'Drive Auth');
+    } finally {
+      this.pushInFlight = false;
+      // If another save queued while this request was in flight, flush it immediately
+      if (this.pendingState) {
+        this.flush();
       }
     }
   }

@@ -11,7 +11,7 @@ Because the `.spk` uses DSM 7's built-in Python 3 (`arch="noarch"`), it works on
 
 1. Open your Synology **DSM** web interface.
 2. Open **Package Center** → click **Manual Install** (top right).
-3. Click **Browse** and select [`dist/dockydroid-1.0.0-noarch.spk`](../dist/dockydroid-1.0.0-noarch.spk).
+3. Click **Browse** and select [`dist/dockydroid-1.0.1-noarch.spk`](../dist/dockydroid-1.0.1-noarch.spk).
 4. Click **Next** → **Agree** (unsigned third-party community package prompt) → **Done**.
 5. Wait ~5 seconds for DSM to start the service!
 6. Open **DSM Main Menu** (top-left grid icon) and click **DockyDroid Family Hub** — or open `http://<YOUR-SYNOLOGY-IP>:8088` directly from your Android tablet or the DockyDroid APK!
@@ -27,10 +27,10 @@ Because the `.spk` uses DSM 7's built-in Python 3 (`arch="noarch"`), it works on
 
 If your Synology supports **Container Manager** (Plus/XS/Play series) and you want easy access to your existing `/volume1/photo` shared folder:
 
-1. In **File Station**, upload this `dockydroid` project folder to `/volume1/docker/dockydroid`.
+1. In **File Station**, create an empty folder `/volume1/docker/dockydroid` (no need to download or clone the repo!).
 2. Open **Container Manager** → **Project** → **Create**.
-3. Set **Path** to `/volume1/docker/dockydroid` and paste [`synology/docker-compose.synology.yml`](docker-compose.synology.yml).
-4. *(Optional)* Change the photos volume line to mount a Synology shared album folder, e.g.:
+3. Set **Project Name** to `dockydroid`, **Path** to `/volume1/docker/dockydroid`, choose **Create docker-compose.yml**, and paste [`synology/docker-compose.synology.yml`](docker-compose.synology.yml) (it fetches DockyDroid directly from GitHub and builds automatically!).
+4. *(Optional)* Change `- ./photos:/app/photos:ro` to mount a Synology Photos folder, e.g.:
    `- /volume1/photo/FamilyFrame:/app/photos:ro`
 5. Click **Next** → **Done**. Open `http://<YOUR-SYNOLOGY-IP>:8088`!
 

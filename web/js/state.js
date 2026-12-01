@@ -128,7 +128,7 @@ export function createDefaultState() {
 
   return {
     version: 1,
-    updatedAt: Date.now(),
+    updatedAt: 0,
     settings: {
       hubName: 'Family Hub',
       theme: 'warm',

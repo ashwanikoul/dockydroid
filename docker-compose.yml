@@ -1,6 +1,17 @@
+# DockyDroid — Self-Contained Docker Compose (Zero git clone required!)
+# Automatically fetches DockyDroid from GitHub, builds the lightweight Alpine image (~5s), and starts.
+# Works on x86_64 (Intel/AMD Synology, Linux, Unraid, TrueNAS) & ARM64 (Raspberry Pi, ARM NAS).
+#
+# Quick start from any empty folder:
+#   curl -fsSLO https://raw.githubusercontent.com/ashwanikoul/dockydroid/main/docker-compose.yml
+#   docker compose up -d --build
+
 services:
   dockydroid:
-    build: .
+    build:
+      context: https://github.com/ashwanikoul/dockydroid.git#main
+      dockerfile: Dockerfile
+    image: dockydroid:latest
     container_name: dockydroid
     restart: unless-stopped
     ports:

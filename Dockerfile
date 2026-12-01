@@ -1,15 +1,15 @@
 FROM python:3.12-alpine
 
+LABEL org.opencontainers.image.source="https://github.com/ashwanikoul/dockydroid"
+LABEL org.opencontainers.image.description="DockyDroid — Always-on modular family dashboard for Android tablets and NAS"
+LABEL org.opencontainers.image.licenses="MIT"
+
 WORKDIR /app
 
 COPY web/ /app/web/
 COPY nas/server.py /app/nas/server.py
 
-RUN mkdir -p /app/data /app/photos && \
-    adduser -D -u 1000 docky && \
-    chown -R docky:docky /app
-
-USER docky
+RUN mkdir -p /app/data /app/photos && chmod 777 /app/data /app/photos
 
 ENV DOCKY_HOST=0.0.0.0 \
     DOCKY_PORT=8088 \

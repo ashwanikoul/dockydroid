@@ -53,9 +53,20 @@ class DockyDroidApp {
     this.refreshCalendars();
     this.refreshNasPhotos();
 
-    // Auto-refresh schedules (weather every 20m, calendars every 10m)
+    // Auto-refresh schedules (weather every 20m, calendars every 10m, NAS multi-device sync every 12s)
     setInterval(() => this.refreshWeather(), 20 * 60 * 1000);
     setInterval(() => this.refreshCalendars(), 10 * 60 * 1000);
+    setInterval(() => this.syncFromRemote(), 12 * 1000);
+
+    // Flush pending saves when switching tabs/closing & pull latest when returning
+    window.addEventListener('pagehide', () => this.storage.flush(true));
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') {
+        this.storage.flush(true);
+      } else {
+        this.syncFromRemote();
+      }
+    });
 
     // Idle standby monitor
     ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach((ev) => {
@@ -287,6 +298,26 @@ class DockyDroidApp {
       }
     } catch {
       // Ignore if NAS has no photos
+    }
+  }
+
+  async syncFromRemote(force = false) {
+    // Avoid disrupting active typing or an open modal during background polls
+    if (!force) {
+      const activeTag = document.activeElement?.tagName;
+      const modalOpen = !document.getElementById('modal-backdrop').classList.contains('hidden');
+      if (modalOpen || activeTag === 'INPUT' || activeTag === 'TEXTAREA') return;
+    }
+    const updated = await this.storage.pullRemoteIfNewer(this.state);
+    if (updated) {
+      this.state = updated;
+      this.applyTheme();
+      this.renderProfiles();
+      this.renderDashboard();
+      this.refreshCalendars();
+      if (force) this.toast('Synced latest changes from NAS');
+    } else if (force) {
+      this.toast('Already up to date with NAS');
     }
   }
 
@@ -743,12 +774,19 @@ class DockyDroidApp {
 
   renderHostingSettings(el, rerender) {
     const s = this.state.settings;
+    const health = this.storage.healthInfo;
+    const diagHtml = health
+      ? `<br/>• <strong>NAS Health:</strong> Data dir <code>${escapeHtml(health.dataDir || '')}</code> — Writable: <strong>${health.writable === false ? '❌ NO (' + escapeHtml(health.writeError || 'check permissions') + ')' : '✅ YES'}</strong>${health.stateExists ? ' • Saved state found on NAS' : ' • Waiting for first save'}`
+      : '';
+    const errHtml = this.storage.lastError
+      ? `<br/><span style="color:var(--danger)"><strong>Last Sync Error:</strong> ${escapeHtml(this.storage.lastError)}</span>`
+      : '';
+
     el.innerHTML = `
       <div class="info-box">
-        <strong>Current Storage Mode:</strong> <code>${this.storage.mode.toUpperCase()}</code><br/>
-        • <strong>NAS / Linux Server:</strong> Run <code>docker compose up -d</code> or <code>python3 nas/server.py</code> on your Synology, TrueNAS, Raspberry Pi, or Linux server. All household tablets auto-sync via <code>/api/state</code> and get a CORS-free <code>.ics</code> + Home Assistant proxy + local <code>/photos</code> slideshow.<br/>
-        • <strong>Google Account / Drive (Apps Script):</strong> Deploy <code>google-apps-script/Code.gs</code> + <code>Index.html</code> to your Google Account — saves directly to <code>DockyDroid-State.json</code> in your Google Drive with zero server!<br/>
-        • <strong>Direct Google Drive OAuth (Static):</strong> Optional Client ID below syncs directly to your Drive <code>appDataFolder</code>.
+        <strong>Current Storage Mode:</strong> <code>${this.storage.mode.toUpperCase()}</code>${diagHtml}${errHtml}<br/>
+        • <strong>NAS / Linux Server:</strong> Run <code>docker compose up -d</code> or install the Synology <code>.spk</code>. All household tablets auto-sync via <code>/api/state</code> and get a CORS-free <code>.ics</code> + Home Assistant proxy + local <code>/photos</code> slideshow.<br/>
+        • <strong>Google Account / Drive (Apps Script):</strong> Deploy <code>google-apps-script/Code.gs</code> + <code>Index.html</code> to your Google Account — saves directly to <code>DockyDroid-State.json</code> in your Google Drive with zero server!
       </div>
 
       <div class="form-row">
@@ -779,6 +817,7 @@ class DockyDroidApp {
       <div class="form-row" style="justify-content:space-between">
         <div class="form-row">
           ${window.DockyAndroid ? '<button class="pill-btn" id="btn-android-server">📱 Switch APK Server URL</button>' : ''}
+          ${this.storage.mode === 'nas' ? '<button class="pill-btn" id="btn-sync-now">🔄 Sync NAS Now</button>' : ''}
           <button class="pill-btn" id="btn-export-json">⬇️ Export Backup</button>
           <label class="pill-btn" style="cursor:pointer">
             ⬆️ Import Backup
@@ -788,6 +827,16 @@ class DockyDroidApp {
         <button class="pill-btn primary-btn" id="btn-host-save">Save & Reconnect</button>
       </div>
     `;
+
+    const syncNowBtn = el.querySelector('#btn-sync-now');
+    if (syncNowBtn) {
+      syncNowBtn.onclick = async () => {
+        await this.storage.flush();
+        await this.storage.detectBackend(this.state);
+        await this.syncFromRemote(true);
+        rerender();
+      };
+    }
 
     el.querySelector('#btn-host-save').onclick = async () => {
       s.storageMode = el.querySelector('#host-mode').value;
@@ -883,16 +932,19 @@ class DockyDroidApp {
           if (this.state.activeProfileId === p.id) this.state.activeProfileId = 'all';
           this.save();
           this.renderProfiles();
+          this.renderDashboard();
           rerender();
+          this.toast(`Removed ${p.name}`);
         };
         row.appendChild(del);
       }
       list.appendChild(row);
     });
 
-    el.querySelector('#prof-add').onclick = () => {
-      const name = el.querySelector('#prof-name').value.trim();
-      if (!name) return;
+    const addMember = () => {
+      const nameInput = el.querySelector('#prof-name');
+      const name = nameInput.value.trim();
+      if (!name) return this.toast('Enter a family member name');
       this.state.profiles.push({
         id: uid('p'),
         name,
@@ -901,8 +953,15 @@ class DockyDroidApp {
       });
       this.save();
       this.renderProfiles();
+      this.renderDashboard();
       rerender();
+      this.toast(`Added ${name} to family profiles`);
     };
+
+    el.querySelector('#prof-add').onclick = addMember;
+    el.querySelector('#prof-name').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') addMember();
+    });
   }
 
   renderSmartHomeSettings(el, rerender) {
