@@ -2,7 +2,7 @@
 // DockyDroid — Calendar & Agenda Widget (Universal Multi-Calendar)
 // ============================================================================
 
-import { ANDROID_CALENDAR_APPS, uid } from '../state.js';
+import { uid } from '../state.js';
 
 function formatTime(date, clock24h) {
   return date.toLocaleTimeString(undefined, {
@@ -67,48 +67,28 @@ export function renderCalendarWidget(card, bodyEl, headerActionsEl, ctx) {
 
   bodyEl.innerHTML = '';
 
-  // Next Event Highlight Banner
-  const nextEv = upcoming.find((ev) => ev.end >= now);
-  if (nextEv) {
-    const banner = document.createElement('div');
-    banner.className = 'next-event-banner';
-    banner.style.borderLeftColor = nextEv.color || 'var(--accent)';
-    banner.innerHTML = `
-      <div>
-        <div class="next-event-label">Next Up • ${escapeHtml(nextEv.calendarName || 'Calendar')}</div>
-        <div class="next-event-title">${escapeHtml(nextEv.title)}</div>
-      </div>
-      <div class="next-event-time">
-        ${nextEv.allDay ? 'All Day' : formatTime(nextEv.start, clock24h)}<br/>
-        <small>${relativeUntil(nextEv.start)}</small>
-      </div>
-    `;
-    bodyEl.appendChild(banner);
-  }
-
-  if (view === 'month') {
-    renderMonthView(bodyEl, allEvents, now);
-  } else {
+  // Next Event Highlight Banner (shown in Agenda view)
+  if (view === 'agenda') {
+    const nextEv = upcoming.find((ev) => ev.end >= now);
+    if (nextEv) {
+      const banner = document.createElement('div');
+      banner.className = 'next-event-banner';
+      banner.style.borderLeftColor = nextEv.color || 'var(--accent)';
+      banner.innerHTML = `
+        <div>
+          <div class="next-event-label">Next Up • ${escapeHtml(nextEv.calendarName || 'Calendar')}</div>
+          <div class="next-event-title">${escapeHtml(nextEv.title)}</div>
+        </div>
+        <div class="next-event-time">
+          ${nextEv.allDay ? 'All Day' : formatTime(nextEv.start, clock24h)}<br/>
+          <small>${relativeUntil(nextEv.start)}</small>
+        </div>
+      `;
+      bodyEl.appendChild(banner);
+    }
     renderAgendaView(bodyEl, upcoming, now, clock24h, ctx);
-  }
-
-  // Quick Android Calendar App Launchers
-  if (card.config?.showQuickApps !== false) {
-    const isAndroid = /Android/i.test(navigator.userAgent);
-    const bar = document.createElement('div');
-    bar.className = 'cal-quick-apps';
-    ANDROID_CALENDAR_APPS.slice(0, 5).forEach((app) => {
-      const a = document.createElement('a');
-      a.className = 'cal-app-pill';
-      a.href = isAndroid ? app.androidIntent : app.url;
-      if (!isAndroid) {
-        a.target = '_blank';
-        a.rel = 'noopener noreferrer';
-      }
-      a.textContent = `${app.icon} ${app.name}`;
-      bar.appendChild(a);
-    });
-    bodyEl.appendChild(bar);
+  } else {
+    renderMonthView(card, bodyEl, allEvents, now, clock24h, ctx);
   }
 }
 
@@ -183,18 +163,59 @@ function renderAgendaView(container, events, now, clock24h, ctx) {
   container.appendChild(wrap);
 }
 
-function renderMonthView(container, events, now) {
-  const year = now.getFullYear();
-  const month = now.getMonth();
+function renderMonthView(card, container, events, now, clock24h, ctx) {
+  const offset = Number(card.config?.monthOffset || 0);
+  const viewDate = new Date(now.getFullYear(), now.getMonth() + offset, 1);
+  const year = viewDate.getFullYear();
+  const month = viewDate.getMonth();
   const firstDay = new Date(year, month, 1);
+  const lastDay = new Date(year, month + 1, 0);
   const startOffset = firstDay.getDay();
+  const totalCells = startOffset + lastDay.getDate() > 35 ? 42 : 35;
   const gridStart = new Date(year, month, 1 - startOffset);
 
-  const monthTitle = document.createElement('div');
-  monthTitle.className = 'agenda-day-label today';
-  monthTitle.textContent = firstDay.toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
-  container.appendChild(monthTitle);
+  // Month Navigation Header
+  const nav = document.createElement('div');
+  nav.className = 'month-nav';
+  const titleEl = document.createElement('div');
+  titleEl.className = 'agenda-day-label today';
+  titleEl.style.marginBottom = '0';
+  titleEl.textContent = firstDay.toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
 
+  const navBtns = document.createElement('div');
+  navBtns.className = 'card-actions';
+
+  const prevBtn = document.createElement('button');
+  prevBtn.className = 'card-mini-btn';
+  prevBtn.textContent = '‹';
+  prevBtn.title = 'Previous month';
+  prevBtn.onclick = () => {
+    card.config = { ...card.config, monthOffset: offset - 1 };
+    ctx.renderDashboard();
+  };
+
+  const todayBtn = document.createElement('button');
+  todayBtn.className = 'card-mini-btn';
+  todayBtn.textContent = 'Today';
+  todayBtn.onclick = () => {
+    card.config = { ...card.config, monthOffset: 0 };
+    ctx.renderDashboard();
+  };
+
+  const nextBtn = document.createElement('button');
+  nextBtn.className = 'card-mini-btn';
+  nextBtn.textContent = '›';
+  nextBtn.title = 'Next month';
+  nextBtn.onclick = () => {
+    card.config = { ...card.config, monthOffset: offset + 1 };
+    ctx.renderDashboard();
+  };
+
+  navBtns.append(prevBtn, todayBtn, nextBtn);
+  nav.append(titleEl, navBtns);
+  container.appendChild(nav);
+
+  // Month Grid
   const grid = document.createElement('div');
   grid.className = 'month-grid';
   ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].forEach((d) => {
@@ -204,7 +225,7 @@ function renderMonthView(container, events, now) {
     grid.appendChild(el);
   });
 
-  for (let i = 0; i < 35; i++) {
+  for (let i = 0; i < totalCells; i++) {
     const cellDate = new Date(gridStart);
     cellDate.setDate(gridStart.getDate() + i);
     const cell = document.createElement('div');
@@ -213,26 +234,83 @@ function renderMonthView(container, events, now) {
     if (sameDay(cellDate, now)) cell.classList.add('today');
 
     const dayEvents = events.filter((ev) => sameDay(ev.start, cellDate));
-    cell.innerHTML = `<span>${cellDate.getDate()}</span>`;
+
+    const numEl = document.createElement('div');
+    numEl.className = 'month-day-num';
+    numEl.textContent = String(cellDate.getDate());
+    cell.appendChild(numEl);
+
     if (dayEvents.length) {
-      const dots = document.createElement('div');
-      dots.className = 'month-dots';
-      dayEvents.slice(0, 4).forEach((ev) => {
-        const dot = document.createElement('span');
-        dot.className = 'month-dot';
-        dot.style.background = sameDay(cellDate, now) ? '#ffffff' : (ev.color || '#2563eb');
-        dots.appendChild(dot);
+      const evWrap = document.createElement('div');
+      evWrap.className = 'month-events';
+      const maxShow = 3;
+      dayEvents.slice(0, maxShow).forEach((ev) => {
+        const pill = document.createElement('div');
+        pill.className = 'month-event-pill';
+        pill.style.borderLeftColor = ev.color || 'var(--accent)';
+        pill.textContent = ev.title;
+        pill.title = `${ev.allDay ? 'All Day' : formatTime(ev.start, clock24h)} — ${ev.title}`;
+        evWrap.appendChild(pill);
       });
-      cell.title = dayEvents.map((e) => e.title).join('\n');
-      cell.appendChild(dots);
+      if (dayEvents.length > maxShow) {
+        const more = document.createElement('div');
+        more.className = 'month-event-more';
+        more.textContent = `+${dayEvents.length - maxShow} more`;
+        evWrap.appendChild(more);
+      }
+      cell.appendChild(evWrap);
     }
+
+    cell.onclick = () => openDayEventsModal(cellDate, dayEvents, clock24h, ctx);
     grid.appendChild(cell);
   }
   container.appendChild(grid);
 }
 
-function openAddEventModal(ctx) {
-  const todayStr = new Date().toISOString().slice(0, 10);
+function openDayEventsModal(date, dayEvents, clock24h, ctx) {
+  const iso = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+  const heading = date.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+
+  ctx.openModal(heading, (body) => {
+    if (!dayEvents.length) {
+      body.innerHTML = '<div class="empty-state">No events scheduled for this day.</div>';
+    } else {
+      const list = document.createElement('div');
+      list.className = 'calendar-agenda';
+      dayEvents.forEach((ev) => {
+        const row = document.createElement('div');
+        row.className = 'event-row';
+        const timeLabel = ev.allDay ? 'All Day' : `${formatTime(ev.start, clock24h)} – ${formatTime(ev.end, clock24h)}`;
+        row.innerHTML = `
+          <div class="event-bar" style="background:${ev.color || '#2563eb'}"></div>
+          <div class="event-main">
+            <div class="event-title">${escapeHtml(ev.title)}</div>
+            <div class="event-meta">
+              <span>🕒 ${timeLabel}</span>
+              ${ev.location ? `<span>📍 ${escapeHtml(ev.location)}</span>` : ''}
+              <span>• ${escapeHtml(ev.calendarName || '')}</span>
+            </div>
+          </div>
+        `;
+        list.appendChild(row);
+      });
+      body.appendChild(list);
+    }
+
+    const footer = document.createElement('div');
+    footer.className = 'form-row';
+    footer.style.justifyContent = 'flex-end';
+    const addBtn = document.createElement('button');
+    addBtn.className = 'pill-btn primary-btn';
+    addBtn.textContent = '+ Add Event on This Day';
+    addBtn.onclick = () => openAddEventModal(ctx, iso);
+    footer.appendChild(addBtn);
+    body.appendChild(footer);
+  });
+}
+
+function openAddEventModal(ctx, presetDate = '') {
+  const todayStr = presetDate || new Date().toISOString().slice(0, 10);
   const profileOpts = ctx.state.profiles
     .map((p) => `<option value="${p.id}">${p.emoji} ${escapeHtml(p.name)}</option>`)
     .join('');

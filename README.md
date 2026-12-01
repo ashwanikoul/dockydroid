@@ -8,8 +8,8 @@ An open, self-hostable **Android tablet & PWA family dashboard** inspired by iPa
 
 | Platform | Package | Instructions |
 | :--- | :--- | :--- |
-| **Android Tablets (7.0+)** | [`dist/dockydroid-v1.0.1-release.apk`](dist/dockydroid-v1.0.1-release.apk) | [Android Install & Build Guide](android/ANDROID_BUILD_GUIDE.md) |
-| **Synology NAS (DSM 7.0+)** | [`dist/dockydroid-1.0.1-noarch.spk`](dist/dockydroid-1.0.1-noarch.spk) | [Synology DSM & Container Manager Guide](synology/SYNOLOGY_GUIDE.md) |
+| **Android Tablets (7.0+)** | [`dist/dockydroid-v1.0.2-release.apk`](dist/dockydroid-v1.0.2-release.apk) | [Android Install & Build Guide](android/ANDROID_BUILD_GUIDE.md) |
+| **Synology NAS (DSM 7.0+)** | [`dist/dockydroid-1.0.2-noarch.spk`](dist/dockydroid-1.0.2-noarch.spk) | [Synology DSM & Container Manager Guide](synology/SYNOLOGY_GUIDE.md) |
 | **Docker / Container Manager** | [`docker-compose.yml`](docker-compose.yml) | Fetches directly from GitHub (`docker compose up -d --build`) |
 | **Google Account / Drive** | [`google-apps-script/Code.gs`](google-apps-script/Code.gs) + [`Index.html`](google-apps-script/Index.html) | See Deployment Option 2 below |
 | **Standalone Single HTML** | [`dist/dockydroid-standalone.html`](dist/dockydroid-standalone.html) | Open in any browser or static host |

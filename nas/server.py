@@ -136,7 +136,7 @@ class DockyHandler(SimpleHTTPRequestHandler):
                     pass
             self.send_json(200, {
                 "service": "dockydroid-nas",
-                "version": "1.0.1",
+                "version": "1.0.2",
                 "status": "ok",
                 "dataDir": str(DATA_DIR),
                 "photosDir": str(PHOTOS_DIR),

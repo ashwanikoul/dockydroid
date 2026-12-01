@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dockydroid-v2';
+const CACHE_NAME = 'dockydroid-v3';
 const STATIC_ASSETS = [
   './',
   './index.html',

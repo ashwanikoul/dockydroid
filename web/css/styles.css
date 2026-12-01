@@ -687,54 +687,99 @@ button, input, select, textarea {
   background: var(--surface-hover);
 }
 
+.month-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
 .month-grid {
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
+  grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 4px;
-  text-align: center;
 }
 
 .month-dow {
   font-size: 0.72rem;
   font-weight: 700;
   color: var(--text-muted);
+  text-align: center;
   padding-bottom: 4px;
 }
 
 .month-cell {
-  padding: 6px 2px;
+  padding: 5px 4px;
   border-radius: 10px;
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   background: var(--surface-2);
-  min-height: 44px;
+  border: 1px solid var(--border);
+  min-height: 68px;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: stretch;
   gap: 3px;
   cursor: pointer;
+  overflow: hidden;
+  transition: background 0.14s, border-color 0.14s;
+}
+
+.month-cell:hover {
+  background: var(--surface-hover);
 }
 
 .month-cell.other-month {
-  opacity: 0.35;
+  opacity: 0.4;
 }
 
 .month-cell.today {
-  background: var(--accent);
-  color: #fff;
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.month-day-num {
+  font-size: 0.76rem;
   font-weight: 700;
-}
-
-.month-dots {
-  display: flex;
-  gap: 2px;
+  line-height: 1;
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
   justify-content: center;
-  flex-wrap: wrap;
+  border-radius: 999px;
 }
 
-.month-dot {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
+.month-cell.today .month-day-num {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.month-events {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.month-event-pill {
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1.25;
+  padding: 2px 4px;
+  border-radius: 4px;
+  border-left: 3px solid var(--accent);
+  background: var(--surface);
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.month-event-more {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  padding-left: 3px;
 }
 
 /* ==========================================================================

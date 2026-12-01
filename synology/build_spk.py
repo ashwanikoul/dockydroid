@@ -20,7 +20,7 @@ SYNO_ICONS = ROOT / "synology" / "icons"
 DIST_DIR = ROOT / "dist"
 
 PKG_NAME = "dockydroid"
-PKG_VERSION = "1.0.1-0002"
+PKG_VERSION = "1.0.2-0003"
 PKG_PORT = 8088
 
 
