@@ -2,11 +2,13 @@
 // DockyDroid — Main Application Controller
 // ============================================================================
 
-import { WIDGET_CATALOG, createDefaultState, uid } from './state.js';
-import { StorageEngine } from './storage.js';
-import { fetchCalendarEvents } from './ics.js';
-import { fetchWeather } from './weather.js';
-import { WIDGET_RENDERERS } from './widgets/index.js';
+import { WIDGET_CATALOG, createDefaultState, uid } from './state.js?v=1.0.3';
+import { StorageEngine } from './storage.js?v=1.0.3';
+import { fetchCalendarEvents } from './ics.js?v=1.0.3';
+import { fetchWeather } from './weather.js?v=1.0.3';
+import { WIDGET_RENDERERS } from './widgets/index.js?v=1.0.3';
+
+const APP_VERSION = '1.0.3';
 
 const CARD_SIZES = [
   { id: 'size-sm', label: 'SM' },
@@ -81,7 +83,9 @@ class DockyDroidApp {
 
   registerServiceWorker() {
     if ('serviceWorker' in navigator && window.location.protocol.startsWith('http') && !this.storage.isGasEnvironment()) {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
+      navigator.serviceWorker.register('./sw.js?v=1.0.3', { updateViaCache: 'none' }).then((reg) => {
+        reg.update().catch(() => {});
+      }).catch(() => {});
     }
   }
 
@@ -776,8 +780,8 @@ class DockyDroidApp {
     const s = this.state.settings;
     const health = this.storage.healthInfo;
     const diagHtml = health
-      ? `<br/>• <strong>NAS Health:</strong> Data dir <code>${escapeHtml(health.dataDir || '')}</code> — Writable: <strong>${health.writable === false ? '❌ NO (' + escapeHtml(health.writeError || 'check permissions') + ')' : '✅ YES'}</strong>${health.stateExists ? ' • Saved state found on NAS' : ' • Waiting for first save'}`
-      : '';
+      ? `<br/>• <strong>Version:</strong> UI <code>v${APP_VERSION}</code> • Server <code>v${escapeHtml(health.version || '1.0.0')}</code><br/>• <strong>NAS Health:</strong> Data dir <code>${escapeHtml(health.dataDir || '')}</code> — Writable: <strong>${health.writable === false ? '❌ NO (' + escapeHtml(health.writeError || 'check permissions') + ')' : '✅ YES'}</strong>${health.stateExists ? ' • Saved state found on NAS' : ' • Waiting for first save'}`
+      : `<br/>• <strong>Version:</strong> UI <code>v${APP_VERSION}</code>`;
     const errHtml = this.storage.lastError
       ? `<br/><span style="color:var(--danger)"><strong>Last Sync Error:</strong> ${escapeHtml(this.storage.lastError)}</span>`
       : '';

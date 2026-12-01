@@ -49,8 +49,8 @@ echo "[3/7] Compiling Android resources with aapt2..."
   --java "${BUILD_DIR}/gen" \
   --min-sdk-version 24 \
   --target-sdk-version 34 \
-  --version-code 3 \
-  --version-name "1.0.2" \
+  --version-code 4 \
+  --version-name "1.0.3" \
   -o "${BUILD_DIR}/app-unaligned.apk" \
   "${BUILD_DIR}/res_flat/resources.zip"
 
@@ -93,7 +93,7 @@ if [ ! -f "${KEYSTORE}" ]; then
     -dname "CN=DockyDroid, OU=FamilyHub, O=DockyDroid, L=Local, ST=CA, C=US"
 fi
 
-FINAL_APK="${DIST_DIR}/dockydroid-v1.0.2-release.apk"
+FINAL_APK="${DIST_DIR}/dockydroid-v1.0.3-release.apk"
 "${APKSIGNER}" sign \
   --ks "${KEYSTORE}" \
   --ks-key-alias "${KEY_ALIAS}" \

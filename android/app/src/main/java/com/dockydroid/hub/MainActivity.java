@@ -87,7 +87,7 @@ public class MainActivity extends Activity {
         settings.setSupportZoom(false);
         settings.setBuiltInZoomControls(false);
         settings.setDisplayZoomControls(false);
-        settings.setCacheMode(WebSettings.LOAD_DEFAULT);
+        settings.setCacheMode(WebSettings.LOAD_NO_CACHE);
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
             settings.setMixedContentMode(WebSettings.MIXED_CONTENT_ALWAYS_ALLOW);
         }
@@ -183,6 +183,7 @@ public class MainActivity extends Activity {
     private void loadConfiguredHub() {
         String customUrl = prefs.getString(KEY_SERVER_URL, "").trim();
         if (!customUrl.isEmpty()) {
+            webView.clearCache(true);
             webView.loadUrl(customUrl);
             return;
         }
@@ -336,7 +337,7 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface
         public String getAppVersion() {
-            return "1.0.2";
+            return "1.0.3";
         }
     }
 }

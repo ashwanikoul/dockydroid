@@ -70,9 +70,11 @@ class DockyHandler(SimpleHTTPRequestHandler):
         self.send_header("Access-Control-Allow-Origin", "*")
         self.send_header("Access-Control-Allow-Methods", "GET, PUT, POST, OPTIONS")
         self.send_header("Access-Control-Allow-Headers", "Content-Type, Authorization")
-        # Prevent stale cached JS/HTML across Synology SPK upgrades
+        # Prevent stale cached JS/HTML across Synology SPK & Docker upgrades
         if not self.path.startswith("/photos/"):
-            self.send_header("Cache-Control", "no-cache")
+            self.send_header("Cache-Control", "no-store, no-cache, must-revalidate, max-age=0")
+            self.send_header("Pragma", "no-cache")
+            self.send_header("Expires", "0")
         super().end_headers()
 
     def do_OPTIONS(self):
@@ -136,7 +138,7 @@ class DockyHandler(SimpleHTTPRequestHandler):
                     pass
             self.send_json(200, {
                 "service": "dockydroid-nas",
-                "version": "1.0.2",
+                "version": "1.0.3",
                 "status": "ok",
                 "dataDir": str(DATA_DIR),
                 "photosDir": str(PHOTOS_DIR),

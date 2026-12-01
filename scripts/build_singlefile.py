@@ -56,16 +56,18 @@ def build():
 
     bundled_js = "\n".join(js_parts)
 
-    # Inline CSS and JS into HTML
-    out = html.replace(
-        '<link rel="stylesheet" href="./css/styles.css" />',
-        f"<style>\n{css}\n</style>",
+    # Inline CSS and JS into HTML (handles optional ?v=... cache-busting query strings)
+    out = re.sub(
+        r'<link\s+rel="stylesheet"\s+href="\./css/styles\.css[^"]*"\s*/>',
+        lambda _: f"<style>\n{css}\n</style>",
+        html,
     )
     out = out.replace('<link rel="manifest" href="./manifest.webmanifest" />', "")
     out = out.replace('<link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />', "")
-    out = out.replace(
-        '<script type="module" src="./js/app.js"></script>',
-        f"<script>\n{bundled_js}\n</script>",
+    out = re.sub(
+        r'<script\s+type="module"\s+src="\./js/app\.js[^"]*"></script>',
+        lambda _: f"<script>\n{bundled_js}\n</script>",
+        out,
     )
 
     gas_out = ROOT / "google-apps-script" / "Index.html"

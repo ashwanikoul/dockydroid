@@ -11,7 +11,7 @@ Because the `.spk` uses DSM 7's built-in Python 3 (`arch="noarch"`), it works on
 
 1. Open your Synology **DSM** web interface.
 2. Open **Package Center** → click **Manual Install** (top right).
-3. Click **Browse** and select [`dist/dockydroid-1.0.2-noarch.spk`](../dist/dockydroid-1.0.2-noarch.spk).
+3. Click **Browse** and select [`dist/dockydroid-1.0.3-noarch.spk`](../dist/dockydroid-1.0.3-noarch.spk).
 4. Click **Next** → **Agree** (unsigned third-party community package prompt) → **Done**.
 5. Wait ~5 seconds for DSM to start the service!
 6. Open **DSM Main Menu** (top-left grid icon) and click **DockyDroid Family Hub** — or open `http://<YOUR-SYNOLOGY-IP>:8088` directly from your Android tablet or the DockyDroid APK!
