@@ -198,12 +198,19 @@ button, input, select, textarea {
 }
 
 .clock-meta {
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   color: var(--text-muted);
   display: flex;
   align-items: center;
   gap: 6px;
-  white-space: nowrap;
+  flex-wrap: wrap;
+  max-width: 520px;
+}
+
+#top-greeting {
+  font-style: italic;
+  color: var(--text);
+  opacity: 0.85;
 }
 
 .dot-sep {
@@ -1416,6 +1423,13 @@ button, input, select, textarea {
   font-size: clamp(1.2rem, 3vw, 2rem);
   font-weight: 500;
   opacity: 0.85;
+}
+
+.standby-quote {
+  font-size: clamp(0.95rem, 2vw, 1.25rem);
+  font-style: italic;
+  opacity: 0.78;
+  max-width: 640px;
 }
 
 .standby-widgets {

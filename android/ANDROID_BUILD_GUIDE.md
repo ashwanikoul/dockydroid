@@ -1,7 +1,7 @@
 # DockyDroid Android Tablet APK — Install & Distribution Guide
 
 ## Ready-to-Install Signed APK
-- **File:** [`dist/dockydroid-v1.0.3-release.apk`](../dist/dockydroid-v1.0.3-release.apk)
+- **File:** [`dist/dockydroid-v1.0.4-release.apk`](../dist/dockydroid-v1.0.4-release.apk)
 - **Package ID:** `com.dockydroid.hub`
 - **Supported Android Tablets:** Android 7.0+ (API 24–35), Landscape & Portrait, ARM64 / ARMv7 / x86_64 (`noarch` pure Dalvik/ART bytecode — works on Samsung Galaxy Tab, Lenovo Tab, Pixel Tablet, Amazon Fire Tablets, Boox, and Android x86!).
 
@@ -20,10 +20,10 @@
 ## Publishing & Distribution
 
 ### Direct Distribution (GitHub Releases, F-Droid, Website, Sideload / ADB)
-You can distribute [`dist/dockydroid-v1.0.3-release.apk`](../dist/dockydroid-v1.0.3-release.apk) directly:
+You can distribute [`dist/dockydroid-v1.0.4-release.apk`](../dist/dockydroid-v1.0.4-release.apk) directly:
 - **Install via USB (ADB):**
   ```bash
-  adb install -r dist/dockydroid-v1.0.3-release.apk
+  adb install -r dist/dockydroid-v1.0.4-release.apk
   ```
 - **Install on Tablet:** Copy the `.apk` to Google Drive or your NAS, tap it on the tablet, and allow "Install unknown apps" once.
 

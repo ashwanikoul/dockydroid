@@ -2,13 +2,65 @@
 // DockyDroid — Main Application Controller
 // ============================================================================
 
-import { WIDGET_CATALOG, createDefaultState, uid } from './state.js?v=1.0.3';
-import { StorageEngine } from './storage.js?v=1.0.3';
-import { fetchCalendarEvents } from './ics.js?v=1.0.3';
-import { fetchWeather } from './weather.js?v=1.0.3';
-import { WIDGET_RENDERERS } from './widgets/index.js?v=1.0.3';
+import { WIDGET_CATALOG, createDefaultState, uid } from './state.js?v=1.0.4';
+import { StorageEngine } from './storage.js?v=1.0.4';
+import { fetchCalendarEvents } from './ics.js?v=1.0.4';
+import { fetchWeather } from './weather.js?v=1.0.4';
+import { WIDGET_RENDERERS } from './widgets/index.js?v=1.0.4';
 
-const APP_VERSION = '1.0.3';
+const APP_VERSION = '1.0.4';
+
+const DAILY_QUOTES = [
+  'Small steps every day lead to big results.',
+  'Start where you are. Use what you have. Do what you can. — Arthur Ashe',
+  'The secret of getting ahead is getting started. — Mark Twain',
+  'Every day is a fresh beginning. Take a deep breath and start again.',
+  'Kindness is free — sprinkle that stuff everywhere.',
+  'Progress, not perfection, is what makes today count.',
+  'Focus on the step in front of you, not the whole staircase.',
+  'Joy is found in the little moments we share together.',
+  'You are capable of amazing things — one moment at a time.',
+  'Make today so awesome that yesterday gets jealous.',
+  'Believe you can and you are halfway there. — Theodore Roosevelt',
+  'Consistency beats intensity when building a great life.',
+  'A grateful heart is a magnet for miracles.',
+  'Do something today that your future self will thank you for.',
+  'Act as if what you do makes a difference. It does. — William James',
+  'Good things take time — keep showing up.',
+  'Your attitude determines your direction.',
+  'Be the reason someone smiles today.',
+  'Stay curious, stay kind, and keep learning.',
+  'Little by little, a little becomes a lot.',
+  'Simplicity is the ultimate sophistication. — Leonardo da Vinci',
+  'Courage does not always roar; sometimes it is the quiet voice saying I will try again tomorrow.',
+  'Happiness is not by chance, but by choice.',
+  'Dream big, start small, act now.',
+  'What you do every day matters more than what you do once in a while.',
+  'Turn your face toward the sunshine and shadows fall behind you.',
+  'Energy flows where attention goes.',
+  'The best way to predict the future is to create it. — Peter Drucker',
+  'Take time to do what makes your soul happy.',
+  'Strength grows in the moments you think you cannot go on, but keep going anyway.',
+  'Home is where love resides and memories are created.',
+  'Every accomplishment starts with the decision to try.',
+  'Patience and persistence conquer all things.',
+  'Today is a great day to learn something new.',
+  'Work hard in silence; let your kindness make the noise.',
+  'Great things never come from comfort zones.',
+  'One kind word can change someone’s entire day.',
+  'Keep your eyes on the stars and your feet on the ground.',
+  'Done is better than perfect.',
+  'Let today be the day you give yourself credit for how far you have come.',
+  'Peace begins with a smile. — Mother Teresa',
+  'Write it on your heart that every day is the best day in the year. — Ralph Waldo Emerson'
+];
+
+function getDailyQuote(date = new Date()) {
+  const startOfYear = new Date(date.getFullYear(), 0, 0);
+  const diff = date - startOfYear;
+  const dayOfYear = Math.floor(diff / 86400000);
+  return DAILY_QUOTES[dayOfYear % DAILY_QUOTES.length];
+}
 
 const CARD_SIZES = [
   { id: 'size-sm', label: 'SM' },
@@ -26,6 +78,9 @@ class DockyDroidApp {
       events: [],
       weather: null,
       nasPhotos: [],
+      cloudPhotos: [],
+      cloudAlbumCounts: {},
+      cloudAlbumErrors: {},
       editMode: false,
       wakeLock: null,
       standbyActive: false
@@ -54,10 +109,12 @@ class DockyDroidApp {
     this.refreshWeather();
     this.refreshCalendars();
     this.refreshNasPhotos();
+    this.refreshCloudPhotoAlbums(false);
 
-    // Auto-refresh schedules (weather every 20m, calendars every 10m, NAS multi-device sync every 12s)
+    // Auto-refresh schedules (weather 20m, calendars 10m, cloud photo albums 15m, NAS multi-device sync 12s)
     setInterval(() => this.refreshWeather(), 20 * 60 * 1000);
     setInterval(() => this.refreshCalendars(), 10 * 60 * 1000);
+    setInterval(() => this.refreshCloudPhotoAlbums(true), 15 * 60 * 1000);
     setInterval(() => this.syncFromRemote(), 12 * 1000);
 
     // Flush pending saves when switching tabs/closing & pull latest when returning
@@ -83,7 +140,7 @@ class DockyDroidApp {
 
   registerServiceWorker() {
     if ('serviceWorker' in navigator && window.location.protocol.startsWith('http') && !this.storage.isGasEnvironment()) {
-      navigator.serviceWorker.register('./sw.js?v=1.0.3', { updateViaCache: 'none' }).then((reg) => {
+      navigator.serviceWorker.register('./sw.js?v=1.0.4', { updateViaCache: 'none' }).then((reg) => {
         reg.update().catch(() => {});
       }).catch(() => {});
     }
@@ -104,15 +161,17 @@ class DockyDroidApp {
         month: 'short',
         day: 'numeric'
       });
-      const hr = now.getHours();
-      const greet = hr < 12 ? 'Good Morning' : hr < 17 ? 'Good Afternoon' : 'Good Evening';
+      const quote = getDailyQuote(now);
 
       const topTime = document.getElementById('top-time');
       const topDate = document.getElementById('top-date');
       const topGreet = document.getElementById('top-greeting');
       if (topTime) topTime.textContent = timeStr;
       if (topDate) topDate.textContent = dateStr;
-      if (topGreet) topGreet.textContent = `${greet} • ${this.state.settings.hubName || 'Family Hub'}`;
+      if (topGreet) {
+        topGreet.textContent = `“${quote}”`;
+        topGreet.title = quote;
+      }
 
       if (this.runtime.standbyActive) {
         this.updateStandbyContent(timeStr, now);
@@ -139,10 +198,12 @@ class DockyDroidApp {
       ? `📅 Next: ${nextEv.title} (${nextEv.allDay ? 'All Day' : nextEv.start.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })})`
       : '📅 All clear ahead';
 
-    const bgPhoto = (this.runtime.nasPhotos?.[0] || this.state.photos?.[0])?.url;
+    const bgPhoto = (this.runtime.cloudPhotos?.[0] || this.runtime.nasPhotos?.[0] || this.state.photos?.[0])?.url;
     if (bgPhoto) {
       document.getElementById('standby-bg').style.backgroundImage = `url("${bgPhoto}")`;
     }
+    const standbyQuote = document.getElementById('standby-quote');
+    if (standbyQuote) standbyQuote.textContent = `“${getDailyQuote(now)}”`;
   }
 
   enterStandby() {
@@ -305,6 +366,58 @@ class DockyDroidApp {
     }
   }
 
+  async refreshCloudPhotoAlbums(force = false) {
+    const albums = (this.state.photoAlbums || []).filter((a) => a.enabled !== false && a.url);
+    if (!albums.length) {
+      this.runtime.cloudPhotos = [];
+      this.runtime.cloudAlbumCounts = {};
+      this.runtime.cloudAlbumErrors = {};
+      return;
+    }
+
+    const combined = [];
+    const counts = {};
+    const errors = {};
+
+    await Promise.all(
+      albums.map(async (alb) => {
+        try {
+          let data = null;
+          if (this.storage.mode === 'gas') {
+            data = await this.storage.gasCall('fetchPhotoAlbum', alb.provider || 'auto', alb.url);
+          } else if (this.storage.mode === 'nas') {
+            const base = this.storage.getNasBase(this.state);
+            const res = await fetch(
+              `${base}/api/photo-album?provider=${encodeURIComponent(alb.provider || 'auto')}&url=${encodeURIComponent(alb.url)}&refresh=${force ? '1' : '0'}`,
+              { cache: 'no-store' }
+            );
+            const json = await res.json();
+            if (!res.ok) throw new Error(json.error || `HTTP ${res.status}`);
+            data = json;
+          } else {
+            throw new Error('Requires NAS or Google Apps Script host to fetch cloud albums');
+          }
+
+          const list = (data?.photos || []).map((p) => ({
+            url: p.url,
+            caption: alb.name || p.caption || 'Family Photo',
+            provider: data.provider || alb.provider
+          }));
+          counts[alb.id] = list.length;
+          combined.push(...list);
+        } catch (err) {
+          errors[alb.id] = err?.message || 'Failed to load album';
+          counts[alb.id] = 0;
+        }
+      })
+    );
+
+    this.runtime.cloudPhotos = combined;
+    this.runtime.cloudAlbumCounts = counts;
+    this.runtime.cloudAlbumErrors = errors;
+    this.renderDashboard();
+  }
+
   async syncFromRemote(force = false) {
     // Avoid disrupting active typing or an open modal during background polls
     if (!force) {
@@ -319,6 +432,7 @@ class DockyDroidApp {
       this.renderProfiles();
       this.renderDashboard();
       this.refreshCalendars();
+      this.refreshCloudPhotoAlbums(false);
       if (force) this.toast('Synced latest changes from NAS');
     } else if (force) {
       this.toast('Already up to date with NAS');
@@ -339,6 +453,7 @@ class DockyDroidApp {
       renderDashboard: () => this.renderDashboard(),
       refreshWeather: () => this.refreshWeather(),
       refreshCalendars: () => this.refreshCalendars(),
+      refreshCloudPhotoAlbums: (force) => this.refreshCloudPhotoAlbums(force),
       openModal: (t, fn, opts) => this.openModal(t, fn, opts),
       closeModal: () => this.closeModal(),
       openSettings: (tab) => this.openSettings(tab),

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dockydroid-v4';
+const CACHE_NAME = 'dockydroid-v5';
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();

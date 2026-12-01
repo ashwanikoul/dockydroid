@@ -84,7 +84,7 @@ export const WIDGET_CATALOG = [
     type: 'photos',
     name: 'Photo Slideshow',
     icon: '🖼️',
-    desc: 'Digital photo frame from NAS folder, uploaded photos, or image URLs.',
+    desc: 'Digital photo frame supporting Google Photos, Amazon Photos, iCloud Shared Albums, NAS folder, or uploads.',
     defaultSize: 'size-sm'
   },
   {
@@ -127,7 +127,7 @@ export function createDefaultState() {
   nextMonth.setDate(nextMonth.getDate() + 25);
 
   return {
-    version: 1,
+    version: 2,
     updatedAt: 0,
     settings: {
       hubName: 'Family Hub',
@@ -158,10 +158,7 @@ export function createDefaultState() {
     },
     activeProfileId: 'all',
     profiles: [
-      { id: 'all', name: 'Everyone', emoji: '🏠', color: '#2563eb' },
-      { id: 'p1', name: 'Alex', emoji: '🦊', color: '#ea580c' },
-      { id: 'p2', name: 'Sam', emoji: '🌿', color: '#16a34a' },
-      { id: 'p3', name: 'Kids', emoji: '🚀', color: '#9333ea' }
+      { id: 'all', name: 'Family', emoji: '🏠', color: '#2563eb' }
     ],
     calendars: [
       {
@@ -195,7 +192,7 @@ export function createDefaultState() {
         endTime: '17:30',
         allDay: false,
         location: 'Community Park',
-        profileId: 'p3'
+        profileId: 'all'
       },
       {
         id: 'ev3',
@@ -206,19 +203,19 @@ export function createDefaultState() {
         endTime: '11:30',
         allDay: false,
         location: 'Downtown Dental',
-        profileId: 'p1'
+        profileId: 'all'
       }
     ],
     reminders: [
-      { id: 'rem1', text: 'Sign school permission slip', done: false, profileId: 'p3', time: '5:00 PM' },
-      { id: 'rem2', text: 'Water patio plants', done: false, profileId: 'p2', time: 'Today' },
-      { id: 'rem3', text: 'Pick up dry cleaning', done: true, profileId: 'p1', time: 'Done' }
+      { id: 'rem1', text: 'Sign school permission slip', done: false, profileId: 'all', time: '5:00 PM' },
+      { id: 'rem2', text: 'Water patio plants', done: false, profileId: 'all', time: 'Today' },
+      { id: 'rem3', text: 'Pick up dry cleaning', done: true, profileId: 'all', time: 'Done' }
     ],
     chores: [
-      { id: 'ch1', text: 'Unload dishwasher', done: true, profileId: 'p1', freq: 'Daily' },
-      { id: 'ch2', text: 'Feed the dog', done: false, profileId: 'p3', freq: 'Daily' },
-      { id: 'ch3', text: 'Take out recycling', done: false, profileId: 'p2', freq: 'Weekly' },
-      { id: 'ch4', text: 'Tidy playroom', done: false, profileId: 'p3', freq: 'Daily' }
+      { id: 'ch1', text: 'Unload dishwasher', done: true, profileId: 'all', freq: 'Daily' },
+      { id: 'ch2', text: 'Feed the dog', done: false, profileId: 'all', freq: 'Daily' },
+      { id: 'ch3', text: 'Take out recycling', done: false, profileId: 'all', freq: 'Weekly' },
+      { id: 'ch4', text: 'Tidy living room', done: false, profileId: 'all', freq: 'Daily' }
     ],
     groceries: [
       { id: 'gr1', text: 'Oat milk', done: false, aisle: 'Dairy' },
@@ -236,18 +233,21 @@ export function createDefaultState() {
       { day: 'Sun', meal: 'Slow-Cooker Chili & Cornbread' }
     ],
     notes: [
-      { id: 'n1', text: 'Wi-Fi Guest Pass: SunnyHome2026', color: '#fef08a', author: 'Alex' },
-      { id: 'n2', text: 'Package arriving tomorrow — needs signature!', color: '#bfdbfe', author: 'Sam' },
-      { id: 'n3', text: 'Library books due Friday 📚', color: '#bbf7d0', author: 'Kids' }
+      { id: 'n1', text: 'Wi-Fi Guest Pass: SunnyHome2026', color: '#fef08a', author: 'Family' },
+      { id: 'n2', text: 'Package arriving tomorrow — needs signature!', color: '#bfdbfe', author: 'Family' },
+      { id: 'n3', text: 'Library books due Friday 📚', color: '#bbf7d0', author: 'Family' }
     ],
+    photoAlbums: [],
     photos: [
       {
         id: 'ph1',
+        placeholder: true,
         url: 'data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1e3a8a"/><stop offset="55%" stop-color="#3b82f6"/><stop offset="100%" stop-color="#f59e0b"/></linearGradient></defs><rect width="800" height="500" fill="url(#g1)"/><circle cx="620" cy="130" r="64" fill="#fef08a" opacity="0.9"/><path d="M0 370 Q200 250 400 340 T800 310 L800 500 L0 500 Z" fill="#1e293b" opacity="0.85"/><path d="M0 420 Q260 330 520 410 T800 380 L800 500 L0 500 Z" fill="#0f172a"/></svg>`),
-        caption: 'Add your own family photos or NAS /photos folder!'
+        caption: 'Connect Google Photos, Amazon Photos, iCloud, or NAS /photos!'
       },
       {
         id: 'ph2',
+        placeholder: true,
         url: 'data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500"><defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#065f46"/><stop offset="60%" stop-color="#10b981"/><stop offset="100%" stop-color="#a7f3d0"/></linearGradient></defs><rect width="800" height="500" fill="url(#g2)"/><circle cx="200" cy="140" r="52" fill="#ecfdf5" opacity="0.85"/><path d="M0 380 Q180 280 390 360 T800 330 L800 500 L0 500 Z" fill="#064e3b" opacity="0.9"/></svg>`),
         caption: 'Morning Meadow — DockyDroid Frame'
       }

@@ -114,7 +114,7 @@ export class StorageEngine {
 
   mergeWithDefaults(parsed) {
     const def = createDefaultState();
-    return {
+    const merged = {
       ...def,
       ...parsed,
       settings: {
@@ -124,6 +124,28 @@ export class StorageEngine {
         homeAssistant: { ...def.settings.homeAssistant, ...(parsed.settings?.homeAssistant || {}) }
       }
     };
+
+    // One-time v1 -> v2 migration: remove untouched starter dummy profiles (Alex/Sam/Kids)
+    // and rename default "Everyone" -> "Family" while preserving any user-added members.
+    if ((parsed.version || 1) < 2 && Array.isArray(merged.profiles)) {
+      const dummyIds = new Set();
+      merged.profiles = merged.profiles
+        .filter((p) => {
+          const isDummy =
+            (p.id === 'p1' && p.name === 'Alex') ||
+            (p.id === 'p2' && p.name === 'Sam') ||
+            (p.id === 'p3' && p.name === 'Kids');
+          if (isDummy) dummyIds.add(p.id);
+          return !isDummy;
+        })
+        .map((p) => (p.id === 'all' && p.name === 'Everyone' ? { ...p, name: 'Family' } : p));
+      if (!merged.profiles.length) merged.profiles = def.profiles;
+      if (dummyIds.has(merged.activeProfileId)) merged.activeProfileId = 'all';
+      merged.version = 2;
+    }
+
+    if (!Array.isArray(merged.photoAlbums)) merged.photoAlbums = [];
+    return merged;
   }
 
   async load() {

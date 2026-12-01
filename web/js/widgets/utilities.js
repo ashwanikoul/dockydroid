@@ -246,28 +246,60 @@ export function renderSmartHomeWidget(card, bodyEl, headerActionsEl, ctx) {
   bodyEl.appendChild(grid);
 }
 
-// ---- 4. Photo Frame Slideshow ----
+// ---- 4. Photo Frame Slideshow (Google Photos, Amazon Photos, iCloud, NAS & Uploads) ----
+const PHOTO_PROVIDERS = {
+  google: {
+    label: 'Google Photos',
+    icon: '🌈',
+    placeholder: 'https://photos.app.goo.gl/...',
+    tip: 'In Google Photos: open an album → Share → Create link, then paste the shared URL here.'
+  },
+  amazon: {
+    label: 'Amazon Photos',
+    icon: '📦',
+    placeholder: 'https://www.amazon.com/photos/shared/...',
+    tip: 'In Amazon Photos: open an album → Share → Get Link (make sure sharing is active), then paste it here.'
+  },
+  icloud: {
+    label: 'iCloud Photos',
+    icon: '☁️',
+    placeholder: 'https://www.icloud.com/sharedalbum/#...',
+    tip: 'In Apple Photos: open a Shared Album → People → turn ON "Public Website" → copy the icloud.com/sharedalbum/#... link.'
+  }
+};
+
 export function renderPhotosWidget(card, bodyEl, headerActionsEl, ctx) {
   headerActionsEl.innerHTML = '';
 
   const addBtn = document.createElement('button');
   addBtn.className = 'card-mini-btn';
-  addBtn.textContent = '+ Photo';
-  addBtn.onclick = () => openPhotoUploadModal(ctx);
+  addBtn.textContent = '+ Sources';
+  addBtn.title = 'Connect Google Photos, Amazon Photos, iCloud Photos, or upload';
+  addBtn.onclick = () => openPhotoSourcesModal(ctx);
   headerActionsEl.appendChild(addBtn);
 
   bodyEl.innerHTML = '';
 
-  const photos = [...(ctx.runtime.nasPhotos || []), ...(ctx.state.photos || [])];
+  const cloud = ctx.runtime.cloudPhotos || [];
+  const nas = ctx.runtime.nasPhotos || [];
+  const manual = ctx.state.photos || [];
+  const hasRealPhotos = cloud.length > 0 || nas.length > 0 || manual.some((p) => !p.placeholder && p.id !== 'ph1' && p.id !== 'ph2');
+  const filteredManual = hasRealPhotos
+    ? manual.filter((p) => !p.placeholder && p.id !== 'ph1' && p.id !== 'ph2')
+    : manual;
+
+  const photos = [...cloud, ...nas, ...filteredManual];
   if (!photos.length) {
-    bodyEl.innerHTML = '<div class="empty-state">No photos yet. Tap <strong>+ Photo</strong> or drop photos in your NAS <code>/photos</code> folder.</div>';
+    bodyEl.innerHTML = '<div class="empty-state">No photos yet. Tap <strong>+ Sources</strong> to connect Google Photos, Amazon Photos, iCloud Photos, or upload images.</div>';
     return;
   }
 
   let idx = 0;
+  let paused = false;
   const frame = document.createElement('div');
   frame.className = 'photo-frame';
   const img = document.createElement('img');
+  img.referrerPolicy = 'no-referrer';
   const cap = document.createElement('div');
   cap.className = 'photo-caption';
 
@@ -275,7 +307,15 @@ export function renderPhotosWidget(card, bodyEl, headerActionsEl, ctx) {
     const p = photos[idx % photos.length];
     img.src = p.url;
     img.alt = p.caption || 'Family Photo';
-    cap.innerHTML = `<span>${escapeHtml(p.caption || 'Family Memories')}</span><span>${(idx % photos.length) + 1}/${photos.length}</span>`;
+    const provIcon = p.provider && PHOTO_PROVIDERS[p.provider] ? `${PHOTO_PROVIDERS[p.provider].icon} ` : '';
+    cap.innerHTML = `<span>${provIcon}${escapeHtml(p.caption || 'Family Memories')}</span><span>${paused ? '⏸ ' : ''}${(idx % photos.length) + 1}/${photos.length}</span>`;
+  };
+
+  img.onerror = () => {
+    if (photos.length > 1) {
+      idx = (idx + 1) % photos.length;
+      show();
+    }
   };
 
   frame.onclick = () => {
@@ -283,59 +323,257 @@ export function renderPhotosWidget(card, bodyEl, headerActionsEl, ctx) {
     show();
   };
 
+  const pauseBtn = document.createElement('button');
+  pauseBtn.className = 'card-mini-btn';
+  pauseBtn.textContent = '⏸';
+  pauseBtn.title = 'Pause / Resume slideshow';
+  pauseBtn.onclick = () => {
+    paused = !paused;
+    pauseBtn.textContent = paused ? '▶' : '⏸';
+    show();
+  };
+  headerActionsEl.prepend(pauseBtn);
+
   frame.append(img, cap);
   bodyEl.appendChild(frame);
   show();
 
   const sec = Math.max(4, card.config?.intervalSec || 10);
   const timer = setInterval(() => {
+    if (paused) return;
     idx = (idx + 1) % photos.length;
     show();
   }, sec * 1000);
   ctx.registerCleanup(() => clearInterval(timer));
 }
 
-function openPhotoUploadModal(ctx) {
-  ctx.openModal('Add Family Photo', (body) => {
-    body.innerHTML = `
-      <div class="form-group">
-        <label>Upload from Tablet / Computer (auto-resized for fast sync)</label>
-        <input class="input-field" id="ph-file" type="file" accept="image/*" style="padding:6px" />
-      </div>
-      <div class="form-group">
-        <label>Or paste an Image URL</label>
-        <input class="input-field" id="ph-url" placeholder="https://example.com/family.jpg" />
-      </div>
-      <div class="form-group">
-        <label>Caption</label>
-        <input class="input-field" id="ph-cap" placeholder="Summer Vacation 2026" />
-      </div>
-      <div class="form-row" style="justify-content:flex-end">
-        <button class="pill-btn primary-btn" id="ph-save">Add to Slideshow</button>
-      </div>
-    `;
+function openPhotoSourcesModal(ctx) {
+  let activeTab = 'albums';
+  if (!Array.isArray(ctx.state.photoAlbums)) ctx.state.photoAlbums = [];
 
-    body.querySelector('#ph-save').onclick = async () => {
-      const file = body.querySelector('#ph-file').files?.[0];
-      const urlVal = body.querySelector('#ph-url').value.trim();
-      const caption = body.querySelector('#ph-cap').value.trim() || 'Family Photo';
+  ctx.openModal('Photo Slideshow Sources', (body) => {
+    const renderTab = () => {
+      body.innerHTML = '';
+      const tabs = document.createElement('div');
+      tabs.className = 'tabs-row';
+      [
+        ['albums', '☁️ Google / Amazon / iCloud Albums'],
+        ['manual', '🖼️ Upload / Image URL']
+      ].forEach(([id, label]) => {
+        const b = document.createElement('button');
+        b.className = `tab-btn ${activeTab === id ? 'active' : ''}`;
+        b.textContent = label;
+        b.onclick = () => {
+          activeTab = id;
+          renderTab();
+        };
+        tabs.appendChild(b);
+      });
+      body.appendChild(tabs);
 
-      if (file) {
-        const dataUrl = await compressImage(file, 900);
-        ctx.state.photos.unshift({ id: uid('ph'), url: dataUrl, caption });
-        ctx.closeModal();
-        ctx.saveAndRender();
-        ctx.toast('Photo added!');
-      } else if (urlVal) {
-        ctx.state.photos.unshift({ id: uid('ph'), url: urlVal, caption });
-        ctx.closeModal();
-        ctx.saveAndRender();
-        ctx.toast('Photo URL added!');
+      if (activeTab === 'albums') {
+        renderCloudAlbumsTab(body, ctx, renderTab);
       } else {
-        ctx.toast('Choose a photo file or enter a URL');
+        renderManualPhotosTab(body, ctx, renderTab);
       }
     };
+    renderTab();
   });
+}
+
+function renderCloudAlbumsTab(body, ctx, rerender) {
+  const wrap = document.createElement('div');
+  wrap.style.display = 'flex';
+  wrap.style.flexDirection = 'column';
+  wrap.style.gap = '12px';
+
+  const modeNote =
+    ctx.storage.mode === 'nas' || ctx.storage.mode === 'gas'
+      ? ''
+      : `<div class="info-box" style="border-color:var(--warning)">Note: Live cloud album fetching requires your <strong>Synology/Linux NAS</strong> or <strong>Google Apps Script</strong> backend to bypass browser CORS.</div>`;
+
+  wrap.innerHTML = `
+    ${modeNote}
+    <div class="info-box" id="album-tip">${PHOTO_PROVIDERS.google.tip}</div>
+    <div class="form-row">
+      <div class="form-group" style="flex:0 0 180px">
+        <label>Photo Service</label>
+        <select class="input-field" id="alb-provider">
+          <option value="google">🌈 Google Photos</option>
+          <option value="amazon">📦 Amazon Photos</option>
+          <option value="icloud">☁️ iCloud Photos</option>
+        </select>
+      </div>
+      <div class="form-group" style="flex:1">
+        <label>Album Label (optional)</label>
+        <input class="input-field" id="alb-name" placeholder="e.g. Family Vacation, Kids 2026" />
+      </div>
+    </div>
+    <div class="form-row">
+      <input class="input-field" id="alb-url" placeholder="${PHOTO_PROVIDERS.google.placeholder}" style="flex:1" />
+      <button class="pill-btn primary-btn" id="alb-add">Connect Album</button>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <strong>Connected Cloud Albums</strong>
+      <button class="card-mini-btn" id="alb-refresh">🔄 Refresh All</button>
+    </div>
+    <div class="checklist" id="alb-list"></div>
+  `;
+
+  const provSel = wrap.querySelector('#alb-provider');
+  const urlInp = wrap.querySelector('#alb-url');
+  const tipBox = wrap.querySelector('#album-tip');
+
+  provSel.onchange = () => {
+    const info = PHOTO_PROVIDERS[provSel.value] || PHOTO_PROVIDERS.google;
+    urlInp.placeholder = info.placeholder;
+    tipBox.textContent = info.tip;
+  };
+
+  // Auto-detect provider when user pastes a link
+  urlInp.addEventListener('input', () => {
+    const v = urlInp.value.toLowerCase();
+    if (v.includes('icloud.com')) provSel.value = 'icloud';
+    else if (v.includes('amazon.')) provSel.value = 'amazon';
+    else if (v.includes('photos.app.goo.gl') || v.includes('photos.google.com')) provSel.value = 'google';
+    const info = PHOTO_PROVIDERS[provSel.value];
+    if (info) tipBox.textContent = info.tip;
+  });
+
+  const listEl = wrap.querySelector('#alb-list');
+  const albums = ctx.state.photoAlbums || [];
+  if (!albums.length) {
+    listEl.innerHTML = '<div class="empty-state">No cloud albums connected yet. Paste a shared link from Google Photos, Amazon Photos, or iCloud above!</div>';
+  } else {
+    albums.forEach((alb) => {
+      const info = PHOTO_PROVIDERS[alb.provider] || PHOTO_PROVIDERS.google;
+      const count = (ctx.runtime.cloudAlbumCounts && ctx.runtime.cloudAlbumCounts[alb.id]) || 0;
+      const err = ctx.runtime.cloudAlbumErrors && ctx.runtime.cloudAlbumErrors[alb.id];
+      const row = document.createElement('div');
+      row.className = 'check-item';
+      row.innerHTML = `
+        <span style="font-size:1.15rem">${info.icon}</span>
+        <div style="flex:1;min-width:0">
+          <div style="font-weight:650">${escapeHtml(alb.name || info.label)} <span class="tag-pill">${count} photos</span></div>
+          <div style="font-size:0.74rem;color:${err ? 'var(--danger)' : 'var(--text-muted)'};overflow:hidden;text-overflow:ellipsis;white-space:nowrap">
+            ${err ? escapeHtml(err) : escapeHtml(alb.url)}
+          </div>
+        </div>
+        <button class="card-mini-btn">${alb.enabled === false ? 'Off' : 'On'}</button>
+      `;
+      row.querySelector('.card-mini-btn').onclick = async () => {
+        alb.enabled = alb.enabled === false;
+        ctx.save();
+        await ctx.refreshCloudPhotoAlbums(false);
+        rerender();
+      };
+      const del = document.createElement('button');
+      del.className = 'card-mini-btn';
+      del.textContent = '✕';
+      del.onclick = async () => {
+        ctx.state.photoAlbums = ctx.state.photoAlbums.filter((x) => x.id !== alb.id);
+        ctx.save();
+        await ctx.refreshCloudPhotoAlbums(false);
+        rerender();
+        ctx.toast('Removed photo album');
+      };
+      row.appendChild(del);
+      listEl.appendChild(row);
+    });
+  }
+
+  wrap.querySelector('#alb-add').onclick = async () => {
+    const provider = provSel.value;
+    const url = urlInp.value.trim();
+    const name = wrap.querySelector('#alb-name').value.trim() || PHOTO_PROVIDERS[provider].label;
+    if (!url || !/^https?:\/\//i.test(url)) {
+      return ctx.toast('Please paste a valid https:// shared album URL');
+    }
+    const newAlb = { id: uid('alb'), provider, name, url, enabled: true };
+    ctx.state.photoAlbums.push(newAlb);
+    ctx.save();
+    ctx.toast(`Connecting ${name}…`);
+    await ctx.refreshCloudPhotoAlbums(true);
+    const err = ctx.runtime.cloudAlbumErrors?.[newAlb.id];
+    const cnt = ctx.runtime.cloudAlbumCounts?.[newAlb.id] || 0;
+    if (err) ctx.toast(`Album added (warning: ${err})`);
+    else ctx.toast(`Connected ${name} (${cnt} photos)!`);
+    rerender();
+  };
+
+  wrap.querySelector('#alb-refresh').onclick = async () => {
+    ctx.toast('Refreshing cloud photo albums…');
+    await ctx.refreshCloudPhotoAlbums(true);
+    rerender();
+  };
+
+  body.appendChild(wrap);
+}
+
+function renderManualPhotosTab(body, ctx, rerender) {
+  const wrap = document.createElement('div');
+  wrap.style.display = 'flex';
+  wrap.style.flexDirection = 'column';
+  wrap.style.gap = '12px';
+
+  wrap.innerHTML = `
+    <div class="form-group">
+      <label>Upload from Tablet / Computer (auto-resized for fast sync)</label>
+      <input class="input-field" id="ph-file" type="file" accept="image/*" style="padding:6px" />
+    </div>
+    <div class="form-group">
+      <label>Or paste a direct Image URL</label>
+      <input class="input-field" id="ph-url" placeholder="https://example.com/family.jpg" />
+    </div>
+    <div class="form-group">
+      <label>Caption</label>
+      <input class="input-field" id="ph-cap" placeholder="Summer Vacation 2026" />
+    </div>
+    <div class="form-row" style="justify-content:flex-end">
+      <button class="pill-btn primary-btn" id="ph-save">Add to Slideshow</button>
+    </div>
+    <div class="checklist" id="ph-manual-list"></div>
+  `;
+
+  const listEl = wrap.querySelector('#ph-manual-list');
+  (ctx.state.photos || []).forEach((p) => {
+    const row = document.createElement('div');
+    row.className = 'check-item';
+    row.innerHTML = `<span class="check-text">${escapeHtml(p.caption || 'Photo')}</span>`;
+    const del = document.createElement('button');
+    del.className = 'card-mini-btn';
+    del.textContent = '✕';
+    del.onclick = () => {
+      ctx.state.photos = ctx.state.photos.filter((x) => x.id !== p.id);
+      ctx.saveAndRender();
+      rerender();
+    };
+    row.appendChild(del);
+    listEl.appendChild(row);
+  });
+
+  wrap.querySelector('#ph-save').onclick = async () => {
+    const file = wrap.querySelector('#ph-file').files?.[0];
+    const urlVal = wrap.querySelector('#ph-url').value.trim();
+    const caption = wrap.querySelector('#ph-cap').value.trim() || 'Family Photo';
+
+    if (file) {
+      const dataUrl = await compressImage(file, 900);
+      ctx.state.photos.unshift({ id: uid('ph'), url: dataUrl, caption });
+      ctx.saveAndRender();
+      rerender();
+      ctx.toast('Photo added!');
+    } else if (urlVal) {
+      ctx.state.photos.unshift({ id: uid('ph'), url: urlVal, caption });
+      ctx.saveAndRender();
+      rerender();
+      ctx.toast('Photo URL added!');
+    } else {
+      ctx.toast('Choose a photo file or enter a URL');
+    }
+  };
+
+  body.appendChild(wrap);
 }
 
 function compressImage(file, maxDim) {
