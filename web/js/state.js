@@ -133,6 +133,9 @@ export function createDefaultState() {
       hubName: 'Family Hub',
       theme: 'warm',
       clock24h: false,
+      clockSize: 'large',    // compact | medium | large | jumbo
+      clockFont: 'modern',   // modern | rounded | editorial | mono | thin
+      clockStyle: 'solid',   // solid | gradient | tiles
       standbyIdleMinutes: 5,
       autoWakeLock: true,
       storageMode: 'auto', // auto | local | nas | gas | gdrive

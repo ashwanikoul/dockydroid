@@ -170,11 +170,11 @@ button, input, select, textarea {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 10px 16px;
+  gap: 16px;
+  padding: 14px 20px;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 20px;
+  border-radius: 24px;
   box-shadow: var(--shadow);
   flex-wrap: wrap;
   position: sticky;
@@ -185,49 +185,158 @@ button, input, select, textarea {
 .topbar-left {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
+  flex: 1 1 auto;
+  min-width: 0;
 }
 
 .clock-block {
   display: flex;
-  align-items: baseline;
-  gap: 12px;
+  align-items: center;
+  gap: 18px;
   cursor: pointer;
-  padding: 2px 6px;
-  border-radius: 12px;
-  transition: background 0.15s;
+  padding: 4px 8px;
+  border-radius: 16px;
+  transition: background 0.18s ease;
+  min-width: 0;
 }
 
 .clock-block:hover {
   background: var(--surface-hover);
 }
 
+/* Dynamic Clock Sizes */
+:root {
+  --clock-size: 3.35rem;
+  --clock-ampm-size: 0.95rem;
+  --clock-font: var(--font-sans);
+  --clock-weight: 800;
+  --clock-tracking: -0.04em;
+}
+
+[data-clock-size="compact"] { --clock-size: 2.15rem; --clock-ampm-size: 0.78rem; }
+[data-clock-size="medium"]  { --clock-size: 2.75rem; --clock-ampm-size: 0.88rem; }
+[data-clock-size="large"]   { --clock-size: 3.35rem; --clock-ampm-size: 0.96rem; }
+[data-clock-size="jumbo"]   { --clock-size: 4.25rem; --clock-ampm-size: 1.08rem; }
+
+/* Dynamic Clock Fonts */
+[data-clock-font="modern"] {
+  --clock-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --clock-weight: 800;
+  --clock-tracking: -0.04em;
+}
+[data-clock-font="rounded"] {
+  --clock-font: ui-rounded, "SF Pro Rounded", "Hiragino Maru Gothic ProN", "Quicksand", "Nunito", system-ui, sans-serif;
+  --clock-weight: 800;
+  --clock-tracking: -0.02em;
+}
+[data-clock-font="editorial"] {
+  --clock-font: "New York", "Iowan Old Style", Georgia, "Times New Roman", serif;
+  --clock-weight: 700;
+  --clock-tracking: -0.02em;
+}
+[data-clock-font="mono"] {
+  --clock-font: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --clock-weight: 700;
+  --clock-tracking: -0.03em;
+}
+[data-clock-font="thin"] {
+  --clock-font: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI Light", sans-serif;
+  --clock-weight: 300;
+  --clock-tracking: -0.045em;
+}
+
 .clock-time {
-  font-size: 1.85rem;
-  font-weight: 750;
-  letter-spacing: -0.03em;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  font-family: var(--clock-font);
+  font-size: var(--clock-size);
+  font-weight: var(--clock-weight);
+  letter-spacing: var(--clock-tracking);
   font-variant-numeric: tabular-nums;
-  line-height: 1;
+  line-height: 0.95;
+  flex-shrink: 0;
+}
+
+.clock-ampm {
+  font-size: var(--clock-ampm-size);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+}
+
+/* Clock Visual Styles */
+[data-clock-style="gradient"] .clock-digits,
+[data-clock-style="gradient"] .standby-time {
+  background: linear-gradient(135deg, var(--text) 15%, var(--accent) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+[data-clock-style="tiles"] .clock-digits {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  padding: 6px 14px;
+  border-radius: 16px;
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.08);
+}
+
+.clock-divider {
+  width: 2px;
+  height: 44px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, transparent, var(--border) 20%, var(--accent) 50%, var(--border) 80%, transparent);
+  opacity: 0.85;
+  flex-shrink: 0;
 }
 
 .clock-meta {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  min-width: 0;
+  max-width: 460px;
+}
+
+.clock-date {
+  font-size: 0.78rem;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  line-height: 1.1;
+}
+
+.clock-quote {
   font-size: 0.88rem;
+  font-style: italic;
   color: var(--text-muted);
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.standby-time {
+  font-family: var(--clock-font);
+  font-weight: var(--clock-weight);
+  letter-spacing: var(--clock-tracking);
+}
+
+.clock-preview-box {
   display: flex;
   align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
-  max-width: 520px;
-}
-
-#top-greeting {
-  font-style: italic;
-  color: var(--text);
-  opacity: 0.85;
-}
-
-.dot-sep {
-  opacity: 0.45;
+  justify-content: center;
+  padding: 16px 20px;
+  border-radius: 18px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
 }
 
 .topbar-center {
@@ -437,6 +546,7 @@ button, input, select, textarea {
   .card.size-tall, .card.size-lg, .card.size-xl, .card.size-full {
     min-height: 440px;
   }
+  .clock-divider,
   .clock-meta {
     display: none;
   }
@@ -1665,11 +1775,14 @@ button, input, select, textarea {
     <header class="topbar" role="banner">
       <div class="topbar-left">
         <div class="clock-block" id="clock-block" title="Tap for Standby Mode">
-          <div class="clock-time" id="top-time">12:00</div>
+          <div class="clock-time" id="top-time">
+            <span class="clock-digits" id="top-time-digits">12:00</span>
+            <span class="clock-ampm" id="top-time-ampm">PM</span>
+          </div>
+          <div class="clock-divider" aria-hidden="true"></div>
           <div class="clock-meta">
-            <span id="top-date">Monday, Nov 30</span>
-            <span class="dot-sep">•</span>
-            <span id="top-greeting">Good Afternoon</span>
+            <div class="clock-date" id="top-date">Tuesday, Dec 1</div>
+            <div class="clock-quote" id="top-greeting">“Small steps every day lead to big results.”</div>
           </div>
         </div>
       </div>
@@ -1879,6 +1992,9 @@ function createDefaultState() {
       hubName: 'Family Hub',
       theme: 'warm',
       clock24h: false,
+      clockSize: 'large',    // compact | medium | large | jumbo
+      clockFont: 'modern',   // modern | rounded | editorial | mono | thin
+      clockStyle: 'solid',   // solid | gradient | tiles
       standbyIdleMinutes: 5,
       autoWakeLock: true,
       storageMode: 'auto', // auto | local | nas | gas | gdrive
@@ -4782,7 +4898,7 @@ const WIDGET_RENDERERS = {
 
 
 
-const APP_VERSION = '1.0.4';
+const APP_VERSION = '1.0.5';
 
 const DAILY_QUOTES = [
   'Small steps every day lead to big results.',
@@ -4914,22 +5030,30 @@ class DockyDroidApp {
 
   registerServiceWorker() {
     if ('serviceWorker' in navigator && window.location.protocol.startsWith('http') && !this.storage.isGasEnvironment()) {
-      navigator.serviceWorker.register('./sw.js?v=1.0.4', { updateViaCache: 'none' }).then((reg) => {
+      navigator.serviceWorker.register('./sw.js?v=1.0.5', { updateViaCache: 'none' }).then((reg) => {
         reg.update().catch(() => {});
       }).catch(() => {});
     }
   }
 
   // ---- Clock & Standby ----
+  formatClockParts(now, clock24h) {
+    const rawHours = now.getHours();
+    const mins = String(now.getMinutes()).padStart(2, '0');
+    if (clock24h) {
+      return { digits: `${String(rawHours).padStart(2, '0')}:${mins}`, ampm: '' };
+    }
+    const ampm = rawHours >= 12 ? 'PM' : 'AM';
+    const h12 = rawHours % 12 || 12;
+    return { digits: `${h12}:${mins}`, ampm };
+  }
+
   startClock() {
     const tick = () => {
       const now = new Date();
       const clock24h = !!this.state.settings?.clock24h;
-      const timeStr = now.toLocaleTimeString(undefined, {
-        hour: 'numeric',
-        minute: '2-digit',
-        hour12: !clock24h
-      });
+      const { digits, ampm } = this.formatClockParts(now, clock24h);
+      const timeStr = ampm ? `${digits} ${ampm}` : digits;
       const dateStr = now.toLocaleDateString(undefined, {
         weekday: 'long',
         month: 'short',
@@ -4937,10 +5061,15 @@ class DockyDroidApp {
       });
       const quote = getDailyQuote(now);
 
-      const topTime = document.getElementById('top-time');
+      const topDigits = document.getElementById('top-time-digits');
+      const topAmpm = document.getElementById('top-time-ampm');
       const topDate = document.getElementById('top-date');
       const topGreet = document.getElementById('top-greeting');
-      if (topTime) topTime.textContent = timeStr;
+      if (topDigits) topDigits.textContent = digits;
+      if (topAmpm) {
+        topAmpm.textContent = ampm;
+        topAmpm.classList.toggle('hidden', !ampm);
+      }
       if (topDate) topDate.textContent = dateStr;
       if (topGreet) {
         topGreet.textContent = `“${quote}”`;
@@ -5077,8 +5206,13 @@ class DockyDroidApp {
   }
 
   applyTheme() {
-    const theme = this.state.settings.theme || 'warm';
-    document.documentElement.setAttribute('data-theme', theme);
+    const s = this.state.settings || {};
+    const theme = s.theme || 'warm';
+    const root = document.documentElement;
+    root.setAttribute('data-theme', theme);
+    root.setAttribute('data-clock-size', s.clockSize || 'large');
+    root.setAttribute('data-clock-font', s.clockFont || 'modern');
+    root.setAttribute('data-clock-style', s.clockStyle || 'solid');
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
       metaTheme.content = theme === 'oled' ? '#000000' : theme === 'slate' ? '#0f172a' : '#f3efe7';
@@ -5462,21 +5596,62 @@ class DockyDroidApp {
 
   renderGeneralSettings(el) {
     const s = this.state.settings;
+    const { digits, ampm } = this.formatClockParts(new Date(), !!s.clock24h);
     el.innerHTML = `
-      <div class="form-group">
-        <label>Household Hub Name</label>
-        <input class="input-field" id="set-hub-name" value="${escapeHtml(s.hubName)}" />
+      <div class="clock-preview-box">
+        <div class="clock-time">
+          <span class="clock-digits" id="prev-digits">${digits}</span>
+          <span class="clock-ampm ${ampm ? '' : 'hidden'}" id="prev-ampm">${ampm}</span>
+        </div>
       </div>
-      <div class="form-group">
-        <label>Color Theme</label>
-        <select class="input-field" id="set-theme">
-          <option value="warm" ${s.theme === 'warm' ? 'selected' : ''}>☀️ Warm Sand (Docky Classic)</option>
-          <option value="oled" ${s.theme === 'oled' ? 'selected' : ''}>🌑 Midnight OLED (AMOLED Tablets)</option>
-          <option value="slate" ${s.theme === 'slate' ? 'selected' : ''}>🐧 Linux Slate Dark</option>
-          <option value="sage" ${s.theme === 'sage' ? 'selected' : ''}>🌿 Botanical Sage</option>
-          <option value="sunset" ${s.theme === 'sunset' ? 'selected' : ''}>🌅 Sunset Clay</option>
-        </select>
+
+      <div class="form-row">
+        <div class="form-group" style="flex:1">
+          <label>Clock Size</label>
+          <select class="input-field" id="set-clock-size">
+            <option value="compact" ${(s.clockSize || 'large') === 'compact' ? 'selected' : ''}>Compact</option>
+            <option value="medium" ${(s.clockSize || 'large') === 'medium' ? 'selected' : ''}>Medium</option>
+            <option value="large" ${(s.clockSize || 'large') === 'large' ? 'selected' : ''}>Large (Default)</option>
+            <option value="jumbo" ${(s.clockSize || 'large') === 'jumbo' ? 'selected' : ''}>Jumbo Wall Display</option>
+          </select>
+        </div>
+        <div class="form-group" style="flex:1">
+          <label>Clock Font</label>
+          <select class="input-field" id="set-clock-font">
+            <option value="modern" ${(s.clockFont || 'modern') === 'modern' ? 'selected' : ''}>Modern Geometric Sans</option>
+            <option value="rounded" ${(s.clockFont || 'modern') === 'rounded' ? 'selected' : ''}>Soft Rounded</option>
+            <option value="editorial" ${(s.clockFont || 'modern') === 'editorial' ? 'selected' : ''}>Editorial Serif</option>
+            <option value="mono" ${(s.clockFont || 'modern') === 'mono' ? 'selected' : ''}>Digital Monospace</option>
+            <option value="thin" ${(s.clockFont || 'modern') === 'thin' ? 'selected' : ''}>Ultra-Light Minimal</option>
+          </select>
+        </div>
+        <div class="form-group" style="flex:1">
+          <label>Clock Style</label>
+          <select class="input-field" id="set-clock-style">
+            <option value="solid" ${(s.clockStyle || 'solid') === 'solid' ? 'selected' : ''}>Crisp Solid</option>
+            <option value="gradient" ${(s.clockStyle || 'solid') === 'gradient' ? 'selected' : ''}>Luminous Gradient</option>
+            <option value="tiles" ${(s.clockStyle || 'solid') === 'tiles' ? 'selected' : ''}>Elevated Flip Tile</option>
+          </select>
+        </div>
       </div>
+
+      <div class="form-row">
+        <div class="form-group" style="flex:1">
+          <label>Household Hub Name</label>
+          <input class="input-field" id="set-hub-name" value="${escapeHtml(s.hubName)}" />
+        </div>
+        <div class="form-group" style="flex:1">
+          <label>Color Theme</label>
+          <select class="input-field" id="set-theme">
+            <option value="warm" ${s.theme === 'warm' ? 'selected' : ''}>☀️ Warm Sand (Docky Classic)</option>
+            <option value="oled" ${s.theme === 'oled' ? 'selected' : ''}>🌑 Midnight OLED (AMOLED Tablets)</option>
+            <option value="slate" ${s.theme === 'slate' ? 'selected' : ''}>🐧 Linux Slate Dark</option>
+            <option value="sage" ${s.theme === 'sage' ? 'selected' : ''}>🌿 Botanical Sage</option>
+            <option value="sunset" ${s.theme === 'sunset' ? 'selected' : ''}>🌅 Sunset Clay</option>
+          </select>
+        </div>
+      </div>
+
       <div class="form-row">
         <div class="form-group" style="flex:1">
           <label>Standby Screensaver Idle Timeout</label>
@@ -5502,12 +5677,31 @@ class DockyDroidApp {
       </div>
     `;
 
-    el.querySelector('#set-save-gen').onclick = () => {
-      s.hubName = el.querySelector('#set-hub-name').value.trim() || 'Family Hub';
+    // Instant live preview as user adjusts theme, clock size, font, style, or format
+    const applyLivePreview = () => {
       s.theme = el.querySelector('#set-theme').value;
-      s.standbyIdleMinutes = Number(el.querySelector('#set-idle').value);
+      s.clockSize = el.querySelector('#set-clock-size').value;
+      s.clockFont = el.querySelector('#set-clock-font').value;
+      s.clockStyle = el.querySelector('#set-clock-style').value;
       s.clock24h = el.querySelector('#set-24h').value === 'true';
       this.applyTheme();
+      const parts = this.formatClockParts(new Date(), s.clock24h);
+      const pd = el.querySelector('#prev-digits');
+      const pa = el.querySelector('#prev-ampm');
+      if (pd) pd.textContent = parts.digits;
+      if (pa) {
+        pa.textContent = parts.ampm;
+        pa.classList.toggle('hidden', !parts.ampm);
+      }
+    };
+    ['#set-theme', '#set-clock-size', '#set-clock-font', '#set-clock-style', '#set-24h'].forEach((sel) => {
+      el.querySelector(sel).onchange = applyLivePreview;
+    });
+
+    el.querySelector('#set-save-gen').onclick = () => {
+      s.hubName = el.querySelector('#set-hub-name').value.trim() || 'Family Hub';
+      s.standbyIdleMinutes = Number(el.querySelector('#set-idle').value);
+      applyLivePreview();
       this.resetIdleTimer();
       this.save();
       this.renderDashboard();

@@ -1,13 +1,13 @@
-import { renderCalendarWidget } from './calendar.js?v=1.0.4';
-import { renderWeatherWidget } from './weather.js?v=1.0.4';
-import { renderWhiteboardWidget } from './whiteboard.js?v=1.0.4';
+import { renderCalendarWidget } from './calendar.js?v=1.0.5';
+import { renderWeatherWidget } from './weather.js?v=1.0.5';
+import { renderWhiteboardWidget } from './whiteboard.js?v=1.0.5';
 import {
   renderRemindersWidget,
   renderChoresWidget,
   renderGroceriesWidget,
   renderMealsWidget,
   renderNotesWidget
-} from './household.js?v=1.0.4';
+} from './household.js?v=1.0.5';
 import {
   renderCountdownWidget,
   renderTimerWidget,
@@ -15,7 +15,7 @@ import {
   renderPhotosWidget,
   renderTriviaWidget,
   renderMirrorWidget
-} from './utilities.js?v=1.0.4';
+} from './utilities.js?v=1.0.5';
 
 export const WIDGET_RENDERERS = {
   calendar: renderCalendarWidget,

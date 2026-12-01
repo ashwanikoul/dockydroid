@@ -10,7 +10,7 @@
   <title>DockyDroid — Tablet Family Hub</title>
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
-  <link rel="stylesheet" href="./css/styles.css?v=1.0.4" />
+  <link rel="stylesheet" href="./css/styles.css?v=1.0.5" />
 </head>
 <body>
   <div id="app" class="app-shell">
@@ -18,11 +18,14 @@
     <header class="topbar" role="banner">
       <div class="topbar-left">
         <div class="clock-block" id="clock-block" title="Tap for Standby Mode">
-          <div class="clock-time" id="top-time">12:00</div>
+          <div class="clock-time" id="top-time">
+            <span class="clock-digits" id="top-time-digits">12:00</span>
+            <span class="clock-ampm" id="top-time-ampm">PM</span>
+          </div>
+          <div class="clock-divider" aria-hidden="true"></div>
           <div class="clock-meta">
-            <span id="top-date">Monday, Nov 30</span>
-            <span class="dot-sep">•</span>
-            <span id="top-greeting">Good Afternoon</span>
+            <div class="clock-date" id="top-date">Tuesday, Dec 1</div>
+            <div class="clock-quote" id="top-greeting">“Small steps every day lead to big results.”</div>
           </div>
         </div>
       </div>
@@ -95,6 +98,6 @@
     <div class="toast-container" id="toast-container" aria-live="polite"></div>
   </div>
 
-  <script type="module" src="./js/app.js?v=1.0.4"></script>
+  <script type="module" src="./js/app.js?v=1.0.5"></script>
 </body>
 </html>
